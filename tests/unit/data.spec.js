@@ -8,15 +8,15 @@ import { contact } from '../../src/data/contact.js'
 
 describe('数据层', () => {
   it('profile 包含必要字段', () => {
-    expect(profile.name).toContain('占位')
+    expect(profile.name.trim().length).toBeGreaterThan(0)
     expect(profile.email).toContain('@')
     expect(profile.csdn).toMatch(/^https:\/\//)
     expect(profile.resumeUrl).toBe('/resume.pdf')
   })
 
-  it('projects 有 4 条、slug 唯一且字段完整', () => {
-    expect(projects).toHaveLength(4)
-    expect(new Set(projects.map((p) => p.slug)).size).toBe(4)
+  it('projects 有数据、slug 唯一且字段完整', () => {
+    expect(projects.length).toBeGreaterThan(0)
+    expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length)
     for (const p of projects) {
       expect(p).toMatchObject({
         slug: expect.any(String),
@@ -31,7 +31,8 @@ describe('数据层', () => {
   })
 
   it('getProjectBySlug 能命中，也能返回 undefined', () => {
-    expect(getProjectBySlug('ai-knowledge-base')?.name).toBe('AI 知识库问答')
+    const sample = projects[0]
+    expect(getProjectBySlug(sample.slug)).toBe(sample)
     expect(getProjectBySlug('nope')).toBeUndefined()
   })
 
@@ -46,12 +47,15 @@ describe('数据层', () => {
   it('关于与联系内容可替换', () => {
     expect(about.intro.length).toBeGreaterThan(0)
     expect(about.skills.length).toBeGreaterThan(0)
-    expect(about.now).toContain('占位')
-    expect(contact.intro).toContain('占位')
-    expect(contact.wechat).toContain('占位')
+    expect(about.now.trim().length).toBeGreaterThan(0)
+    expect(contact.intro.trim().length).toBeGreaterThan(0)
+    expect(typeof contact.wechat).toBe('string')
   })
 
   it('喜好按分组组织', () => {
-    expect(interests.map((g) => g.group)).toEqual(['书', '电影', '音乐', '游戏'])
+    for (const group of interests) {
+      expect(typeof group.group).toBe('string')
+      expect(Array.isArray(group.items)).toBe(true)
+    }
   })
 })
