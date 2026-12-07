@@ -61,7 +61,7 @@ defineProps({
 .repo-slug {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 10px;
-  color: var(--decorative);
+  color: var(--muted);
 }
 
 .repo-arrow {

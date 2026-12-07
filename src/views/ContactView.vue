@@ -62,11 +62,11 @@ onBeforeUnmount(() => clearTimeout(timerId))
     <ul class="contact-links">
       <li>
         <span class="label">GitHub</span>
-        <a :href="profile.github" target="_blank" rel="noopener noreferrer">{{ profile.github }} ↗</a>
+        <a :href="profile.github" target="_blank" rel="noopener noreferrer" :aria-label="`${profile.github}（在新标签页打开）`">{{ profile.github }} ↗</a>
       </li>
       <li>
         <span class="label">CSDN</span>
-        <a :href="profile.csdn" target="_blank" rel="noopener noreferrer">{{ profile.csdn }} ↗</a>
+        <a :href="profile.csdn" target="_blank" rel="noopener noreferrer" :aria-label="`${profile.csdn}（在新标签页打开）`">{{ profile.csdn }} ↗</a>
       </li>
       <li>
         <span class="label">微信</span>
@@ -113,6 +113,7 @@ h1 {
 
 .copy-email {
   padding: 5px 12px;
+  min-height: 32px;
   font: inherit;
   font-size: 12px;
   color: var(--muted);
@@ -146,7 +147,7 @@ h1 {
 
 .contact-links .label {
   font-size: 11.5px;
-  color: var(--decorative);
+  color: var(--muted);
 }
 
 .contact-links a {

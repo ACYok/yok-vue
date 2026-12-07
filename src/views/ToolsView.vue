@@ -24,6 +24,7 @@ const visibleGroups = computed(() => props.groups.filter((group) => group.items.
           :href="item.url"
           target="_blank"
           rel="noopener noreferrer"
+          :aria-label="`${item.name}（在新标签页打开）`"
         >
           <span class="tool-name">{{ item.name }}<span class="arrow" aria-hidden="true">↗</span></span>
           <span class="tool-desc">{{ item.desc }}</span>

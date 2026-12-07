@@ -62,7 +62,7 @@ const featured = projects.slice(0, 4)
 .section-sub {
   margin: 0 0 16px;
   font-size: 11.5px;
-  color: var(--decorative);
+  color: var(--muted);
 }
 
 .project-grid {

@@ -115,7 +115,7 @@ section h2 {
 
 .timeline-item .time {
   font-size: 12px;
-  color: var(--decorative);
+  color: var(--muted);
 }
 
 .timeline-item h3 {

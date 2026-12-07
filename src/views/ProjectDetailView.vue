@@ -55,12 +55,14 @@ const project = computed(() => getProjectBySlug(props.slug))
         :href="project.links.github"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="GitHub（在新标签页打开）"
       >GitHub</a>
       <a
         v-if="project.links.demo"
         :href="project.links.demo"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="在线演示（在新标签页打开）"
       >在线演示</a>
     </div>
   </article>
@@ -89,7 +91,7 @@ const project = computed(() => getProjectBySlug(props.slug))
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12px;
   font-weight: 400;
-  color: var(--decorative);
+  color: var(--muted);
 }
 
 .meta {
@@ -133,7 +135,7 @@ const project = computed(() => getProjectBySlug(props.slug))
   background-position: center;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  color: var(--decorative);
+  color: var(--muted);
   font-size: 12px;
 }
 

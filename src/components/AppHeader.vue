@@ -22,6 +22,7 @@ const nav = [
             :href="item.href"
             target="_blank"
             rel="noopener noreferrer"
+            :aria-label="`${item.label}（在新标签页打开）`"
           >
             {{ item.label }}<span class="ext" aria-hidden="true">↗</span>
           </a>
@@ -64,6 +65,7 @@ const nav = [
 .site-nav a {
   display: flex;
   align-items: center;
+  min-height: 32px;
   padding: 0 12px;
   font-size: 13px;
   color: var(--muted);

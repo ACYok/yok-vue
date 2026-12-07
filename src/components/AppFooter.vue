@@ -7,8 +7,8 @@ import { profile } from '../data/profile.js'
     <div class="site-footer-inner">
       <span>© 2026 YOK</span>
       <span class="links">
-        <a :href="profile.github" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a :href="profile.csdn" target="_blank" rel="noopener noreferrer">CSDN</a>
+        <a :href="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub（在新标签页打开）">GitHub</a>
+        <a :href="profile.csdn" target="_blank" rel="noopener noreferrer" aria-label="CSDN（在新标签页打开）">CSDN</a>
         <a href="/about">关于本站</a>
       </span>
       <span class="right">用 Vue3 搭建</span>
@@ -29,7 +29,7 @@ import { profile } from '../data/profile.js'
   margin: 0 auto;
   padding: 16px 24px;
   font-size: 11px;
-  color: var(--decorative);
+  color: var(--muted);
 }
 
 .links {
