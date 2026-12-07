@@ -3,7 +3,7 @@ export const profile = {
   handle: 'yok',
   initials: 'JF',
   avatar: '/avatar.jpg',
-  bio: '全栈开发 · AI 应用方向。写代码，也写字。这里放我的项目、常用工具和一些正在折腾的东西。',
+  bio: '全栈开发 · AI 应用方向。不断学习、不断进步，持续探索人工智能、交互开发与技术创作，记录成长、分享开源与项目思考。',
   location: '湖南省 · 怀化市',
   website: '',
   email: '15580719875@163.com',
