@@ -7,12 +7,41 @@ const copied = ref(false)
 let timerId
 
 async function copyEmail() {
-  await navigator.clipboard?.writeText(profile.email)
+  let copiedOk = false
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      copiedOk = true
+    } catch {
+      copiedOk = false
+    }
+  }
+  if (!copiedOk) copiedOk = fallbackCopy(profile.email)
+  if (!copiedOk) return
+
   copied.value = true
   clearTimeout(timerId)
   timerId = setTimeout(() => {
     copied.value = false
   }, 2000)
+}
+
+function fallbackCopy(text) {
+  const field = document.createElement('textarea')
+  field.value = text
+  field.setAttribute('readonly', '')
+  field.style.position = 'fixed'
+  field.style.opacity = '0'
+  document.body.appendChild(field)
+  field.select()
+  let ok = false
+  try {
+    ok = document.execCommand('copy')
+  } catch {
+    ok = false
+  }
+  document.body.removeChild(field)
+  return ok
 }
 
 onBeforeUnmount(() => clearTimeout(timerId))

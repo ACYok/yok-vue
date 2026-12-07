@@ -5,7 +5,10 @@ import ContactView from '../../src/views/ContactView.vue'
 import { about } from '../../src/data/about.js'
 import { profile } from '../../src/data/profile.js'
 
-afterEach(() => vi.useRealTimers())
+afterEach(() => {
+  vi.useRealTimers()
+  delete document.execCommand
+})
 
 describe('关于页', () => {
   it('渲染简介、技能与现在', () => {
@@ -40,5 +43,17 @@ describe('联系页', () => {
     vi.advanceTimersByTime(2000)
     await wrapper.vm.$nextTick()
     expect(wrapper.get('.copy-email').text()).toContain('复制邮箱')
+  })
+
+  it('剪贴板被拒绝时使用回退复制', async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error('denied'))
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+    document.execCommand = vi.fn().mockReturnValue(true)
+    vi.useFakeTimers()
+    const wrapper = mount(ContactView)
+    await wrapper.get('.copy-email').trigger('click')
+    await flushPromises()
+    expect(document.execCommand).toHaveBeenCalledWith('copy')
+    expect(wrapper.get('.copy-email').text()).toContain('已复制')
   })
 })

@@ -34,6 +34,11 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .container {
   width: 100%;
   max-width: var(--content);
@@ -42,7 +47,8 @@ a {
 }
 
 .page {
-  padding: 32px 0 48px;
+  padding-top: 32px;
+  padding-bottom: 48px;
 }
 
 .page-main {
