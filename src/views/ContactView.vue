@@ -1,5 +1,132 @@
+<script setup>
+import { onBeforeUnmount, ref } from 'vue'
+import { contact } from '../data/contact.js'
+import { profile } from '../data/profile.js'
+
+const copied = ref(false)
+let timerId
+
+async function copyEmail() {
+  await navigator.clipboard?.writeText(profile.email)
+  copied.value = true
+  clearTimeout(timerId)
+  timerId = setTimeout(() => {
+    copied.value = false
+  }, 2000)
+}
+
+onBeforeUnmount(() => clearTimeout(timerId))
+</script>
+
 <template>
-  <section class="page">
+  <div class="container page contact-page">
     <h1>联系</h1>
-  </section>
+    <p class="intro">{{ contact.intro }}</p>
+
+    <div class="email-row">
+      <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
+      <button class="copy-email" type="button" @click="copyEmail">
+        {{ copied ? '已复制' : '复制邮箱' }}
+      </button>
+    </div>
+
+    <ul class="contact-links">
+      <li>
+        <span class="label">GitHub</span>
+        <a :href="profile.github" target="_blank" rel="noopener noreferrer">{{ profile.github }} ↗</a>
+      </li>
+      <li>
+        <span class="label">CSDN</span>
+        <a :href="profile.csdn" target="_blank" rel="noopener noreferrer">{{ profile.csdn }} ↗</a>
+      </li>
+      <li>
+        <span class="label">微信</span>
+        <span>{{ contact.wechat }}</span>
+      </li>
+    </ul>
+  </div>
 </template>
+
+<style scoped>
+.contact-page {
+  max-width: 640px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.intro {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #374151;
+}
+
+.email-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.email-row a {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.email-row a:hover {
+  color: var(--accent);
+}
+
+.copy-email {
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.copy-email:hover {
+  border-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.contact-links {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-links li {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  font-size: 13px;
+  color: #374151;
+}
+
+.contact-links .label {
+  font-size: 11.5px;
+  color: var(--decorative);
+}
+
+.contact-links a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-links a:hover {
+  color: var(--accent);
+}
+</style>

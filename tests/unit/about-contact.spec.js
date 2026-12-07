@@ -1,0 +1,44 @@
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+import AboutView from '../../src/views/AboutView.vue'
+import ContactView from '../../src/views/ContactView.vue'
+import { about } from '../../src/data/about.js'
+import { profile } from '../../src/data/profile.js'
+
+afterEach(() => vi.useRealTimers())
+
+describe('关于页', () => {
+  it('渲染简介、技能与现在', () => {
+    const wrapper = mount(AboutView)
+    expect(wrapper.text()).toContain(about.now)
+    expect(wrapper.text()).toContain(about.skills[0].group)
+    expect(wrapper.text()).toContain(about.timeline[0].title)
+  })
+
+  it('提供简介下载入口', () => {
+    const wrapper = mount(AboutView)
+    expect(wrapper.get('a[download]').attributes('href')).toBe('/resume.pdf')
+  })
+})
+
+describe('联系页', () => {
+  it('渲染联系方式', () => {
+    const wrapper = mount(ContactView)
+    expect(wrapper.get(`a[href="mailto:${profile.email}"]`).exists()).toBe(true)
+    expect(wrapper.get(`a[href="${profile.github}"]`).attributes('target')).toBe('_blank')
+  })
+
+  it('复制邮箱后短暂显示已复制', async () => {
+    const writeText = vi.fn().mockResolvedValue()
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+    vi.useFakeTimers()
+    const wrapper = mount(ContactView)
+    await wrapper.get('.copy-email').trigger('click')
+    await flushPromises()
+    expect(writeText).toHaveBeenCalledWith(profile.email)
+    expect(wrapper.get('.copy-email').text()).toContain('已复制')
+    vi.advanceTimersByTime(2000)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.get('.copy-email').text()).toContain('复制邮箱')
+  })
+})
