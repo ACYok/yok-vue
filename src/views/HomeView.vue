@@ -110,7 +110,7 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 
 .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: 4px;
 }
@@ -122,12 +122,22 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .section-head a {
-  font-size: 12px;
-  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  transition: border-color 0.12s, color 0.12s;
 }
 
 .section-head a:hover {
-  text-decoration: underline;
+  color: var(--accent);
+  border-color: var(--accent-soft);
 }
 
 .section-sub {
