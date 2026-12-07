@@ -1,0 +1,134 @@
+<script setup>
+import { profile } from '../data/profile.js'
+
+const nav = [
+  { label: '首页', to: '/' },
+  { label: '关于', to: '/about' },
+  { label: '博客', href: profile.csdn, external: true },
+  { label: '作品', to: '/works' },
+  { label: '联系', to: '/contact' },
+  { label: '工具', to: '/tools' },
+  { label: '喜好', to: '/interests' },
+]
+</script>
+
+<template>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <nav class="site-nav" aria-label="主导航">
+        <template v-for="item in nav" :key="item.label">
+          <a
+            v-if="item.external"
+            :href="item.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ item.label }}<span class="ext" aria-hidden="true">↗</span>
+          </a>
+          <RouterLink v-else :to="item.to">{{ item.label }}</RouterLink>
+        </template>
+      </nav>
+      <a class="gh-download" :href="profile.resumeUrl" download>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z" />
+        </svg>
+        简介下载
+      </a>
+    </div>
+  </header>
+</template>
+
+<style scoped>
+.site-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: var(--header-h);
+}
+
+.site-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 100%;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.12s;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.site-nav a.router-link-active {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.site-nav .ext {
+  font-size: 10px;
+  margin-left: 2px;
+  opacity: 0.6;
+}
+
+.gh-download {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text);
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-button);
+  padding: 5px 12px;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.gh-download:hover {
+  background: var(--soft);
+  border-color: var(--decorative);
+}
+
+.gh-download svg {
+  color: var(--muted);
+}
+
+@media (max-width: 820px) {
+  .site-header-inner {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  .site-nav {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .site-nav a {
+    padding: 4px 8px;
+  }
+
+  .gh-download {
+    display: none;
+  }
+}
+</style>
