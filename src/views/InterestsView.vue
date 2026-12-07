@@ -29,7 +29,7 @@ const visibleGroups = computed(() => props.groups.filter((group) => group.items.
 <style scoped>
 h1 {
   margin: 0 0 6px;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
 }
 

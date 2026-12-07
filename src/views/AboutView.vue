@@ -52,7 +52,7 @@ import { profile } from '../data/profile.js'
 
 h1 {
   margin: 0 0 18px;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
 }
 

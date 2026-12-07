@@ -41,17 +41,21 @@ const nav = [
 
 <style scoped>
 .site-header {
-  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 
 .site-header-inner {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
   max-width: var(--content);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
   height: var(--header-h);
 }
 
@@ -117,7 +121,7 @@ const nav = [
     height: auto;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 10px 16px;
+    padding: 10px 20px;
   }
 
   .site-nav {

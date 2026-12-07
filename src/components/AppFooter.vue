@@ -5,58 +5,90 @@ import { profile } from '../data/profile.js'
 <template>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span>© 2026 YOK</span>
-      <span class="links">
-        <a :href="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub（在新标签页打开）">GitHub</a>
-        <a :href="profile.csdn" target="_blank" rel="noopener noreferrer" aria-label="CSDN（在新标签页打开）">CSDN</a>
-        <a href="/about">关于本站</a>
-      </span>
-      <span class="right">用 Vue3 搭建</span>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-name">YOK</span>
+          <p class="footer-tagline">全栈开发 · AI 应用方向</p>
+        </div>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a :href="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub（在新标签页打开）">GitHub</a>
+          <a :href="profile.csdn" target="_blank" rel="noopener noreferrer" aria-label="CSDN（在新标签页打开）">CSDN</a>
+          <a href="/about">关于本站</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 YOK</span>
+        <span>用 Vue3 搭建</span>
+      </div>
     </div>
   </footer>
 </template>
 
 <style scoped>
 .site-footer {
+  background: var(--bg);
   border-top: 1px solid var(--border);
 }
 
 .site-footer-inner {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   max-width: var(--content);
   margin: 0 auto;
-  padding: 16px 24px;
-  font-size: 11px;
-  color: var(--muted);
+  padding: 26px 32px 20px;
 }
 
-.links {
+.footer-top {
   display: flex;
-  gap: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.links a {
+.footer-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.footer-tagline {
+  margin: 4px 0 0;
+  font-size: 12px;
   color: var(--muted);
 }
 
-.links a:hover {
+.footer-links {
+  display: flex;
+  gap: 20px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.footer-links a:hover {
   color: var(--accent);
 }
 
-.right {
-  margin-left: auto;
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
 }
 
 @media (max-width: 820px) {
   .site-footer-inner {
-    flex-wrap: wrap;
-    padding: 14px 16px;
+    padding: 22px 20px 16px;
   }
 
-  .right {
-    margin-left: 0;
+  .footer-top {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .footer-bottom {
+    flex-wrap: wrap;
   }
 }
 </style>

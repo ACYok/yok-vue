@@ -80,9 +80,13 @@ const project = computed(() => getProjectBySlug(props.slug))
   color: var(--accent);
 }
 
+.project-detail {
+  max-width: 900px;
+}
+
 .detail-head h1 {
   margin: 0 0 4px;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.3;
 }

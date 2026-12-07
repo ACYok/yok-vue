@@ -70,13 +70,13 @@ const imgFailed = ref(false)
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 108px;
-  height: 108px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   background: #f3f4f6;
   border: 1px solid var(--border);
   color: var(--muted);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: 0.04em;
   object-fit: cover;
@@ -84,7 +84,7 @@ const imgFailed = ref(false)
 
 .profile-name {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -98,8 +98,8 @@ const imgFailed = ref(false)
 .profile-bio {
   margin: 0 0 14px;
   padding-bottom: 14px;
-  font-size: 13.5px;
-  line-height: 1.75;
+  font-size: 14px;
+  line-height: 1.8;
   color: #374151;
   border-bottom: 1px solid var(--border);
 }
@@ -111,7 +111,7 @@ const imgFailed = ref(false)
   margin: 0 0 16px;
   padding: 0;
   list-style: none;
-  font-size: 12.5px;
+  font-size: 13px;
   color: #374151;
 }
 
@@ -140,9 +140,9 @@ const imgFailed = ref(false)
 .profile-contact {
   display: block;
   width: 100%;
-  padding: 7px 16px;
+  padding: 8px 16px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text);
   background: var(--bg);
   border: 1px solid #d1d5db;
@@ -157,9 +157,9 @@ const imgFailed = ref(false)
 
 @media (max-width: 820px) {
   .avatar {
-    width: 84px;
-    height: 84px;
-    font-size: 20px;
+    width: 88px;
+    height: 88px;
+    font-size: 22px;
   }
 }
 </style>

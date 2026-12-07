@@ -83,7 +83,7 @@ onBeforeUnmount(() => clearTimeout(timerId))
 
 h1 {
   margin: 0 0 14px;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
 }
 
