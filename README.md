@@ -72,16 +72,11 @@ yok-vue/
 ├── public/                     # 静态资源，构建时原样复制到 dist
 │   ├── avatar.jpg              # 头像
 │   ├── favicon.svg             # 站点图标
-│   ├── icons.svg               # 模板遗留资源
 │   └── resume.pdf              # 简历下载
 ├── scripts/
-│   └── make-placeholder-resume.mjs   # 生成占位简历
 ├── src/
 │   ├── assets/
-│   │   ├── main.css            # 全局变量与基础样式
-│   │   ├── hero.png            # 模板遗留资源
-│   │   ├── vite.svg            # 模板遗留资源
-│   │   └── vue.svg             # 模板遗留资源
+│   │   └── main.css            # 全局变量与基础样式
 │   ├── components/
 │   │   ├── AppHeader.vue       # 顶部导航
 │   │   ├── AppFooter.vue       # 页脚
@@ -122,10 +117,6 @@ yok-vue/
 │       └── accessibility.spec.js
 ├── docs/
 │   └── superpowers/
-│       ├── specs/
-│       │   └── 2026-12-07-personal-site-design.md
-│       └── plans/
-│           └── 2026-12-07-personal-site.md
 ├── .vscode/
 │   └── extensions.json
 ├── index.html
@@ -137,7 +128,6 @@ yok-vue/
 └── README.md
 ```
 
-`hero.png`、`vite.svg`、`vue.svg`、`icons.svg` 是模板遗留资源，当前没有被引用，可以按需删除。
 
 ## 测试
 
