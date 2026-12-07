@@ -2,16 +2,26 @@
 import { profile } from '../data/profile.js'
 import { projects } from '../data/projects.js'
 import { toolGroups } from '../data/tools.js'
+import { about } from '../data/about.js'
 import ProfileCard from '../components/ProfileCard.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 
 const featured = projects.slice(0, 4)
 const featuredTools = toolGroups.flatMap((group) => group.items).slice(0, 4)
+const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 </script>
 
 <template>
   <div class="container home-layout">
-    <ProfileCard :profile="profile" />
+    <aside class="home-side">
+      <ProfileCard :profile="profile" />
+      <div class="side-skills">
+        <h2>技能</h2>
+        <div class="chips">
+          <span v-for="item in featuredSkills" :key="item">{{ item }}</span>
+        </div>
+      </div>
+    </aside>
 
     <div class="home-main">
       <section class="home-projects">
@@ -56,6 +66,42 @@ const featuredTools = toolGroups.flatMap((group) => group.items).slice(0, 4)
   gap: 48px;
   padding-top: 32px;
   padding-bottom: 56px;
+}
+
+.home-side {
+  align-self: start;
+  padding: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.side-skills {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.side-skills h2 {
+  margin: 0 0 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips span {
+  padding: 2px 9px;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
 }
 
 .home-main {
