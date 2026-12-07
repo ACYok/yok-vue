@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# brainstorm mockups
+.superpowers/
+
+# local worktrees
+.claude/worktrees/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
