@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
-import './style.css'
+import './assets/main.css'
 import App from './App.vue'
+import { createAppRouter } from './router/index.js'
 
-createApp(App).mount('#app')
+createApp(App).use(createAppRouter()).mount('#app')

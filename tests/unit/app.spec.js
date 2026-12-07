@@ -1,0 +1,35 @@
+import { describe, it, expect } from 'vitest'
+import { mount, RouterLinkStub } from '@vue/test-utils'
+import { createRouter, createMemoryHistory } from 'vue-router'
+import { routes, createAppRouter } from '../../src/router/index.js'
+import App from '../../src/App.vue'
+import NotFoundView from '../../src/views/NotFoundView.vue'
+
+describe('应用外壳与路由', () => {
+  it('路由表与设计一致', () => {
+    expect(routes.map((r) => r.path)).toEqual([
+      '/', '/about', '/works', '/works/:slug', '/contact', '/tools', '/interests', '/:pathMatch(.*)*',
+    ])
+  })
+
+  it('未知路径进入 not-found', async () => {
+    const router = createAppRouter(createMemoryHistory())
+    await router.push('/does-not-exist')
+    await router.isReady()
+    expect(router.currentRoute.value.name).toBe('not-found')
+  })
+
+  it('App 渲染 main 地标', async () => {
+    const router = createRouter({ history: createMemoryHistory(), routes })
+    await router.push('/')
+    await router.isReady()
+    const wrapper = mount(App, { global: { plugins: [router] } })
+    expect(wrapper.find('main').exists()).toBe(true)
+  })
+
+  it('404 页面有提示和返回首页链接', () => {
+    const wrapper = mount(NotFoundView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    expect(wrapper.text()).toContain('404')
+    expect(wrapper.getComponent(RouterLinkStub).props('to')).toBe('/')
+  })
+})
