@@ -1,5 +1,46 @@
+<script setup>
+import { projects } from '../data/projects.js'
+import ProjectCard from '../components/ProjectCard.vue'
+</script>
+
 <template>
-  <section class="page">
-    <h1>作品</h1>
-  </section>
+  <div class="container page">
+    <header class="page-head">
+      <h1>作品</h1>
+      <p>做过的一些项目。卡片可以点进详情，代码和演示链接在详情页里。</p>
+    </header>
+    <div class="project-grid">
+      <ProjectCard v-for="project in projects" :key="project.slug" :project="project" />
+    </div>
+  </div>
 </template>
+
+<style scoped>
+.page-head {
+  margin-bottom: 20px;
+}
+
+.page-head h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.page-head p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 820px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
