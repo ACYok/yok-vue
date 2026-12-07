@@ -3,6 +3,7 @@ import { profile } from '../data/profile.js'
 import { projects } from '../data/projects.js'
 import { toolGroups } from '../data/tools.js'
 import { about } from '../data/about.js'
+import { posts } from '../data/posts.js'
 import ProfileCard from '../components/ProfileCard.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 
@@ -40,6 +41,7 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
           <h2>常用工具</h2>
           <RouterLink to="/tools">全部工具</RouterLink>
         </div>
+        <p class="section-sub">每天会打开的几个站点</p>
         <div class="tool-row">
           <a
             v-for="item in featuredTools"
@@ -55,6 +57,31 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
           </a>
         </div>
       </section>
+
+      <section class="home-posts">
+        <div class="section-head">
+          <h2>最近在写</h2>
+          <a
+            :href="profile.csdn"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="CSDN 主页（在新标签页打开）"
+          >CSDN 主页</a>
+        </div>
+        <ul class="post-list">
+          <li v-for="post in posts" :key="post.title + post.date">
+            <a
+              :href="post.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`${post.title}（在新标签页打开）`"
+            >
+              <span class="post-title">{{ post.title }}</span>
+              <span class="post-date">{{ post.date }}</span>
+            </a>
+          </li>
+        </ul>
+      </section>
     </div>
   </div>
 </template>
@@ -69,6 +96,8 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .home-side {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
   align-self: start;
   padding: 20px;
   background: var(--bg);
@@ -195,6 +224,48 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   color: var(--muted);
 }
 
+.home-posts {
+  margin-top: 32px;
+}
+
+.post-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.post-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.post-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  transition: background 0.12s;
+}
+
+.post-list a:hover {
+  background: var(--soft);
+}
+
+.post-title {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.post-date {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
 @media (max-width: 1024px) {
   .tool-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -207,6 +278,10 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
     gap: 28px;
     padding-top: 20px;
     padding-bottom: 40px;
+  }
+
+  .home-side {
+    position: static;
   }
 
   .project-grid {

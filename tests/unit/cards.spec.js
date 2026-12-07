@@ -7,7 +7,8 @@ import { projects } from '../../src/data/projects.js'
 const fixture = {
   name: 'YOK（占位）', handle: 'yok', initials: 'YK', avatar: '',
   bio: '简介占位', location: '城市占位', website: 'https://yok.dev',
-  email: 'you@example.com', csdn: 'https://blog.csdn.net/your-id',
+  email: 'you@example.com', github: 'https://github.com/your-name',
+  csdn: 'https://blog.csdn.net/your-id',
 }
 
 const stubs = { RouterLink: RouterLinkStub }
@@ -19,7 +20,10 @@ describe('个人信息卡', () => {
     expect(wrapper.text()).toContain('简介占位')
     expect(wrapper.text()).toContain('城市占位')
     expect(wrapper.get('a[href="mailto:you@example.com"]').exists()).toBe(true)
+    expect(wrapper.get(`a[href="${fixture.github}"]`).attributes('target')).toBe('_blank')
     expect(wrapper.get(`a[href="${fixture.csdn}"]`).attributes('target')).toBe('_blank')
+    expect(wrapper.text()).toContain('yok.dev')
+    expect(wrapper.text()).not.toContain('https://yok.dev')
   })
 
   it('无头像时回退到首字母', () => {
