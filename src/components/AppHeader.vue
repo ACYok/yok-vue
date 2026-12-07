@@ -53,9 +53,8 @@ const nav = [
   display: flex;
   align-items: center;
   gap: 28px;
-  max-width: var(--content);
-  margin: 0 auto;
-  padding: 0 32px;
+  width: 100%;
+  padding: 0 16px;
   height: var(--header-h);
 }
 
@@ -72,6 +71,7 @@ const nav = [
   min-height: 32px;
   padding: 0 12px;
   font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
@@ -84,7 +84,6 @@ const nav = [
 
 .site-nav a.router-link-active {
   color: var(--text);
-  font-weight: 600;
   border-bottom-color: var(--accent);
 }
 
@@ -121,7 +120,7 @@ const nav = [
     height: auto;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 10px 20px;
+    padding: 10px 16px;
   }
 
   .site-nav {
