@@ -27,7 +27,7 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
       <section class="home-projects">
         <div class="section-head">
           <h2>项目</h2>
-          <RouterLink to="/works">查看全部 →</RouterLink>
+          <RouterLink to="/works">查看全部</RouterLink>
         </div>
         <p class="section-sub">点击卡片进入项目详情</p>
         <div class="project-grid">
@@ -38,7 +38,7 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
       <section class="home-tools">
         <div class="section-head">
           <h2>常用工具</h2>
-          <RouterLink to="/tools">全部工具 →</RouterLink>
+          <RouterLink to="/tools">全部工具</RouterLink>
         </div>
         <div class="tool-row">
           <a

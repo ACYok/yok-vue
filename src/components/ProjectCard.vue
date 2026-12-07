@@ -10,7 +10,6 @@ defineProps({
       <span class="repo-name">{{ project.name }}</span>
       <span class="repo-slug">{{ project.slug }}</span>
     </div>
-    <span class="repo-arrow" aria-hidden="true">→</span>
     <p class="repo-desc">{{ project.summary }}</p>
     <div class="repo-foot">
       <span class="repo-lang">
@@ -62,22 +61,6 @@ defineProps({
   font-family: ui-monospace, Consolas, monospace;
   font-size: 10px;
   color: var(--muted);
-}
-
-.repo-arrow {
-  position: absolute;
-  top: 17px;
-  right: 17px;
-  font-size: 13px;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(-3px);
-  transition: opacity 0.15s, transform 0.15s;
-}
-
-.repo:hover .repo-arrow {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 .repo-desc {
