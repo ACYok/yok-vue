@@ -11,7 +11,7 @@
   --radius-card: 8px;
   --radius-button: 6px;
   --content: 1200px;
-  --header-h: 60px;
+  --header-h: 64px;
 }
 
 * {
@@ -22,6 +22,10 @@ html,
 body {
   margin: 0;
   padding: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 body {

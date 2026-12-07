@@ -44,24 +44,27 @@ const nav = [
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .site-header-inner {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
   width: 100%;
-  padding: 0 16px;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 32px;
   height: var(--header-h);
 }
 
 .site-nav {
   display: flex;
   align-items: stretch;
-  gap: 2px;
+  gap: 4px;
   height: 100%;
 }
 
@@ -69,8 +72,8 @@ const nav = [
   display: flex;
   align-items: center;
   min-height: 32px;
-  padding: 0 12px;
-  font-size: 13px;
+  padding: 0 14px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--muted);
   border-bottom: 2px solid transparent;
@@ -98,11 +101,11 @@ const nav = [
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text);
   border: 1px solid #d1d5db;
   border-radius: var(--radius-button);
-  padding: 5px 12px;
+  padding: 6px 14px;
   transition: background 0.12s, border-color 0.12s;
 }
 
@@ -120,16 +123,18 @@ const nav = [
     height: auto;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 10px 16px;
+    padding: 12px 20px;
   }
 
   .site-nav {
     height: auto;
     flex-wrap: wrap;
+    gap: 2px;
   }
 
   .site-nav a {
-    padding: 4px 8px;
+    padding: 6px 8px;
+    font-size: 13px;
   }
 
   .gh-download {
