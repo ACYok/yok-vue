@@ -77,13 +77,13 @@ const displayWebsite = computed(() => (props.profile.website || '').replace(/^ht
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 120px;
-  height: 120px;
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
   background: #f3f4f6;
   border: 1px solid var(--border);
   color: var(--muted);
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 600;
   letter-spacing: 0.04em;
   object-fit: cover;
@@ -91,22 +91,22 @@ const displayWebsite = computed(() => (props.profile.website || '').replace(/^ht
 
 .profile-name {
   margin: 0;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .profile-handle {
-  margin: 3px 0 12px;
-  font-size: 12px;
+  margin: 4px 0 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .profile-bio {
-  margin: 0 0 14px;
-  padding-bottom: 14px;
-  font-size: 14px;
-  line-height: 1.8;
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  font-size: 14.5px;
+  line-height: 1.85;
   color: #374151;
   border-bottom: 1px solid var(--border);
 }
@@ -114,11 +114,11 @@ const displayWebsite = computed(() => (props.profile.website || '').replace(/^ht
 .profile-meta {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin: 0 0 16px;
+  gap: 10px;
+  margin: 0 0 18px;
   padding: 0;
   list-style: none;
-  font-size: 13px;
+  font-size: 13.5px;
   color: #374151;
 }
 
@@ -147,9 +147,9 @@ const displayWebsite = computed(() => (props.profile.website || '').replace(/^ht
 .profile-contact {
   display: block;
   width: 100%;
-  padding: 8px 16px;
+  padding: 9px 16px;
   text-align: center;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text);
   background: var(--bg);
   border: 1px solid #d1d5db;
@@ -164,9 +164,9 @@ const displayWebsite = computed(() => (props.profile.website || '').replace(/^ht
 
 @media (max-width: 820px) {
   .avatar {
-    width: 88px;
-    height: 88px;
-    font-size: 22px;
+    width: 96px;
+    height: 96px;
+    font-size: 24px;
   }
 }
 </style>

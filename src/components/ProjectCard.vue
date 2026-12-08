@@ -26,8 +26,8 @@ defineProps({
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 18px;
+  gap: 12px;
+  padding: 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--bg);
@@ -52,23 +52,23 @@ defineProps({
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 600;
   color: var(--text);
 }
 
 .repo-slug {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 
 .repo-desc {
   flex: 1;
-  min-height: 44px;
+  min-height: 48px;
   margin: 0;
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.7;
   color: var(--muted);
 }
 
@@ -85,7 +85,7 @@ defineProps({
   align-items: center;
   gap: 5px;
   margin-right: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -97,8 +97,8 @@ defineProps({
 }
 
 .repo-tag {
-  padding: 1px 8px;
-  font-size: 10.5px;
+  padding: 2px 9px;
+  font-size: 11.5px;
   color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--border);

@@ -28,30 +28,31 @@ const visibleGroups = computed(() => props.groups.filter((group) => group.items.
 
 <style scoped>
 h1 {
-  margin: 0 0 6px;
-  font-size: 24px;
+  margin: 0 0 8px;
+  font-size: 28px;
   font-weight: 700;
 }
 
 .intro {
-  margin: 0 0 24px;
-  font-size: 12.5px;
+  margin: 0 0 28px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
 section {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 section h2 {
-  margin: 0 0 10px;
-  font-size: 14px;
+  margin: 0 0 12px;
+  font-size: 16px;
   font-weight: 650;
 }
 
 .interest-list {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -60,19 +61,19 @@ section h2 {
 .interest-list li {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 14px;
+  padding: 12px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
 }
 
 .interest-list .title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .interest-list .note {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 </style>

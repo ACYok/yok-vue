@@ -8,19 +8,19 @@
 
 <style scoped>
 h1 {
-  margin: 0 0 8px;
-  font-size: 26px;
+  margin: 0 0 10px;
+  font-size: 30px;
   font-weight: 700;
 }
 
 p {
-  margin: 0 0 14px;
-  font-size: 13.5px;
+  margin: 0 0 16px;
+  font-size: 14.5px;
   color: var(--muted);
 }
 
 a {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--accent);
 }
 

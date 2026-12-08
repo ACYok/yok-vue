@@ -36,38 +36,38 @@ const visibleGroups = computed(() => props.groups.filter((group) => group.items.
 
 <style scoped>
 h1 {
-  margin: 0 0 6px;
-  font-size: 24px;
+  margin: 0 0 8px;
+  font-size: 28px;
   font-weight: 700;
 }
 
 .intro {
-  margin: 0 0 24px;
-  font-size: 12.5px;
+  margin: 0 0 28px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
 section {
-  margin-bottom: 26px;
+  margin-bottom: 34px;
 }
 
 section h2 {
-  margin: 0 0 10px;
-  font-size: 14px;
+  margin: 0 0 12px;
+  font-size: 16px;
   font-weight: 650;
 }
 
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
 }
 
 .tool {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
+  gap: 4px;
+  padding: 14px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--bg);
@@ -80,7 +80,7 @@ section h2 {
 }
 
 .tool-name {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -91,7 +91,7 @@ section h2 {
 }
 
 .tool-desc {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 </style>

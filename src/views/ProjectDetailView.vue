@@ -71,8 +71,8 @@ const project = computed(() => getProjectBySlug(props.slug))
 <style scoped>
 .back {
   display: inline-block;
-  margin-bottom: 18px;
-  font-size: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -81,47 +81,47 @@ const project = computed(() => getProjectBySlug(props.slug))
 }
 
 .project-detail {
-  max-width: 900px;
+  max-width: 980px;
 }
 
 .detail-head h1 {
-  margin: 0 0 4px;
-  font-size: 28px;
+  margin: 0 0 6px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .detail-head .slug {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 400;
   color: var(--muted);
 }
 
 .meta {
-  margin: 0 0 12px;
-  font-size: 12px;
+  margin: 0 0 14px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
 .summary {
-  max-width: 640px;
-  margin: 0 0 12px;
-  font-size: 14px;
-  line-height: 1.7;
+  max-width: 700px;
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.8;
   color: #374151;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 22px;
+  gap: 7px;
+  margin-bottom: 26px;
 }
 
 .tags span {
-  padding: 1px 8px;
-  font-size: 10.5px;
+  padding: 2px 9px;
+  font-size: 11.5px;
   color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--border);
@@ -132,48 +132,48 @@ const project = computed(() => getProjectBySlug(props.slug))
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 220px;
-  margin-bottom: 26px;
+  height: 260px;
+  margin-bottom: 32px;
   background-color: var(--soft);
   background-size: cover;
   background-position: center;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 section {
-  margin-bottom: 22px;
+  margin-bottom: 28px;
 }
 
 section h2 {
-  margin: 0 0 8px;
-  font-size: 15px;
+  margin: 0 0 10px;
+  font-size: 17px;
   font-weight: 650;
 }
 
 section p,
 section li {
-  font-size: 13.5px;
-  line-height: 1.8;
+  font-size: 14.5px;
+  line-height: 1.85;
   color: #374151;
 }
 
 section ul {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 20px;
 }
 
 .links {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   padding-top: 4px;
 }
 
 .links a {
-  padding: 6px 14px;
-  font-size: 12.5px;
+  padding: 8px 16px;
+  font-size: 13.5px;
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
 }

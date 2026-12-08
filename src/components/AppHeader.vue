@@ -57,7 +57,7 @@ const nav = [
   width: 100%;
   max-width: var(--content);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 40px;
   height: var(--header-h);
 }
 
@@ -72,8 +72,8 @@ const nav = [
   display: flex;
   align-items: center;
   min-height: 32px;
-  padding: 0 14px;
-  font-size: 14px;
+  padding: 0 16px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--muted);
   border-bottom: 2px solid transparent;
@@ -101,11 +101,11 @@ const nav = [
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text);
   border: 1px solid #d1d5db;
   border-radius: var(--radius-button);
-  padding: 6px 14px;
+  padding: 7px 16px;
   transition: background 0.12s, border-color 0.12s;
 }
 
@@ -116,6 +116,12 @@ const nav = [
 
 .gh-download svg {
   color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .site-header-inner {
+    padding: 0 28px;
+  }
 }
 
 @media (max-width: 820px) {

@@ -78,32 +78,32 @@ onBeforeUnmount(() => clearTimeout(timerId))
 
 <style scoped>
 .contact-page {
-  max-width: 640px;
+  max-width: 760px;
 }
 
 h1 {
-  margin: 0 0 14px;
-  font-size: 24px;
+  margin: 0 0 16px;
+  font-size: 28px;
   font-weight: 700;
 }
 
 .intro {
-  margin: 0 0 24px;
-  font-size: 14px;
-  line-height: 1.9;
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.95;
   color: #374151;
 }
 
 .email-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .email-row a {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
 }
 
@@ -115,7 +115,7 @@ h1 {
   padding: 5px 12px;
   min-height: 32px;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   background: var(--bg);
   border: 1px solid var(--border);
@@ -130,7 +130,7 @@ h1 {
 
 .contact-links {
   display: grid;
-  gap: 12px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -138,15 +138,15 @@ h1 {
 
 .contact-links li {
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
   align-items: baseline;
-  font-size: 13px;
+  font-size: 14px;
   color: #374151;
 }
 
 .contact-links .label {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 

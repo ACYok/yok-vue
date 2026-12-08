@@ -17,25 +17,25 @@ import ProjectCard from '../components/ProjectCard.vue'
 
 <style scoped>
 .page-head {
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .page-head h1 {
-  margin: 0 0 6px;
-  font-size: 24px;
+  margin: 0 0 8px;
+  font-size: 28px;
   font-weight: 700;
 }
 
 .page-head p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
 }
 
 @media (max-width: 820px) {

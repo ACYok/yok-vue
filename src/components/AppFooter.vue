@@ -28,25 +28,31 @@ import { profile } from '../data/profile.js'
   gap: 16px;
   max-width: var(--content);
   margin: 0 auto;
-  padding: 20px 32px;
-  font-size: 12px;
+  padding: 24px 40px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
 }
 
 .footer-links a:hover {
   color: var(--accent);
 }
 
+@media (max-width: 1024px) {
+  .site-footer-inner {
+    padding: 24px 28px;
+  }
+}
+
 @media (max-width: 820px) {
   .site-footer-inner {
     flex-wrap: wrap;
-    padding: 16px 20px;
+    padding: 18px 20px;
   }
 
   .footer-links {

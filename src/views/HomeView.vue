@@ -89,31 +89,31 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 <style scoped>
 .home-layout {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 48px;
-  padding-top: 32px;
-  padding-bottom: 56px;
+  padding-top: 40px;
+  padding-bottom: 80px;
 }
 
 .home-side {
   position: sticky;
-  top: calc(var(--header-h) + 16px);
+  top: calc(var(--header-h) + 20px);
   align-self: start;
-  padding: 20px;
+  padding: 24px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
 }
 
 .side-skills {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid var(--border);
 }
 
 .side-skills h2 {
-  margin: 0 0 9px;
-  font-size: 12px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -121,12 +121,12 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .chips span {
-  padding: 2px 9px;
-  font-size: 11px;
+  padding: 3px 10px;
+  font-size: 12px;
   color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--border);
@@ -141,12 +141,12 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .section-head h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 650;
 }
 
@@ -154,9 +154,9 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
-  padding: 0 12px;
-  font-size: 12.5px;
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--border);
@@ -170,33 +170,33 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .section-sub {
-  margin: 0 0 16px;
-  font-size: 12px;
+  margin: 0 0 18px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 
 .home-tools {
-  margin-top: 32px;
+  margin-top: 44px;
 }
 
 .tool-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .home-tool {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
+  gap: 4px;
+  padding: 14px 16px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -209,7 +209,7 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .home-tool .tool-name {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
@@ -220,16 +220,16 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .home-tool .tool-desc {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .home-posts {
-  margin-top: 32px;
+  margin-top: 44px;
 }
 
 .post-list {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
   background: var(--bg);
@@ -246,8 +246,8 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px 16px;
+  gap: 20px;
+  padding: 16px 18px;
   transition: background 0.12s;
 }
 
@@ -256,34 +256,37 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .post-title {
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 500;
 }
 
 .post-date {
   flex: none;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
-@media (max-width: 1024px) {
-  .tool-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 1100px) {
+  .home-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 36px;
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .home-layout {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding-top: 20px;
-    padding-bottom: 40px;
+    gap: 32px;
+    padding-top: 24px;
+    padding-bottom: 48px;
   }
 
   .home-side {
     position: static;
   }
+}
 
+@media (max-width: 680px) {
   .project-grid {
     grid-template-columns: 1fr;
   }

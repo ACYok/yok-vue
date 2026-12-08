@@ -47,42 +47,42 @@ import { profile } from '../data/profile.js'
 
 <style scoped>
 .about-page {
-  max-width: 760px;
+  max-width: 880px;
 }
 
 h1 {
-  margin: 0 0 18px;
-  font-size: 24px;
+  margin: 0 0 20px;
+  font-size: 28px;
   font-weight: 700;
 }
 
 .intro p {
-  margin: 0 0 12px;
-  font-size: 14px;
-  line-height: 1.9;
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.95;
   color: #374151;
 }
 
 section {
-  margin-top: 28px;
+  margin-top: 36px;
 }
 
 section h2 {
-  margin: 0 0 12px;
-  padding-bottom: 8px;
-  font-size: 15px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  font-size: 17px;
   font-weight: 650;
   border-bottom: 1px solid var(--border);
 }
 
 .skill-groups {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
 .skill-group h3 {
-  margin: 0 0 6px;
-  font-size: 12.5px;
+  margin: 0 0 8px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -90,12 +90,12 @@ section h2 {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .chips span {
-  padding: 2px 9px;
-  font-size: 11.5px;
+  padding: 3px 10px;
+  font-size: 12px;
   color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--border);
@@ -104,39 +104,39 @@ section h2 {
 
 .timeline {
   display: grid;
-  gap: 14px;
+  gap: 18px;
 }
 
 .timeline-item {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
 }
 
 .timeline-item .time {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .timeline-item h3 {
-  margin: 0 0 4px;
-  font-size: 13.5px;
+  margin: 0 0 5px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .timeline-item p,
 section > p {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.8;
+  font-size: 14.5px;
+  line-height: 1.85;
   color: #374151;
 }
 
 .download {
   display: inline-block;
-  margin-top: 28px;
-  padding: 6px 16px;
-  font-size: 12.5px;
+  margin-top: 36px;
+  padding: 8px 18px;
+  font-size: 13.5px;
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
 }
