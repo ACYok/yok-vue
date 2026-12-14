@@ -49,7 +49,7 @@ describe('数据层', () => {
     expect(about.skills.length).toBeGreaterThan(0)
     expect(about.now.trim().length).toBeGreaterThan(0)
     expect(contact.intro.trim().length).toBeGreaterThan(0)
-    expect(typeof contact.wechat).toBe('string')
+    expect(profile.phone).toMatch(/^\d{11}$/)
   })
 
   it('喜好按分组组织', () => {

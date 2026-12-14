@@ -44,6 +44,13 @@ describe('联系页', () => {
     expect(wrapper.get(`a[href="${profile.github}"]`).attributes('target')).toBe('_blank')
   })
 
+  it('提供电话拨打与微信同号说明', () => {
+    const wrapper = mount(ContactView)
+    expect(wrapper.get(`a[href="tel:${profile.phone}"]`).exists()).toBe(true)
+    expect(wrapper.text()).toContain('155 8071 9875')
+    expect(wrapper.text()).toContain('微信同号')
+  })
+
   it('复制邮箱后短暂显示已复制', async () => {
     const writeText = vi.fn().mockResolvedValue()
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
