@@ -1,8 +1,12 @@
-import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
 import ToolsView from '../../src/views/ToolsView.vue'
 import InterestsView from '../../src/views/InterestsView.vue'
 import { toolGroups } from '../../src/data/tools.js'
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 describe('工具页', () => {
   it('渲染分组与外链，外链安全属性正确', () => {
@@ -30,16 +34,61 @@ describe('工具页', () => {
 })
 
 describe('喜好页', () => {
-  it('渲染分组，跳过空分组', () => {
-    const wrapper = mount(InterestsView, {
-      props: {
-        groups: [
-          { group: '空', items: [] },
-          { group: '书', items: [{ title: '书名', note: '一句话' }] },
-        ],
-      },
-    })
-    expect(wrapper.text()).not.toContain('空')
-    expect(wrapper.text()).toContain('书名')
+  const groups = [
+    {
+      group: '音乐',
+      type: 'music',
+      items: [
+        { title: '曲目 A', artist: '歌手 A', cover: '/music/a.jpg', src: '/music/a.mp3' },
+        { title: '曲目 B', artist: '歌手 B', cover: '', src: '/music/b.mp3' },
+      ],
+    },
+    {
+      group: '游戏',
+      type: 'cards',
+      unit: '款',
+      items: [
+        { title: '游戏 A', tags: ['RPG'], cover: '/games/a.jpg', desc: '游戏介绍 A' },
+      ],
+    },
+    {
+      group: '动漫',
+      type: 'cards',
+      unit: '部',
+      items: [{ title: '作品 A', tags: ['热血'], cover: '', desc: '作品说明 A' }],
+    },
+    {
+      group: '运动',
+      type: 'cards',
+      unit: '项',
+      items: [{ title: '运动 A', tags: ['户外'], cover: '', desc: '运动说明 A' }],
+    },
+  ]
+
+  it('渲染音乐播放器与图文卡片分类', () => {
+    const wrapper = mount(InterestsView, { props: { groups } })
+    expect(wrapper.text()).toContain('音乐')
+    expect(wrapper.text()).toContain('曲目 A')
+    expect(wrapper.text()).toContain('歌手 A')
+    expect(wrapper.text()).toContain('游戏 A')
+    expect(wrapper.text()).toContain('游戏介绍 A')
+    expect(wrapper.text()).toContain('动漫')
+    expect(wrapper.text()).toContain('作品说明 A')
+    expect(wrapper.text()).toContain('运动')
+    expect(wrapper.text()).toContain('运动说明 A')
+    expect(wrapper.findAll('.showcase-card')).toHaveLength(3)
+    expect(wrapper.get('.showcase-cover img').attributes('src')).toBe('/games/a.jpg')
+    expect(wrapper.get('.showcase-cover img').attributes('alt')).toContain('游戏 A')
+  })
+
+  it('点击曲目切换并开始播放', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    const wrapper = mount(InterestsView, { props: { groups } })
+    await wrapper.findAll('.track-btn')[1].trigger('click')
+    await flushPromises()
+    expect(wrapper.get('audio').attributes('src')).toBe('/music/b.mp3')
+    expect(play).toHaveBeenCalled()
+    expect(wrapper.find('.track-btn.active').text()).toContain('曲目 B')
   })
 })
