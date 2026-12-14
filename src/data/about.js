@@ -25,17 +25,18 @@ export const about = {
   // 奖项：work 为对应作品名；link 可填站内路径（如 /works/ai-knowledge-base）或外部完整链接，留空则卡片不可点击
   awards: [
     {
-      time: '2026',
+      time: '2026.08',
       title: '第 15 届“中国软件杯”大学生软件设计大赛',
       level: '国家三等奖',
       work: '智径课堂——基于大模型的个性化资源生成与学习多智能体系统',
       link: '/works/pathwise',
     },
-    { time: '2024', title: '中国大学生计算机设计大赛', track: '软件应用与开发类', level: '省级二等奖', work: '（作品名称占位）', link: '' },
-    { time: '2024', title: '中国大学生计算机设计大赛', track: '人工智能实践赛', level: '省级二等奖', work: '（作品名称占位）', link: '' },
-    { time: '2025', title: '中国大学生计算机设计大赛', track: '人工智能实践赛', level: '省级二等奖', work: '（作品名称占位）', link: '' },
-    { time: '2026', title: '中国大学生计算机设计大赛', track: '物联网应用类', level: '省级三等奖', work: '（作品名称占位）', link: '' },
-    { time: '2023', title: '第十四届蓝桥杯全国软件赛', level: '省级三等奖', work: '（作品名称占位）', link: '' },
+    { time: '2026.06', title: '第十九届中国大学生计算机设计大赛', track: '物联网应用类', level: '省级二等奖', work: '农芯智联', link: '' },
+    { time: '2025.06', title: '第十八届中国大学生计算机设计大赛', track: '软件应用与开发类', level: '省级三等奖', work: '睿医慧管-AIot医疗数据智能管理系统'},
+    { time: '2025.06', title: '第十八届中国大学生计算机设计大赛', track: '人工智能实践赛', level: '省级二等奖', work: '基于低压吸附超声波探伤爬壁机器人的智慧控制平台', link: '' },
+    { time: '2024.06', title: '第十七届中国大学生计算机设计大赛', track: '软件应用与开发类', level: '省级二等奖', work: '智引医途', link: '' },
+    { time: '2024.06', title: '第十七届中国大学生计算机设计大赛', track: '人工智能实践赛', level: '省级二等奖', work: '基于大模型的服务机器人', link:'' },
+    { time: '2024.04', title: '第十四届蓝桥杯全国软件赛',track:'个人赛', level: '省级三等奖', work: '', link: '' },
   ],
   now: '近期主要在推进 Agent DeskTop 的后续开发，同时在整理「智径课堂」多智能体学习系统；持续关注大模型 Agent、RAG 与 AI 原生应用方向，并在 CSDN 记录实践与思考。',
 }

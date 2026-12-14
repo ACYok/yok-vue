@@ -164,7 +164,7 @@ function awardCardAttrs(award) {
                 </span>
               </div>
               <p class="award-work">
-                <span class="award-work-label">作品</span>
+                <!-- <span class="award-work-label">作品</span> -->
                 <span class="award-work-name">{{ award.work }}</span>
                 <span v-if="award.link" class="award-arrow" aria-hidden="true">↗</span>
               </p>
@@ -615,13 +615,13 @@ h1 {
   color: #374151;
 }
 
-.award-work-label {
+/* .award-work-label {
   flex: none;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.06em;
   color: var(--muted);
-}
+} */
 
 .award-work-name {
   min-width: 0;
