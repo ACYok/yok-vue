@@ -1,9 +1,11 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { mount, flushPromises } from '@vue/test-utils'
+import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils'
 import AboutView from '../../src/views/AboutView.vue'
 import ContactView from '../../src/views/ContactView.vue'
 import { about } from '../../src/data/about.js'
 import { profile } from '../../src/data/profile.js'
+
+const stubs = { RouterLink: RouterLinkStub }
 
 afterEach(() => {
   vi.useRealTimers()
@@ -12,15 +14,23 @@ afterEach(() => {
 
 describe('关于页', () => {
   it('渲染简介、技能与现在', () => {
-    const wrapper = mount(AboutView)
+    const wrapper = mount(AboutView, { global: { stubs } })
     expect(wrapper.text()).toContain(about.now)
     expect(wrapper.text()).toContain(about.skills[0].group)
     expect(wrapper.text()).toContain(about.timeline[0].title)
   })
 
   it('提供简介下载入口', () => {
-    const wrapper = mount(AboutView)
+    const wrapper = mount(AboutView, { global: { stubs } })
     expect(wrapper.get('a[download]').attributes('href')).toBe('/resume.pdf')
+  })
+
+  it('奖项卡片跳转到站内作品详情', () => {
+    const wrapper = mount(AboutView, { global: { stubs } })
+    const link = wrapper
+      .findAllComponents(RouterLinkStub)
+      .find((item) => item.props('to') === '/works/pathwise')
+    expect(link).toBeTruthy()
   })
 })
 

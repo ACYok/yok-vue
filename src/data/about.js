@@ -1,11 +1,41 @@
 export const about = {
-  intro: ['（第一段自我介绍占位）', '（第二段自我介绍占位）'],
-  skills: [
-    { group: '前端', items: ['Vue3', 'TypeScript'] },
-    { group: '后端', items: ['Node.js', 'Python'] },
-    { group: 'AI', items: ['LLM', 'RAG'] },
-    { group: '工具链', items: ['Git', 'Vite', 'Docker'] },
+  intro: [
+    '我是蒋峰，张家界学院计算机科学与技术专业 2023 级本科生，方向是全栈开发与 AI 应用工程化。',
+    '后端主要使用 Python / FastAPI 与 Java / Spring Boot，前端使用 Vue3 + TypeScript；在 AI 方向有 RAG 检索增强、LangGraph 多智能体编排、向量数据库与知识图谱的实践经验，也做过多模态解析、流式输出与工具调用等工程落地。',
+    '曾参与企业 AI 应用开发实习，从 0 到 1 参与 AI 合同全生命周期管理平台与个性化学习系统，获第 15 届中国软件杯国家三等奖及多项计算机设计大赛省级奖项。习惯把业务需求拆解成可落地的技术方案，也会在 CSDN 记录学习与实践。',
   ],
-  timeline: [{ time: '2023 — 2027', title: '（学校/经历占位）', desc: '（描述占位）' }],
-  now: '（最近在学什么、做什么占位）',
+  skills: [
+    { group: '前端', items: ['Vue2 / Vue3', 'TypeScript', 'Pinia', 'Ant Design Vue', 'UniApp', 'ECharts'] },
+    { group: '后端', items: ['Python', 'FastAPI', 'Django / Flask', 'Java', 'Spring Boot', 'SQLAlchemy', 'MySQL', 'Redis'] },
+    { group: 'AI', items: ['LangChain / LangGraph', 'RAG', 'Milvus', 'Neo4j', 'Prompt Engineering', 'Tool Calling', 'SSE'] },
+    { group: '工具链', items: ['Docker Compose', 'Git', 'Postman'] },
+  ],
+  timeline: [
+    {
+      time: '2026.09 — 2026.12',
+      title: '广州数极人工智能技术有限公司 · AI 应用开发实习生',
+      desc: '参与自研桌面 Agent（Electron 直连 DSH 运行时）、AI 合同全生命周期平台 v2.0 与合同审查 MCP server 开发，负责合同 AI 解析流水线、法规 RAG、提醒待办引擎及多租户权限等模块。',
+    },
+    {
+      time: '2023.09 — 2027.06',
+      title: '张家界学院 · 计算机科学与技术（本科）',
+      desc: '主修 Java、数据结构与算法、数据库、Python 等课程；自学 Spring Boot、Vue 技术栈与大模型应用工程化，获中国软件杯国家三等奖及多项计算机设计大赛省级奖项。',
+    },
+  ],
+  // 奖项：work 为对应作品名；link 可填站内路径（如 /works/ai-knowledge-base）或外部完整链接，留空则卡片不可点击
+  awards: [
+    {
+      time: '2026',
+      title: '第 15 届“中国软件杯”大学生软件设计大赛',
+      level: '国家三等奖',
+      work: '智径课堂——基于大模型的个性化资源生成与学习多智能体系统',
+      link: '/works/pathwise',
+    },
+    { time: '2024', title: '中国大学生计算机设计大赛', track: '软件应用与开发类', level: '省级二等奖', work: '（作品名称占位）', link: '' },
+    { time: '2024', title: '中国大学生计算机设计大赛', track: '人工智能实践赛', level: '省级二等奖', work: '（作品名称占位）', link: '' },
+    { time: '2025', title: '中国大学生计算机设计大赛', track: '人工智能实践赛', level: '省级二等奖', work: '（作品名称占位）', link: '' },
+    { time: '2026', title: '中国大学生计算机设计大赛', track: '物联网应用类', level: '省级三等奖', work: '（作品名称占位）', link: '' },
+    { time: '2023', title: '第十四届蓝桥杯全国软件赛', level: '省级三等奖', work: '（作品名称占位）', link: '' },
+  ],
+  now: '近期主要在推进 Agent DeskTop 的后续开发，同时在整理「智径课堂」多智能体学习系统；持续关注大模型 Agent、RAG 与 AI 原生应用方向，并在 CSDN 记录实践与思考。',
 }

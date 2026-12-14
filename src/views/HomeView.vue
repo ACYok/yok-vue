@@ -9,7 +9,11 @@ import ProjectCard from '../components/ProjectCard.vue'
 
 const featured = projects.slice(0, 4)
 const featuredTools = toolGroups.flatMap((group) => group.items).slice(0, 4)
-const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
+const featuredSkills = about.skills
+  .flatMap((group, column) => group.items.map((item, row) => ({ item, row, column })))
+  .sort((a, b) => a.row - b.row || a.column - b.column)
+  .slice(0, 6)
+  .map((entry) => entry.item)
 </script>
 
 <template>

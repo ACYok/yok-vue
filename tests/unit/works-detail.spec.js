@@ -32,4 +32,11 @@ describe('项目详情', () => {
     expect(wrapper.text()).toContain('AI 知识库问答')
     expect(wrapper.findAll('a[target="_blank"]')).toHaveLength(0)
   })
+
+  it('上线作品在详情页提供在线演示外链', () => {
+    const wrapper = mount(ProjectDetailView, { props: { slug: 'pathwise' }, global: { stubs } })
+    const demo = wrapper.get('a[href="http://pathwise.jiangyijiu.cn"]')
+    expect(demo.attributes('target')).toBe('_blank')
+    expect(demo.attributes('rel')).toBe('noopener noreferrer')
+  })
 })
