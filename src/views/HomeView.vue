@@ -61,7 +61,7 @@ const featuredSkills = about.skills
             rel="noopener noreferrer"
             :aria-label="`${item.name}（在新标签页打开）`"
           >
-            <span class="tool-name">{{ item.name }}<span class="arrow" aria-hidden="true">↗</span></span>
+            <span class="tool-name">{{ item.name }}</span>
             <span class="tool-desc">{{ item.desc }}</span>
           </a>
         </div>
@@ -75,7 +75,7 @@ const featuredSkills = about.skills
             target="_blank"
             rel="noopener noreferrer"
             aria-label="CSDN 主页（在新标签页打开）"
-          >CSDN 主页<span class="ext" aria-hidden="true">↗</span></a>
+          >CSDN 主页</a>
         </div>
         <ul class="post-list">
           <li v-for="post in posts" :key="post.title + post.date">
@@ -184,12 +184,6 @@ const featuredSkills = about.skills
   border-color: var(--accent-soft);
 }
 
-.section-head .ext {
-  margin-left: 4px;
-  font-size: 10px;
-  color: var(--muted);
-}
-
 .section-sub {
   margin: 10px 0 18px;
   font-size: 13px;
@@ -232,12 +226,6 @@ const featuredSkills = about.skills
 .home-tool .tool-name {
   font-size: 13.5px;
   font-weight: 600;
-}
-
-.home-tool .arrow {
-  margin-left: 4px;
-  font-size: 10px;
-  color: var(--accent);
 }
 
 .home-tool .tool-desc {
