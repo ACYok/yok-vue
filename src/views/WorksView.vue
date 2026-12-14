@@ -46,7 +46,10 @@ function formatCount(count) {
 
     <ol class="work-list">
       <li v-for="(project, index) in visibleProjects" :key="project.slug" class="work-item">
-        <RouterLink class="work-card" :to="`/works/${project.slug}`">
+        <RouterLink
+          class="work-card"
+          :to="{ path: `/works/${project.slug}`, query: { from: '/works' } }"
+        >
           <span class="work-index" aria-hidden="true">{{ formatCount(index + 1) }}</span>
           <div class="work-main">
             <div class="work-title-row">

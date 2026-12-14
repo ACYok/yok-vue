@@ -36,7 +36,12 @@ const featuredSkills = about.skills
         </div>
         <p class="section-sub">点击卡片进入项目详情</p>
         <div class="project-grid">
-          <ProjectCard v-for="project in featured" :key="project.slug" :project="project" />
+          <ProjectCard
+            v-for="project in featured"
+            :key="project.slug"
+            :project="project"
+            from="/"
+          />
         </div>
       </section>
 
@@ -195,16 +200,6 @@ const featuredSkills = about.skills
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-}
-
-.home-projects :deep(.repo:hover) {
-  border-color: var(--accent-soft);
-  box-shadow: none;
-  transform: none;
-}
-
-.home-projects :deep(.repo:hover .repo-name) {
-  color: var(--accent);
 }
 
 .home-tools {

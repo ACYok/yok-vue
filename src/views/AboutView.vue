@@ -31,7 +31,7 @@ function awardCardAttrs(award) {
       'aria-label': `${award.title} · ${award.work}（在新标签页打开）`,
     }
   }
-  return { to: award.link }
+  return { to: { path: award.link, query: { from: '/about' } } }
 }
 </script>
 

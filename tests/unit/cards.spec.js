@@ -56,6 +56,9 @@ describe('项目卡片', () => {
       props: { project: projects[0] },
       global: { stubs },
     })
-    expect(wrapper.getComponent(RouterLinkStub).props('to')).toBe('/works/ai-knowledge-base')
+    expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({
+      path: '/works/ai-knowledge-base',
+      query: { from: '/' },
+    })
   })
 })

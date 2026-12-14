@@ -1,11 +1,16 @@
 <script setup>
 defineProps({
   project: { type: Object, required: true },
+  from: { type: String, default: '/' },
 })
 </script>
 
 <template>
-  <RouterLink class="repo" :to="`/works/${project.slug}`">
+  <RouterLink class="repo" :to="{ path: `/works/${project.slug}`, query: { from } }">
+    <div class="repo-meta">
+      <span class="repo-category">{{ project.category }}</span>
+      <span class="repo-year">{{ project.year }}</span>
+    </div>
     <div class="repo-top">
       <span class="repo-name">{{ project.name }}</span>
       <span class="repo-slug">{{ project.slug }}</span>
@@ -26,18 +31,43 @@ defineProps({
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--bg);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.15s;
 }
 
 .repo:hover {
   border-color: var(--accent-soft);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.07);
-  transform: translateY(-2px);
+}
+
+.repo:hover .repo-name {
+  color: var(--accent);
+}
+
+.repo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.repo-category {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--accent);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+}
+
+.repo-year {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .repo-top {
@@ -45,7 +75,6 @@ defineProps({
   align-items: baseline;
   gap: 8px;
   min-width: 0;
-  padding-right: 20px;
 }
 
 .repo-name {
@@ -55,17 +84,17 @@ defineProps({
   font-size: 16.5px;
   font-weight: 600;
   color: var(--text);
+  transition: color 0.14s;
 }
 
 .repo-slug {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
 }
 
 .repo-desc {
   flex: 1;
-  min-height: 48px;
   margin: 0;
   font-size: 14px;
   line-height: 1.7;

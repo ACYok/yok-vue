@@ -1,10 +1,24 @@
 import { describe, it, expect } from 'vitest'
 import { mount, RouterLinkStub } from '@vue/test-utils'
+import { createRouter, createMemoryHistory } from 'vue-router'
 import WorksView from '../../src/views/WorksView.vue'
 import ProjectDetailView from '../../src/views/ProjectDetailView.vue'
 import { projects } from '../../src/data/projects.js'
+import { routes } from '../../src/router/index.js'
 
 const stubs = { RouterLink: RouterLinkStub }
+
+async function mountDetail(slug, from) {
+  const router = createRouter({ history: createMemoryHistory(), routes })
+  const query = from ? `?from=${encodeURIComponent(from)}` : ''
+  await router.push(`/works/${slug}${query}`)
+  await router.isReady()
+  const wrapper = mount(ProjectDetailView, {
+    props: { slug },
+    global: { plugins: [router], stubs },
+  })
+  return wrapper
+}
 
 describe('作品列表', () => {
   it('列出全部项目并链接到详情页', () => {
@@ -12,7 +26,10 @@ describe('作品列表', () => {
     const links = wrapper.findAllComponents(RouterLinkStub)
     expect(links).toHaveLength(projects.length)
     expect(links.map((link) => link.props('to'))).toEqual(
-      projects.map((project) => `/works/${project.slug}`),
+      projects.map((project) => ({
+        path: `/works/${project.slug}`,
+        query: { from: '/works' },
+      })),
     )
     for (const project of projects) {
       expect(wrapper.text()).toContain(project.name)
@@ -30,28 +47,42 @@ describe('作品列表', () => {
 })
 
 describe('项目详情', () => {
-  it('渲染项目内容', () => {
-    const wrapper = mount(ProjectDetailView, { props: { slug: 'ai-knowledge-base' }, global: { stubs } })
+  it('渲染项目内容', async () => {
+    const wrapper = await mountDetail('ai-knowledge-base')
     expect(wrapper.text()).toContain('AI 知识库问答')
     expect(wrapper.text()).toContain('Vue3')
     expect(wrapper.text()).toContain('FastAPI')
   })
 
-  it('未知 slug 显示 404', () => {
-    const wrapper = mount(ProjectDetailView, { props: { slug: 'nope' }, global: { stubs } })
+  it('未知 slug 显示 404', async () => {
+    const wrapper = await mountDetail('nope')
     expect(wrapper.text()).toContain('404')
   })
 
-  it('空外链不渲染按钮', () => {
-    const wrapper = mount(ProjectDetailView, { props: { slug: 'ai-knowledge-base' }, global: { stubs } })
+  it('空外链不渲染按钮', async () => {
+    const wrapper = await mountDetail('ai-knowledge-base')
     expect(wrapper.text()).toContain('AI 知识库问答')
     expect(wrapper.findAll('a[target="_blank"]')).toHaveLength(0)
   })
 
-  it('上线作品在详情页提供在线演示外链', () => {
-    const wrapper = mount(ProjectDetailView, { props: { slug: 'pathwise' }, global: { stubs } })
+  it('上线作品在详情页提供在线演示外链', async () => {
+    const wrapper = await mountDetail('pathwise')
     const demo = wrapper.get('a[href="http://pathwise.jiangyijiu.cn"]')
     expect(demo.attributes('target')).toBe('_blank')
     expect(demo.attributes('rel')).toBe('noopener noreferrer')
+  })
+
+  it('返回按钮跟随来源页面', async () => {
+    const wrapper = await mountDetail('pathwise', '/about')
+    const back = wrapper.findAllComponents(RouterLinkStub)[0]
+    expect(back.props('to')).toBe('/about')
+    expect(back.text()).toContain('返回关于')
+  })
+
+  it('无来源或非法来源时返回作品页', async () => {
+    const wrapper = await mountDetail('pathwise', '//evil.com')
+    const back = wrapper.findAllComponents(RouterLinkStub)[0]
+    expect(back.props('to')).toBe('/works')
+    expect(back.text()).toContain('返回作品')
   })
 })

@@ -29,8 +29,11 @@ describe('关于页', () => {
     const wrapper = mount(AboutView, { global: { stubs } })
     const link = wrapper
       .findAllComponents(RouterLinkStub)
-      .find((item) => item.props('to') === '/works/pathwise')
-    expect(link).toBeTruthy()
+      .find((item) => item.props('to')?.path === '/works/pathwise')
+    expect(link.props('to')).toEqual({
+      path: '/works/pathwise',
+      query: { from: '/about' },
+    })
   })
 })
 
