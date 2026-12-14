@@ -18,9 +18,9 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
       <ProfileCard :profile="profile" />
       <div class="side-skills">
         <h2>技能</h2>
-        <div class="chips">
-          <span v-for="item in featuredSkills" :key="item">{{ item }}</span>
-        </div>
+        <ul class="skill-line">
+          <li v-for="item in featuredSkills" :key="item">{{ item }}</li>
+        </ul>
       </div>
     </aside>
 
@@ -66,7 +66,7 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
             target="_blank"
             rel="noopener noreferrer"
             aria-label="CSDN 主页（在新标签页打开）"
-          >CSDN 主页</a>
+          >CSDN 主页<span class="ext" aria-hidden="true">↗</span></a>
         </div>
         <ul class="post-list">
           <li v-for="post in posts" :key="post.title + post.date">
@@ -112,25 +112,28 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .side-skills h2 {
-  margin: 0 0 10px;
-  font-size: 12.5px;
+  margin: 0 0 8px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--muted);
 }
 
-.chips {
+.skill-line {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.9;
+  color: #4b5563;
 }
 
-.chips span {
-  padding: 3px 10px;
-  font-size: 12px;
-  color: var(--muted);
-  background: var(--soft);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+.skill-line li:not(:last-child)::after {
+  content: "/";
+  margin: 0 7px;
+  color: var(--line-strong);
 }
 
 .home-main {
@@ -141,27 +144,30 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  gap: 16px;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
 .section-head h2 {
   margin: 0;
   font-size: 18px;
   font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .section-head a {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 34px;
-  padding: 0 14px;
-  font-size: 13px;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
-  transition: border-color 0.12s, color 0.12s;
+  transition: border-color 0.14s, color 0.14s;
 }
 
 .section-head a:hover {
@@ -169,8 +175,14 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   border-color: var(--accent-soft);
 }
 
+.section-head .ext {
+  margin-left: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
 .section-sub {
-  margin: 0 0 18px;
+  margin: 10px 0 18px;
   font-size: 13px;
   color: var(--muted);
 }
@@ -181,30 +193,40 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   gap: 20px;
 }
 
+.home-projects :deep(.repo:hover) {
+  border-color: var(--line-strong);
+  box-shadow: none;
+  transform: none;
+}
+
+.home-projects :deep(.repo:hover .repo-name) {
+  color: var(--accent);
+}
+
 .home-tools {
   margin-top: 44px;
 }
 
 .tool-row {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .home-tool {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   padding: 14px 16px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  transition: border-color 0.12s, background 0.12s;
+  transition: border-color 0.14s, background 0.14s;
 }
 
 .home-tool:hover {
-  border-color: var(--accent-soft);
+  border-color: var(--line-strong);
   background: var(--soft);
 }
 
@@ -220,7 +242,7 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .home-tool .tool-desc {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--muted);
 }
 
@@ -229,7 +251,7 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
 }
 
 .post-list {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
   background: var(--bg);
@@ -247,12 +269,18 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  padding: 16px 18px;
-  transition: background 0.12s;
+  padding: 15px 18px;
+  transition: background 0.14s;
 }
 
 .post-list a:hover {
   background: var(--soft);
+}
+
+.post-date {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .post-title {
@@ -260,10 +288,9 @@ const featuredSkills = about.skills.flatMap((group) => group.items).slice(0, 6)
   font-weight: 500;
 }
 
-.post-date {
-  flex: none;
-  font-size: 12.5px;
-  color: var(--muted);
+.post-list a:hover .post-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 1100px) {

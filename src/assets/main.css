@@ -5,9 +5,11 @@
   --muted: #6b7280;
   --decorative: #9ca3af;
   --border: #e5e7eb;
+  --line-strong: #cbd5e1;
   --soft: #f9fafb;
   --accent: #2563eb;
   --accent-soft: #93c5fd;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --radius-card: 10px;
   --radius-button: 6px;
   --content: 1400px;
