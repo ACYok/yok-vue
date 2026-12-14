@@ -198,7 +198,7 @@ const featuredSkills = about.skills
 }
 
 .home-projects :deep(.repo:hover) {
-  border-color: var(--line-strong);
+  border-color: var(--accent-soft);
   box-shadow: none;
   transform: none;
 }

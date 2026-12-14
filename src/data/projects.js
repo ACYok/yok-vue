@@ -2,6 +2,7 @@ export const projects = [
   {
     slug: 'ai-knowledge-base',
     name: 'AI 知识库问答',
+    category: 'AI 应用',
     summary: '基于 RAG 的文档问答应用，支持多格式上传、引用溯源与流式回答。',
     description: '（项目简介占位）',
     role: '（我负责的部分占位）',
@@ -16,6 +17,7 @@ export const projects = [
   {
     slug: 'fullstack-admin',
     name: '全栈管理后台',
+    category: '全栈开发',
     summary: '权限体系、图表看板与自动化报表，前后端一体的管理后台。',
     description: '（项目简介占位）',
     role: '（我负责的部分占位）',
@@ -30,6 +32,7 @@ export const projects = [
   {
     slug: 'dev-toolbox',
     name: '效率工具库',
+    category: '效率工具',
     summary: '日常开发小工具集合：JSON 格式化、时间戳、编码转换等。',
     description: '（项目简介占位）',
     role: '（我负责的部分占位）',
@@ -44,6 +47,7 @@ export const projects = [
   {
     slug: 'mini-agent',
     name: '轻量 AI Agent',
+    category: 'AI 应用',
     summary: '练习用的 Agent 实验框架，聚焦工具调用与多步任务编排。',
     description: '（项目简介占位）',
     role: '（我负责的部分占位）',
@@ -58,6 +62,7 @@ export const projects = [
   {
     slug: 'pathwise',
     name: '智径课堂',
+    category: 'AI 应用',
     summary: '基于 LangGraph 多智能体与 RAG 知识库的 AI Native 个性化学习系统，支持学习路径规划、多模态资源生成与自适应评估。',
     description: '面向高校教育场景的 AI Native 学习系统，基于 LangGraph 搭建多智能体协同架构，结合 RAG 知识库与知识图谱，实现个性化学习路径规划、多模态资源生成与自适应学习评估，支持多课程隔离与全链路流式交互。',
     role: '负责多智能体编排与统一 Agent 基类、RAG 知识增强链路、个性化学习闭环及多课程社区体系；设计基于 LangGraph 的事件总线与 13 个 Agent 协作流程，接入 Milvus 向量检索与 Neo4j 知识图谱，并实现 SSE 实时编排看板。',

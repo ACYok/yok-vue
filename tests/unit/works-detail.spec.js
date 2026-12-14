@@ -2,15 +2,30 @@ import { describe, it, expect } from 'vitest'
 import { mount, RouterLinkStub } from '@vue/test-utils'
 import WorksView from '../../src/views/WorksView.vue'
 import ProjectDetailView from '../../src/views/ProjectDetailView.vue'
-import ProjectCard from '../../src/components/ProjectCard.vue'
 import { projects } from '../../src/data/projects.js'
 
 const stubs = { RouterLink: RouterLinkStub }
 
 describe('作品列表', () => {
-  it('列出全部项目', () => {
+  it('列出全部项目并链接到详情页', () => {
     const wrapper = mount(WorksView, { global: { stubs } })
-    expect(wrapper.findAllComponents(ProjectCard)).toHaveLength(projects.length)
+    const links = wrapper.findAllComponents(RouterLinkStub)
+    expect(links).toHaveLength(projects.length)
+    expect(links.map((link) => link.props('to'))).toEqual(
+      projects.map((project) => `/works/${project.slug}`),
+    )
+    for (const project of projects) {
+      expect(wrapper.text()).toContain(project.name)
+    }
+  })
+
+  it('按分类筛选作品', async () => {
+    const wrapper = mount(WorksView, { global: { stubs } })
+    const category = projects[0].category
+    const button = wrapper.findAll('.category-btn').find((item) => item.text() === category)
+    await button.trigger('click')
+    const expected = projects.filter((project) => project.category === category)
+    expect(wrapper.findAllComponents(RouterLinkStub)).toHaveLength(expected.length)
   })
 })
 
