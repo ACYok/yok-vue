@@ -1,15 +1,15 @@
 export const about = {
   meta: ['计算机科学与技术 · 2023 级', '方向：全栈开发与 AI 应用工程化'],
   intro: [
-    '我是蒋峰，张家界学院计算机科学与技术专业 2023 级本科生，方向是全栈开发与 AI 应用工程化。',
-    '后端主要使用 Python / FastAPI 与 Java / Spring Boot，前端使用 Vue3 + TypeScript；在 AI 方向有 RAG 检索增强、LangGraph 多智能体编排、向量数据库与知识图谱的实践经验，也做过多模态解析、流式输出与工具调用等工程落地。',
-    '曾参与企业 AI 应用开发实习，从 0 到 1 参与 AI 合同全生命周期管理平台与个性化学习系统，获第 15 届中国软件杯国家三等奖及多项计算机设计大赛省级奖项。习惯把业务需求拆解成可落地的技术方案，也会在 CSDN 记录学习与实践。',
+    '我是蒋峰，张家界学院计算机科学与技术专业 2023 级本科生，专注于全栈开发与 AI 应用工程化。习惯把业务需求拆解成可落地的技术方案，也乐于在 CSDN 记录实践与思考。',
+    '后端以 Python / FastAPI 为主，前端使用 Vue 3 / React + TypeScript；AI 方向有 RAG 检索增强、LangGraph 多智能体编排、向量数据库与知识图谱的实践经验，也做过工具调用、流式输出与多模态解析等工程落地。',
+    '曾在企业参与 AI 应用开发实习，参与 AI 合同全生命周期管理平台与自研对话式 Agent 桌面端开发；独立开发的「智径课堂」获第 15 届中国软件杯国家三等奖，并获多项中国大学生计算机设计大赛省级奖项。',
   ],
   skills: [
-    { group: '前端', items: ['Vue2 / Vue3', 'TypeScript', 'Pinia', 'Ant Design Vue', 'UniApp', 'ECharts'] },
-    { group: '后端', items: ['Python', 'FastAPI', 'Django / Flask', 'Java', 'Spring Boot', 'SQLAlchemy', 'MySQL', 'Redis'] },
-    { group: 'AI', items: ['LangChain / LangGraph', 'RAG', 'Milvus', 'Neo4j', 'Prompt Engineering', 'Tool Calling', 'SSE'] },
-    { group: '工具链', items: ['Docker Compose', 'Git', 'Postman'] },
+    { group: '前端', items: ['Vue 2 / Vue 3', 'React', 'TypeScript', 'Pinia', 'Ant Design Vue', 'UniApp', 'ECharts'] },
+    { group: '后端', items: ['Python', 'FastAPI', 'Flask / Django', 'Java', 'Spring Boot', 'SQLAlchemy', 'MySQL', 'Redis', 'SQLite'] },
+    { group: 'AI 应用', items: ['LangChain / LangGraph', 'RAG', 'Milvus', 'Qdrant', 'Neo4j', 'Tool Calling', 'MCP', 'Prompt Engineering', 'SSE'] },
+    { group: '工具链', items: ['Electron', 'Vite', 'Docker Compose', 'Git', 'Postman'] },
   ],
   timeline: [
     {
@@ -39,5 +39,5 @@ export const about = {
     { time: '2024.06', title: '第十七届中国大学生计算机设计大赛', track: '人工智能实践赛', level: '省级二等奖', work: '基于大模型的服务机器人', link:'' },
     { time: '2024.04', title: '第十四届蓝桥杯全国软件赛',track:'个人赛', level: '省级三等奖', work: '', link: '' },
   ],
-  now: '近期主要在推进 Agent DeskTop 的后续开发，同时在整理「智径课堂」多智能体学习系统；持续关注大模型 Agent、RAG 与 AI 原生应用方向，并在 CSDN 记录实践与思考。',
+  now: '近期在持续推进桌面 Agent 项目，打磨工具调用、MCP 接入与交互细节；同时整理「智径课堂」多智能体学习系统的项目沉淀。持续关注大模型 Agent、RAG 与 AI 原生应用，并在 CSDN 记录实践与思考。',
 }
