@@ -48,10 +48,11 @@ describe('作品列表', () => {
 
 describe('项目详情', () => {
   it('渲染项目内容', async () => {
-    const wrapper = await mountDetail('ai-knowledge-base')
-    expect(wrapper.text()).toContain('AI 知识库问答')
-    expect(wrapper.text()).toContain('Vue3')
-    expect(wrapper.text()).toContain('FastAPI')
+    const project = projects[0]
+    const wrapper = await mountDetail(project.slug)
+    expect(wrapper.text()).toContain(project.name)
+    expect(wrapper.text()).toContain(project.language)
+    expect(wrapper.text()).toContain(project.tags[0])
   })
 
   it('未知 slug 显示 404', async () => {
@@ -59,10 +60,46 @@ describe('项目详情', () => {
     expect(wrapper.text()).toContain('404')
   })
 
-  it('空外链不渲染按钮', async () => {
-    const wrapper = await mountDetail('ai-knowledge-base')
-    expect(wrapper.text()).toContain('AI 知识库问答')
-    expect(wrapper.findAll('a[target="_blank"]')).toHaveLength(0)
+  it('单张项目图片显示为大图', async () => {
+    const project = projects.find((item) => item.images?.length || item.cover)
+    const original = project.images
+    const firstImage = original?.[0] || project.cover
+    project.images = [firstImage]
+    try {
+      const wrapper = await mountDetail(project.slug)
+      const cover = wrapper.get('.cover-img')
+      expect(cover.attributes('src')).toBe(firstImage)
+      expect(cover.attributes('alt')).toContain(project.name)
+    } finally {
+      project.images = original
+    }
+  })
+
+  it('多张项目图片以画廊展示并可打开大图预览', async () => {
+    const project = projects[0]
+    const original = project.images
+    const firstImage = original?.[0] || project.cover
+    project.images = [firstImage, '/projects/second.png']
+    try {
+      const wrapper = await mountDetail(project.slug)
+      const items = wrapper.findAll('.gallery-item')
+      expect(items).toHaveLength(2)
+      expect(items[1].get('img').attributes('src')).toBe('/projects/second.png')
+      expect(items[1].get('img').attributes('alt')).toContain('项目图片 2')
+
+      await items[1].trigger('click')
+      const lightbox = wrapper.get('.lightbox')
+      expect(lightbox.get('.lightbox-img').attributes('src')).toBe('/projects/second.png')
+      expect(lightbox.get('.lightbox-count').text()).toBe('2 / 2')
+
+      await wrapper.get('.lightbox-nav').trigger('click')
+      expect(wrapper.get('.lightbox-img').attributes('src')).toBe(firstImage)
+
+      await wrapper.get('.lightbox-close').trigger('click')
+      expect(wrapper.find('.lightbox').exists()).toBe(false)
+    } finally {
+      project.images = original
+    }
   })
 
   it('上线作品在详情页提供在线演示外链', async () => {

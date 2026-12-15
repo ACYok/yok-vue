@@ -41,23 +41,25 @@ describe('个人信息卡', () => {
 
 describe('项目卡片', () => {
   it('渲染名称、短名、简介、语言与标签', () => {
+    const project = projects[0]
     const wrapper = mount(ProjectCard, {
-      props: { project: projects[0] },
+      props: { project },
       global: { stubs },
     })
-    expect(wrapper.text()).toContain('AI 知识库问答')
-    expect(wrapper.text()).toContain('ai-knowledge-base')
-    expect(wrapper.text()).toContain('Vue3')
-    expect(wrapper.text()).toContain('FastAPI')
+    expect(wrapper.text()).toContain(project.name)
+    expect(wrapper.text()).toContain(project.slug)
+    expect(wrapper.text()).toContain(project.language)
+    expect(wrapper.text()).toContain(project.tags[0])
   })
 
   it('链接到项目详情路由', () => {
+    const project = projects[0]
     const wrapper = mount(ProjectCard, {
-      props: { project: projects[0] },
+      props: { project },
       global: { stubs },
     })
     expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({
-      path: '/works/ai-knowledge-base',
+      path: `/works/${project.slug}`,
       query: { from: '/' },
     })
   })

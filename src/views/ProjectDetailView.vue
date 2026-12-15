@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { getProjectBySlug } from '../data/projects.js'
 import NotFoundView from './NotFoundView.vue'
@@ -9,7 +9,154 @@ const props = defineProps({
 })
 
 const project = computed(() => getProjectBySlug(props.slug))
+const images = computed(() => {
+  const current = project.value
+  if (!current) return []
+  if (Array.isArray(current.images) && current.images.length) {
+    return current.images.filter(Boolean)
+  }
+  return current.cover ? [current.cover] : []
+})
 const route = useRoute()
+
+const galleryRef = ref(null)
+const galleryWidth = ref(0)
+const imageRatios = ref({})
+const GALLERY_GAP = 16
+const TARGET_ROW_HEIGHT = 220
+
+function onGalleryImageLoad(index, event) {
+  const { naturalWidth, naturalHeight } = event.target
+  if (!naturalWidth || !naturalHeight) return
+  imageRatios.value = {
+    ...imageRatios.value,
+    [index]: naturalWidth / naturalHeight,
+  }
+}
+
+function updateGalleryWidth() {
+  galleryWidth.value = galleryRef.value?.clientWidth || 0
+}
+
+const galleryItems = computed(() => {
+  const list = images.value
+  const width = galleryWidth.value
+  if (!list.length) return []
+  if (!width || width <= 760) {
+    return list.map((_, index) => ({ index, style: null }))
+  }
+
+  const ratios = list.map((_, index) => imageRatios.value[index] || 4 / 3)
+  const rows = []
+  let row = []
+  let rowSum = 0
+
+  ratios.forEach((ratio, index) => {
+    const nextSum = rowSum + ratio
+    const nextWidth = nextSum * TARGET_ROW_HEIGHT + GALLERY_GAP * row.length
+    if (row.length && nextWidth > width) {
+      rows.push({ items: row, sum: rowSum })
+      row = []
+      rowSum = 0
+    }
+    row.push({ index, ratio })
+    rowSum += ratio
+  })
+  if (row.length) rows.push({ items: row, sum: rowSum })
+
+  const result = []
+  let previousHeight = TARGET_ROW_HEIGHT
+
+  rows.forEach((rowData, rowIndex) => {
+    const count = rowData.items.length
+    const gaps = GALLERY_GAP * (count - 1)
+    const isLast = rowIndex === rows.length - 1
+    const filledHeight = (width - gaps) / rowData.sum
+    let height
+
+    if (isLast && rowIndex > 0) {
+      height =
+        count === 1 || filledHeight > previousHeight * 1.25
+          ? previousHeight
+          : filledHeight
+    } else {
+      const maxStretch = TARGET_ROW_HEIGHT * (count === 1 ? 1.8 : 3.5)
+      height = filledHeight <= maxStretch ? filledHeight : TARGET_ROW_HEIGHT
+    }
+
+    previousHeight = height
+    rowData.items.forEach((item) => {
+      result[item.index] = {
+        index: item.index,
+        style: {
+          flex: '0 0 auto',
+          width: `${item.ratio * height}px`,
+          height: `${height}px`,
+        },
+      }
+    })
+  })
+  return result
+})
+
+function galleryItemStyle(index) {
+  const ratio = imageRatios.value[index] || 4 / 3
+  const layoutStyle = galleryItems.value[index]?.style || {}
+  return { '--ratio': ratio, ...layoutStyle }
+}
+
+const viewerIndex = ref(null)
+
+function openViewer(index) {
+  viewerIndex.value = index
+}
+
+function closeViewer() {
+  viewerIndex.value = null
+}
+
+function prevImage() {
+  if (viewerIndex.value === null) return
+  viewerIndex.value = (viewerIndex.value - 1 + images.value.length) % images.value.length
+}
+
+function nextImage() {
+  if (viewerIndex.value === null) return
+  viewerIndex.value = (viewerIndex.value + 1) % images.value.length
+}
+
+function onKeydown(event) {
+  if (viewerIndex.value === null) return
+  if (event.key === 'Escape') closeViewer()
+  else if (event.key === 'ArrowLeft') prevImage()
+  else if (event.key === 'ArrowRight') nextImage()
+}
+
+watch(
+  () => props.slug,
+  () => {
+    viewerIndex.value = null
+    imageRatios.value = {}
+  },
+)
+
+let galleryObserver
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  window.addEventListener('resize', updateGalleryWidth)
+  updateGalleryWidth()
+  if (typeof ResizeObserver !== 'undefined' && galleryRef.value) {
+    galleryObserver = new ResizeObserver(updateGalleryWidth)
+    galleryObserver.observe(galleryRef.value)
+  }
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('resize', updateGalleryWidth)
+  galleryObserver?.disconnect()
+})
 
 const backTarget = computed(() => {
   const raw = route?.query?.from
@@ -90,8 +237,35 @@ const backLabel = computed(() => {
       </aside>
     </header>
 
-    <div class="cover" :style="project.cover ? { backgroundImage: `url(${project.cover})` } : undefined">
-      <span v-if="!project.cover">（项目封面占位）</span>
+    <div v-if="images.length === 1" class="cover">
+      <img
+        class="cover-img"
+        :src="images[0]"
+        :alt="`${project.name} 项目图片 1`"
+      />
+    </div>
+
+    <div v-else-if="images.length > 1" ref="galleryRef" class="gallery">
+      <button
+        v-for="(image, index) in images"
+        :key="image + index"
+        type="button"
+        class="gallery-item"
+        :style="galleryItemStyle(index)"
+        :aria-label="`查看 ${project.name} 项目图片 ${index + 1}`"
+        @click="openViewer(index)"
+      >
+        <img
+          :src="image"
+          :alt="`${project.name} 项目图片 ${index + 1}`"
+          loading="lazy"
+          @load="onGalleryImageLoad(index, $event)"
+        />
+      </button>
+    </div>
+
+    <div v-else class="cover">
+      <span class="cover-placeholder">（项目封面占位）</span>
     </div>
 
     <div class="detail-body">
@@ -126,6 +300,46 @@ const backLabel = computed(() => {
           </ul>
         </div>
       </section>
+    </div>
+
+    <div
+      v-if="viewerIndex !== null"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="项目图片预览"
+      @click.self="closeViewer"
+    >
+      <div class="lightbox-inner">
+        <button
+          class="lightbox-close"
+          type="button"
+          aria-label="关闭图片预览"
+          @click="closeViewer"
+        >×</button>
+        <img
+          class="lightbox-img"
+          :src="images[viewerIndex]"
+          :alt="`${project.name} 项目图片 ${viewerIndex + 1}`"
+        />
+        <div class="lightbox-bar">
+          <button
+            v-if="images.length > 1"
+            class="lightbox-nav"
+            type="button"
+            aria-label="上一张"
+            @click="prevImage"
+          >←</button>
+          <span class="lightbox-count">{{ viewerIndex + 1 }} / {{ images.length }}</span>
+          <button
+            v-if="images.length > 1"
+            class="lightbox-nav"
+            type="button"
+            aria-label="下一张"
+            @click="nextImage"
+          >→</button>
+        </div>
+      </div>
     </div>
   </article>
 </template>
@@ -310,15 +524,161 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 280px;
   margin: 24px 0 28px;
-  background-color: var(--soft);
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
+  background: var(--soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  color: var(--muted);
+}
+
+.cover-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 520px;
+}
+
+.cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 280px;
   font-size: 13px;
+  color: var(--muted);
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 16px;
+  margin: 24px 0 28px;
+}
+
+.gallery-item {
+  display: block;
+  flex: 1 1 260px;
+  aspect-ratio: var(--ratio, 4 / 3);
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  cursor: zoom-in;
+  transition: border-color 0.14s;
+}
+
+.gallery-item:hover {
+  border-color: var(--accent-soft);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+}
+
+.lightbox-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 130px);
+  background: var(--bg);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: #ffffff;
+  background: rgba(17, 24, 39, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+
+.lightbox-close:hover {
+  background: rgba(55, 65, 81, 0.95);
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 14px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.lightbox-count {
+  min-width: 52px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .detail-body {
@@ -413,6 +773,37 @@ h1 {
   }
 }
 
+@media (max-width: 760px) {
+  .gallery {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin: 20px 0 24px;
+  }
+
+  .gallery-item {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio, 4 / 3);
+    margin-left: 0 !important;
+  }
+
+  .gallery-item img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .lightbox {
+    padding: 16px;
+  }
+
+  .lightbox-close {
+    top: -8px;
+    right: -8px;
+  }
+}
+
 @media (max-width: 640px) {
   h1 {
     font-size: 26px;
@@ -423,8 +814,15 @@ h1 {
   }
 
   .cover {
-    height: 200px;
     margin: 20px 0 24px;
+  }
+
+  .cover-img {
+    max-height: 320px;
+  }
+
+  .cover-placeholder {
+    height: 200px;
   }
 
   .detail-body {
