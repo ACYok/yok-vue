@@ -34,6 +34,8 @@ defineProps({
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-height: 260px;
+  overflow: hidden;
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -96,11 +98,16 @@ defineProps({
 }
 
 .repo-desc {
+  display: -webkit-box;
   flex: 1;
   margin: 0;
+  overflow: hidden;
   font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
 }
 
 .repo-languages {

@@ -66,6 +66,10 @@ const csdnName = computed(() => accountName(props.profile.csdn))
         <span class="key">email</span>
         <a class="value" :href="`mailto:${profile.email}`">{{ profile.email }}</a>
       </li>
+      <li v-if="profile.phone">
+        <span class="key">phone</span>
+        <a class="value" :href="`tel:${profile.phone}`">{{ profile.phone }}</a>
+      </li>
       <li>
         <span class="key">csdn</span>
         <a

@@ -31,7 +31,10 @@ const featuredSkills = about.skills
     <div class="home-main">
       <section class="home-projects">
         <div class="section-head">
-          <h2>项目</h2>
+          <div class="section-title">
+            <span class="section-index" aria-hidden="true">01</span>
+            <h2>项目</h2>
+          </div>
           <RouterLink to="/works">查看全部</RouterLink>
         </div>
         <p class="section-sub">点击卡片进入项目详情</p>
@@ -47,7 +50,10 @@ const featuredSkills = about.skills
 
       <section class="home-tools">
         <div class="section-head">
-          <h2>常用工具</h2>
+          <div class="section-title">
+            <span class="section-index" aria-hidden="true">02</span>
+            <h2>常用工具</h2>
+          </div>
           <RouterLink to="/tools">全部工具</RouterLink>
         </div>
         <p class="section-sub">每天会打开的几个站点</p>
@@ -69,7 +75,10 @@ const featuredSkills = about.skills
 
       <section class="home-posts">
         <div class="section-head">
-          <h2>最近在写</h2>
+          <div class="section-title">
+            <span class="section-index" aria-hidden="true">03</span>
+            <h2>最近在写</h2>
+          </div>
           <a
             :href="profile.csdn"
             target="_blank"
@@ -159,6 +168,20 @@ const featuredSkills = about.skills
   border-bottom: 1px solid var(--border);
 }
 
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
 .section-head h2 {
   margin: 0;
   font-size: 18px;
@@ -219,7 +242,7 @@ const featuredSkills = about.skills
 }
 
 .home-tool:hover {
-  border-color: var(--line-strong);
+  border-color: var(--accent-soft);
   background: var(--soft);
 }
 
@@ -266,7 +289,8 @@ const featuredSkills = about.skills
 
 .post-date {
   flex: none;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   color: var(--muted);
 }
 

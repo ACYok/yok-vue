@@ -5,7 +5,7 @@ import ProfileCard from '../../src/components/ProfileCard.vue'
 import ProjectCard from '../../src/components/ProjectCard.vue'
 import { projects } from '../../src/data/projects.js'
 
-it('渲染个人信息与前四个项目', () => {
+it('渲染个人信息与精选项目', () => {
   const wrapper = mount(HomeView, { global: { stubs: { RouterLink: RouterLinkStub } } })
   expect(wrapper.findComponent(ProfileCard).exists()).toBe(true)
   expect(wrapper.findAllComponents(ProjectCard)).toHaveLength(Math.min(4, projects.length))
