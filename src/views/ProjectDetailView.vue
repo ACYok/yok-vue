@@ -396,7 +396,7 @@ const backLabel = computed(() => {
   color: var(--text);
   background: var(--soft);
   border-radius: 4px;
-  transition: color 0.14s, background 0.14s, transform 0.14s;
+  transition: color 0.14s, background 0.14s;
 }
 
 .back:hover {
@@ -407,7 +407,6 @@ const backLabel = computed(() => {
 .back:hover .back-icon {
   color: var(--accent);
   background: #eff6ff;
-  transform: translateX(-2px);
 }
 
 .detail-head {
