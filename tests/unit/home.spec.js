@@ -5,10 +5,44 @@ import ProfileCard from '../../src/components/ProfileCard.vue'
 import ProjectCard from '../../src/components/ProjectCard.vue'
 import { projects } from '../../src/data/projects.js'
 
+const stubs = { RouterLink: RouterLinkStub }
+
 it('渲染个人信息与精选项目', () => {
-  const wrapper = mount(HomeView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+  const wrapper = mount(HomeView, { global: { stubs } })
   expect(wrapper.findComponent(ProfileCard).exists()).toBe(true)
   expect(wrapper.findAllComponents(ProjectCard)).toHaveLength(Math.min(4, projects.length))
   const more = wrapper.findAllComponents(RouterLinkStub).find((link) => link.props('to') === '/works')
   expect(more.text()).toContain('查看全部')
+})
+
+describe('首页快捷搜索', () => {
+  it('按关键词过滤项目、工具、文章与页面', async () => {
+    const wrapper = mount(HomeView, { global: { stubs } })
+    const input = wrapper.get('.search-input')
+    await input.trigger('focus')
+
+    await input.setValue(projects[0].name)
+    expect(wrapper.findAll('.search-result').length).toBeGreaterThan(0)
+    expect(wrapper.text()).toContain(projects[0].name)
+
+    await input.setValue('GitHub')
+    expect(wrapper.text()).toContain('工具')
+
+    await input.setValue('关于')
+    expect(wrapper.text()).toContain('页面')
+
+    await input.setValue('不存在的关键词xyz')
+    expect(wrapper.text()).toContain('没有找到')
+  })
+
+  it('Esc 清空搜索并关闭结果', async () => {
+    const wrapper = mount(HomeView, { global: { stubs } })
+    const input = wrapper.get('.search-input')
+    await input.trigger('focus')
+    await input.setValue('GitHub')
+    expect(wrapper.find('.search-panel').exists()).toBe(true)
+    await input.trigger('keydown', { key: 'Escape' })
+    expect(wrapper.find('.search-panel').exists()).toBe(false)
+    expect(input.element.value).toBe('')
+  })
 })
