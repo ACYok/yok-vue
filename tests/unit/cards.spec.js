@@ -22,6 +22,7 @@ describe('个人信息卡', () => {
     expect(wrapper.text()).toContain('城市占位')
     expect(wrapper.get('a[href="mailto:you@example.com"]').exists()).toBe(true)
     expect(wrapper.get('a[href="tel:13800000000"]').exists()).toBe(true)
+    expect(wrapper.text()).toContain('138 0000 0000')
     expect(wrapper.get(`a[href="${fixture.github}"]`).attributes('target')).toBe('_blank')
     expect(wrapper.get(`a[href="${fixture.csdn}"]`).attributes('target')).toBe('_blank')
     expect(wrapper.text()).toContain('yok.dev')

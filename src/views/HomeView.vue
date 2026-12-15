@@ -286,6 +286,15 @@ onBeforeUnmount(() => {
             :project="project"
             from="/"
           />
+          <RouterLink
+            v-if="featured.length % 2 === 1"
+            class="project-more"
+            to="/works"
+          >
+            <span class="more-kicker">ALL WORKS</span>
+            <span class="more-title">查看全部作品</span>
+            <span class="more-meta">共 {{ projects.length }} 个项目</span>
+          </RouterLink>
         </div>
       </section>
 
@@ -625,6 +634,47 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+}
+
+.project-more {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 180px;
+  padding: 22px;
+  background: var(--soft);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.project-more:hover {
+  background: var(--bg);
+  border-color: var(--accent-soft);
+}
+
+.more-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.more-title {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--text);
+  transition: color 0.14s;
+}
+
+.project-more:hover .more-title {
+  color: var(--accent);
+}
+
+.more-meta {
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
 .home-tools {

@@ -14,6 +14,12 @@ function accountName(url) {
 
 const githubName = computed(() => accountName(props.profile.github))
 const csdnName = computed(() => accountName(props.profile.csdn))
+const phoneDisplay = computed(() => {
+  const phone = props.profile.phone || ''
+  return /^\d{11}$/.test(phone)
+    ? `${phone.slice(0, 3)} ${phone.slice(3, 7)} ${phone.slice(7)}`
+    : phone
+})
 </script>
 
 <template>
@@ -68,7 +74,7 @@ const csdnName = computed(() => accountName(props.profile.csdn))
       </li>
       <li v-if="profile.phone">
         <span class="key">phone</span>
-        <a class="value" :href="`tel:${profile.phone}`">{{ profile.phone }}</a>
+        <a class="value" :href="`tel:${profile.phone}`">{{ phoneDisplay }}</a>
       </li>
       <li>
         <span class="key">csdn</span>

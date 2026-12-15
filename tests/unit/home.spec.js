@@ -15,6 +15,9 @@ it('渲染个人信息与精选项目', () => {
   expect(wrapper.findAllComponents(ProjectCard)).toHaveLength(Math.min(4, projects.length))
   const more = wrapper.findAllComponents(RouterLinkStub).find((link) => link.props('to') === '/works')
   expect(more.text()).toContain('查看全部')
+  if (projects.length % 2 === 1) {
+    expect(wrapper.find('.project-more').text()).toContain('查看全部作品')
+  }
 })
 
 describe('更新日志页', () => {
