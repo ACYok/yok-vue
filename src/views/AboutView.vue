@@ -61,7 +61,6 @@ function awardCardAttrs(award) {
         <section id="about-intro" class="about-section" aria-labelledby="about-intro-title">
           <div class="block-head">
             <div class="block-title">
-              <span class="block-index" aria-hidden="true">01</span>
               <h2 id="about-intro-title">简介</h2>
             </div>
           </div>
@@ -77,7 +76,6 @@ function awardCardAttrs(award) {
         <section id="about-now" class="about-section" aria-labelledby="about-now-title">
           <div class="block-head">
             <div class="block-title">
-              <span class="block-index" aria-hidden="true">02</span>
               <h2 id="about-now-title">现在</h2>
             </div>
           </div>
@@ -94,7 +92,6 @@ function awardCardAttrs(award) {
       <section id="about-skills" class="about-section" aria-labelledby="about-skills-title">
         <div class="block-head">
           <div class="block-title">
-            <span class="block-index" aria-hidden="true">03</span>
             <h2 id="about-skills-title">技能</h2>
           </div>
           <span class="block-meta">{{ about.skills.length }} 组 · {{ skillCount }} 项</span>
@@ -116,7 +113,6 @@ function awardCardAttrs(award) {
       <section id="about-experience" class="about-section" aria-labelledby="about-experience-title">
         <div class="block-head">
           <div class="block-title">
-            <span class="block-index" aria-hidden="true">04</span>
             <h2 id="about-experience-title">经历</h2>
           </div>
         </div>
@@ -137,7 +133,6 @@ function awardCardAttrs(award) {
       <section id="about-awards" class="about-section" aria-labelledby="about-awards-title">
         <div class="block-head">
           <div class="block-title">
-            <span class="block-index" aria-hidden="true">05</span>
             <h2 id="about-awards-title">奖项</h2>
           </div>
           <span class="block-meta">{{ formatCount(about.awards.length) }} 项</span>
@@ -291,13 +286,6 @@ h1 {
   align-items: baseline;
   gap: 10px;
   min-width: 0;
-}
-
-.block-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 
 .block-head h2 {

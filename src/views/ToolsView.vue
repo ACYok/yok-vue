@@ -39,7 +39,6 @@ function formatCount(count) {
       >
         <div class="group-head">
           <div class="group-title">
-            <span class="group-index" aria-hidden="true">{{ formatCount(index + 1) }}</span>
             <h2 :id="`tool-group-${index}`">{{ group.name }}</h2>
           </div>
           <span class="group-count">{{ formatCount(group.items.length) }} 项</span>
@@ -151,13 +150,6 @@ h1 {
   align-items: baseline;
   gap: 10px;
   min-width: 0;
-}
-
-.group-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 
 .group-head h2 {

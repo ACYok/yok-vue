@@ -273,7 +273,6 @@ onBeforeUnmount(() => {
       <section class="home-projects">
         <div class="section-head">
           <div class="section-title">
-            <span class="section-index" aria-hidden="true">01</span>
             <h2>项目</h2>
           </div>
           <RouterLink to="/works">查看全部</RouterLink>
@@ -300,7 +299,6 @@ onBeforeUnmount(() => {
       <section class="home-tools">
         <div class="section-head">
           <div class="section-title">
-            <span class="section-index" aria-hidden="true">02</span>
             <h2>常用工具</h2>
           </div>
           <RouterLink to="/tools">全部工具</RouterLink>
@@ -324,7 +322,6 @@ onBeforeUnmount(() => {
       <section class="home-posts">
         <div class="section-head">
           <div class="section-title">
-            <span class="section-index" aria-hidden="true">03</span>
             <h2>最近在写</h2>
           </div>
           <a
@@ -352,7 +349,6 @@ onBeforeUnmount(() => {
       <section class="home-updates">
         <div class="section-head">
           <div class="section-title">
-            <span class="section-index" aria-hidden="true">04</span>
             <h2>最近动态</h2>
           </div>
           <RouterLink to="/updates">查看全部</RouterLink>
@@ -588,13 +584,6 @@ onBeforeUnmount(() => {
   align-items: baseline;
   gap: 10px;
   min-width: 0;
-}
-
-.section-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 
 .section-head h2 {

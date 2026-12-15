@@ -831,6 +831,15 @@ h1 {
   min-width: 0;
 }
 
+.md-index {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
 .md-section h2 {
   display: flex;
   align-items: baseline;
@@ -842,15 +851,6 @@ h1 {
   line-height: 1.4;
   letter-spacing: -0.01em;
   border-bottom: 1px solid var(--border);
-}
-
-.md-index {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 
 .md-text {

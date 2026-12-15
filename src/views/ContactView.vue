@@ -15,10 +15,6 @@ const phoneDisplay = computed(() => {
     : phone
 })
 
-function formatCount(count) {
-  return String(count).padStart(2, '0')
-}
-
 async function copyValue(text, field) {
   let copiedOk = false
   if (navigator.clipboard?.writeText) {
@@ -85,14 +81,23 @@ onBeforeUnmount(() => clearTimeout(timerId))
     <div class="contact-grid">
       <section class="contact-card email-card" aria-labelledby="contact-email">
         <div class="card-top">
-          <span class="card-index" aria-hidden="true">01</span>
-          <span class="card-label">email</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3.5" width="12" height="9" rx="1.5" />
+              <path d="m2.5 4.5 5.5 4 5.5-4" />
+            </svg>
+          </span>
         </div>
         <h2 id="contact-email">邮箱</h2>
         <div class="value-row">
           <a class="email-link" :href="`mailto:${profile.email}`">{{ profile.email }}</a>
-          <button class="copy-email" type="button" @click="copyEmail">
-            {{ copied === 'email' ? '已复制' : '复制邮箱' }}
+          <button
+            class="copy-email"
+            :class="{ copied: copied === 'email' }"
+            type="button"
+            @click="copyEmail"
+          >
+            <span aria-live="polite">{{ copied === 'email' ? '已复制' : '复制邮箱' }}</span>
           </button>
         </div>
         <p class="card-note">项目合作、技术交流或日常闲聊，都欢迎来信。</p>
@@ -100,14 +105,22 @@ onBeforeUnmount(() => clearTimeout(timerId))
 
       <section class="contact-card phone-card" aria-labelledby="contact-phone">
         <div class="card-top">
-          <span class="card-index" aria-hidden="true">02</span>
-          <span class="card-label">phone</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.4 2.5H3.3a.8.8 0 0 0-.8.8c0 5.5 4.7 10.2 10.2 10.2a.8.8 0 0 0 .8-.8v-2.1a.8.8 0 0 0-.6-.8l-2.1-.5a.8.8 0 0 0-.8.3l-.7 1a8.6 8.6 0 0 1-4.2-4.2l1-.7a.8.8 0 0 0 .3-.8l-.5-2.1a.8.8 0 0 0-.7-.6Z" />
+            </svg>
+          </span>
         </div>
         <h2 id="contact-phone">电话 / 微信</h2>
         <div class="value-row">
           <a class="phone-link" :href="`tel:${profile.phone}`">{{ phoneDisplay }}</a>
-          <button class="copy-phone" type="button" @click="copyPhone">
-            {{ copied === 'phone' ? '已复制' : '复制号码' }}
+          <button
+            class="copy-phone"
+            :class="{ copied: copied === 'phone' }"
+            type="button"
+            @click="copyPhone"
+          >
+            <span aria-live="polite">{{ copied === 'phone' ? '已复制' : '复制号码' }}</span>
           </button>
         </div>
         <p class="card-note">微信同号，可通过手机号添加；添加时请简单备注来意。</p>
@@ -121,9 +134,11 @@ onBeforeUnmount(() => clearTimeout(timerId))
         aria-label="GitHub（在新标签页打开）"
       >
         <div class="card-top">
-          <span class="card-index" aria-hidden="true">03</span>
-          <span class="card-label">github</span>
-          <span class="channel-arrow" aria-hidden="true">↗</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33v-1.16c-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.61-.42.05-.41.05-.41.68.05 1.03.7 1.03.7.6 1.03 1.58.73 1.96.56.06-.44.23-.73.42-.9-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.4 6.4 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.59 3.17-3.09 3.33.24.21.46.62.46 1.26v1.87c0 .18.12.4.47.33A6.75 6.75 0 0 0 8 1.25Z" />
+            </svg>
+          </span>
         </div>
         <div class="channel-main">
           <h2>GitHub</h2>
@@ -140,9 +155,12 @@ onBeforeUnmount(() => clearTimeout(timerId))
         aria-label="CSDN 主页（在新标签页打开）"
       >
         <div class="card-top">
-          <span class="card-index" aria-hidden="true">04</span>
-          <span class="card-label">csdn</span>
-          <span class="channel-arrow" aria-hidden="true">↗</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" />
+              <path d="M5 5.5h6M5 8h6M5 10.5h4" />
+            </svg>
+          </span>
         </div>
         <div class="channel-main">
           <h2>CSDN</h2>
@@ -153,8 +171,11 @@ onBeforeUnmount(() => clearTimeout(timerId))
 
       <section class="contact-card topics-card" aria-labelledby="contact-topics">
         <div class="card-top">
-          <span class="card-index" aria-hidden="true">05</span>
-          <span class="card-label">topics</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 3h9A1.5 1.5 0 0 1 14 4.5v5a1.5 1.5 0 0 1-1.5 1.5H8l-2.8 2.2V11H3.5A1.5 1.5 0 0 1 2 9.5v-5A1.5 1.5 0 0 1 3.5 3Z" />
+            </svg>
+          </span>
         </div>
         <h2 id="contact-topics">可以聊什么</h2>
         <ul class="topic-list">
@@ -167,13 +188,16 @@ onBeforeUnmount(() => clearTimeout(timerId))
 
       <section class="contact-card tips-card" aria-labelledby="contact-tips">
         <div class="card-top">
-          <span class="card-index" aria-hidden="true">06</span>
-          <span class="card-label">tips</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="6" />
+              <path d="M8 7.4v3.1M8 5.2v.1" />
+            </svg>
+          </span>
         </div>
         <h2 id="contact-tips">联系提示</h2>
         <ul class="tip-list">
-          <li v-for="(tip, index) in contact.tips" :key="tip">
-            <span class="tip-index" aria-hidden="true">{{ formatCount(index + 1) }}</span>
+          <li v-for="tip in contact.tips" :key="tip">
             <span>{{ tip }}</span>
           </li>
         </ul>
@@ -251,16 +275,19 @@ h1 {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  transition: border-color 0.14s;
+  transition: border-color 0.14s, background 0.14s;
 }
 
 .email-card {
   grid-column: span 4;
+  background: linear-gradient(160deg, #f8fbff 0%, #eff6ff 100%);
+  border-color: #dbeafe;
   border-left: 3px solid var(--accent);
 }
 
 .phone-card {
   grid-column: span 2;
+  border-left: 3px solid var(--accent-soft);
 }
 
 .channel-card {
@@ -276,6 +303,7 @@ h1 {
 }
 
 a.channel-card:hover {
+  background: var(--soft);
   border-color: var(--accent-soft);
 }
 
@@ -286,28 +314,28 @@ a.channel-card:hover h2 {
 .card-top {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 14px;
 }
 
-.card-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
+.card-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #4b5563;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
 }
 
-.card-label {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.channel-arrow {
-  margin-left: auto;
-  font-size: 11px;
+.email-card .card-icon,
+.phone-card .card-icon {
   color: var(--accent);
+  background: #eff6ff;
+  border-color: #dbeafe;
 }
 
 .contact-card h2 {
@@ -328,7 +356,7 @@ a.channel-card:hover h2 {
 
 .email-link,
 .phone-link {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--text);
   overflow-wrap: anywhere;
@@ -342,7 +370,7 @@ a.channel-card:hover h2 {
 
 .copy-email {
   min-height: 32px;
-  padding: 5px 12px;
+  padding: 6px 12px;
   font: inherit;
   font-size: 13px;
   color: var(--muted);
@@ -350,12 +378,12 @@ a.channel-card:hover h2 {
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
   cursor: pointer;
-  transition: border-color 0.14s, color 0.14s;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
 }
 
 .copy-phone {
   min-height: 32px;
-  padding: 5px 12px;
+  padding: 6px 12px;
   font: inherit;
   font-size: 13px;
   color: var(--muted);
@@ -363,7 +391,7 @@ a.channel-card:hover h2 {
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
   cursor: pointer;
-  transition: border-color 0.14s, color 0.14s;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
 }
 
 .copy-email:hover,
@@ -372,12 +400,23 @@ a.channel-card:hover h2 {
   color: var(--accent);
 }
 
+.copy-email.copied,
+.copy-phone.copied {
+  color: var(--accent);
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
 .card-note {
   margin: auto 0 0;
   padding-top: 4px;
   font-size: 13.5px;
   line-height: 1.7;
   color: var(--muted);
+}
+
+.email-card .card-note {
+  color: #4b5563;
 }
 
 .channel-main {
@@ -406,19 +445,45 @@ a.channel-card:hover h2 {
   color: var(--muted);
 }
 
-.topic-list {
+.topic-list,
+.tip-list {
   display: grid;
-  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.topic-list li,
+.tip-list li {
+  align-items: baseline;
+  padding: 10px 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
 .topic-list li {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr);
-  gap: 12px;
-  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.tip-list li {
+  color: #374151;
+}
+
+.topic-list li:first-child,
+.tip-list li:first-child {
+  padding-top: 0;
+}
+
+.topic-list li:last-child,
+.tip-list li:last-child {
+  padding-bottom: 0;
+}
+
+.topic-list li + li,
+.tip-list li + li {
+  border-top: 1px solid var(--border);
 }
 
 .topic-title {
@@ -428,33 +493,7 @@ a.channel-card:hover h2 {
 
 .topic-desc {
   min-width: 0;
-  font-size: 13.5px;
-  line-height: 1.75;
   color: var(--muted);
-}
-
-.tip-list {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tip-list li {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  gap: 4px;
-  font-size: 13.5px;
-  line-height: 1.75;
-  color: #374151;
-}
-
-.tip-index {
-  padding-top: 2px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--accent);
 }
 
 @media (max-width: 900px) {
@@ -502,7 +541,7 @@ a.channel-card:hover h2 {
 
   .email-link,
   .phone-link {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .topic-list li {

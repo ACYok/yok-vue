@@ -18,7 +18,6 @@ const visibleGroups = computed(() =>
 const totalItems = computed(() =>
   visibleGroups.value.reduce((sum, group) => sum + group.items.length, 0),
 )
-const cardStartIndex = computed(() => (musicGroup.value ? 2 : 1))
 const tracks = computed(() => musicGroup.value?.items || [])
 
 const audioRef = ref(null)
@@ -153,7 +152,6 @@ onBeforeUnmount(() => {
       <section v-if="musicGroup" aria-labelledby="interest-music">
         <div class="section-head">
           <div class="section-title">
-            <span class="section-index" aria-hidden="true">01</span>
             <h2 id="interest-music">{{ musicGroup.group }}</h2>
           </div>
           <span class="section-meta">{{ formatCount(tracks.length) }} {{ musicGroup.unit || '首' }}</span>
@@ -261,7 +259,6 @@ onBeforeUnmount(() => {
                   type="button"
                   @click="selectTrack(index)"
                 >
-                  <span class="track-index" aria-hidden="true">{{ formatCount(index + 1) }}</span>
                   <span class="track-info">
                     <span class="track-title">{{ track.title }}</span>
                     <span class="track-artist">{{ track.artist }}</span>
@@ -281,9 +278,6 @@ onBeforeUnmount(() => {
       >
         <div class="section-head">
           <div class="section-title">
-            <span class="section-index" aria-hidden="true">
-              {{ formatCount(cardStartIndex + index) }}
-            </span>
             <h2 :id="`interest-cards-${index}`">{{ group.group }}</h2>
           </div>
           <span class="section-meta">
@@ -323,11 +317,8 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="showcase-body">
-              <div class="showcase-top">
-                <span class="showcase-index" aria-hidden="true">
-                  {{ formatCount(itemIndex + 1) }}
-                </span>
-                <div v-if="item.tags?.length" class="showcase-tags">
+              <div v-if="item.tags?.length" class="showcase-top">
+                <div class="showcase-tags">
                   <span v-for="tag in item.tags" :key="tag">{{ tag }}</span>
                 </div>
               </div>
@@ -420,13 +411,6 @@ h1 {
   display: flex;
   align-items: baseline;
   gap: 10px;
-}
-
-.section-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 
 .section-head h2 {
@@ -631,17 +615,6 @@ h1 {
   border-color: #bfdbfe;
 }
 
-.track-index {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.track-btn.active .track-index {
-  color: var(--accent);
-}
-
 .track-info {
   display: flex;
   flex: 1;
@@ -758,13 +731,6 @@ h1 {
   align-items: center;
   gap: 8px;
   margin-bottom: 6px;
-}
-
-.showcase-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 
 .showcase-tags {

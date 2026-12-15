@@ -45,12 +45,11 @@ function formatCount(count) {
     </div>
 
     <ol class="work-list">
-      <li v-for="(project, index) in visibleProjects" :key="project.slug" class="work-item">
+      <li v-for="project in visibleProjects" :key="project.slug" class="work-item">
         <RouterLink
           class="work-card"
           :to="{ path: `/works/${project.slug}`, query: { from: '/works' } }"
         >
-          <span class="work-index" aria-hidden="true">{{ formatCount(index + 1) }}</span>
           <div class="work-main">
             <div class="work-title-row">
               <h2 class="work-name">{{ project.name }}</h2>
@@ -173,9 +172,9 @@ h1 {
 
 .work-card {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  grid-template-areas: 'index main side';
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'main side';
+  gap: 20px;
   align-items: start;
   padding: 22px 24px;
   background: var(--bg);
@@ -186,16 +185,6 @@ h1 {
 
 .work-card:hover {
   border-color: var(--accent-soft);
-}
-
-.work-index {
-  grid-area: index;
-  padding-top: 3px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  transition: color 0.14s;
 }
 
 .work-main {
@@ -295,10 +284,6 @@ h1 {
   border-radius: 50%;
 }
 
-.work-card:hover .work-index {
-  color: var(--accent);
-}
-
 .work-card:hover .work-name {
   color: var(--accent);
 }
@@ -322,10 +307,10 @@ h1 {
   }
 
   .work-card {
-    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      'index main'
-      'index side';
+      'main'
+      'side';
     gap: 12px;
     padding: 18px;
   }
