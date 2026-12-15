@@ -8,7 +8,7 @@ import NotFoundView from '../../src/views/NotFoundView.vue'
 describe('应用外壳与路由', () => {
   it('路由表与设计一致', () => {
     expect(routes.map((r) => r.path)).toEqual([
-      '/', '/about', '/updates', '/works', '/works/:slug', '/contact', '/tools', '/interests', '/:pathMatch(.*)*',
+      '/', '/about', '/updates', '/works', '/works/:slug', '/contact', '/sites', '/interests', '/:pathMatch(.*)*',
     ])
   })
 

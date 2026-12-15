@@ -7,7 +7,7 @@ const nav = [
   { label: '博客', href: profile.csdn, external: true },
   { label: '作品', to: '/works' },
   { label: '联系', to: '/contact' },
-  { label: '工具', to: '/tools' },
+  { label: '站点', to: '/sites' },
   { label: '喜好', to: '/interests' },
   { label: '动态', to: '/updates' },
 ]

@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { profile } from '../data/profile.js'
 import { projects } from '../data/projects.js'
-import { toolGroups } from '../data/tools.js'
+import { siteGroups } from '../data/sites.js'
 import { about } from '../data/about.js'
 import { posts } from '../data/posts.js'
 import { sortedUpdates } from '../data/updates.js'
@@ -13,7 +13,7 @@ import UpdateList from '../components/UpdateList.vue'
 
 const featured = projects.slice(0, 4)
 const recentUpdates = sortedUpdates.slice(0, 3)
-const featuredTools = toolGroups.flatMap((group) => group.items).slice(0, 4)
+const featuredSites = siteGroups.flatMap((group) => group.items).slice(0, 4)
 const featuredSkills = about.skills
   .flatMap((group, column) => group.items.map((item, row) => ({ item, row, column })))
   .sort((a, b) => a.row - b.row || a.column - b.column)
@@ -25,7 +25,7 @@ const pageEntries = [
   { title: '关于', subtitle: '个人简介、技能、经历与奖项', path: '/about' },
   { title: '作品', subtitle: '全部项目与作品列表', path: '/works' },
   { title: '联系', subtitle: '邮箱、电话 / 微信与社交链接', path: '/contact' },
-  { title: '工具', subtitle: '常用网站与工具导航', path: '/tools' },
+  { title: '站点', subtitle: '常用网站与站点导航', path: '/sites' },
   { title: '喜好', subtitle: '音乐播放器、游戏与动漫', path: '/interests' },
   { title: '动态', subtitle: '站点与项目更新日志', path: '/updates' },
   { title: '博客', subtitle: 'CSDN 技术文章', url: profile.csdn, external: true },
@@ -55,11 +55,11 @@ const searchItems = computed(() => {
     })
   }
 
-  for (const group of toolGroups) {
+  for (const group of siteGroups) {
     for (const item of group.items) {
       items.push({
-        key: `tool-${group.name}-${item.name}`,
-        type: '工具',
+        key: `site-${group.name}-${item.name}`,
+        type: '站点',
         title: item.name,
         subtitle: `${group.name} · ${item.desc}`,
         keywords: `${item.name} ${item.desc} ${group.name}`.toLowerCase(),
@@ -218,7 +218,7 @@ onBeforeUnmount(() => {
             v-model="query"
             class="search-input"
             type="search"
-            placeholder="搜索项目、工具、文章或页面…"
+            placeholder="搜索项目、站点、文章或页面…"
             aria-label="快捷搜索"
             role="combobox"
             aria-autocomplete="list"
@@ -299,13 +299,13 @@ onBeforeUnmount(() => {
       <section class="home-tools">
         <div class="section-head">
           <div class="section-title">
-            <h2>常用工具</h2>
+            <h2>常用站点</h2>
           </div>
-          <RouterLink to="/tools">全部工具</RouterLink>
+          <RouterLink to="/sites">全部站点</RouterLink>
         </div>
         <div class="tool-row">
           <a
-            v-for="item in featuredTools"
+            v-for="item in featuredSites"
             :key="item.name"
             class="home-tool"
             :href="item.url"

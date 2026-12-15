@@ -1,17 +1,17 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
-import ToolsView from '../../src/views/ToolsView.vue'
+import SitesView from '../../src/views/SitesView.vue'
 import InterestsView from '../../src/views/InterestsView.vue'
-import { toolGroups } from '../../src/data/tools.js'
+import { siteGroups } from '../../src/data/sites.js'
 
 afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('工具页', () => {
+describe('站点页', () => {
   it('渲染分组与外链，外链安全属性正确', () => {
-    const wrapper = mount(ToolsView)
-    expect(wrapper.text()).toContain(toolGroups[0].name)
+    const wrapper = mount(SitesView)
+    expect(wrapper.text()).toContain(siteGroups[0].name)
     const links = wrapper.findAll('a[target="_blank"]')
     expect(links.length).toBeGreaterThan(0)
     for (const link of links) {
@@ -20,7 +20,7 @@ describe('工具页', () => {
   })
 
   it('跳过空分组', () => {
-    const wrapper = mount(ToolsView, {
+    const wrapper = mount(SitesView, {
       props: {
         groups: [
           { name: '空分组', items: [] },
@@ -30,6 +30,21 @@ describe('工具页', () => {
     })
     expect(wrapper.text()).not.toContain('空分组')
     expect(wrapper.text()).toContain('有内容')
+  })
+
+  it('按分组展示站点卡片并使用站点 favicon', async () => {
+    const wrapper = mount(SitesView)
+    const groups = siteGroups.filter((group) => group.items.length > 0)
+    expect(wrapper.findAll('.site-group')).toHaveLength(groups.length)
+    expect(wrapper.get('.group-head h2').text()).toBe(groups[0].name)
+
+    const total = groups.reduce((sum, group) => sum + group.items.length, 0)
+    expect(wrapper.findAll('img.site-favicon')).toHaveLength(total)
+    expect(wrapper.get('img.site-favicon').attributes('src')).toBe('https://github.com/favicon.ico')
+    expect(wrapper.text()).not.toContain(groups[0].items[0].desc)
+
+    await wrapper.get('img.site-favicon').trigger('error')
+    expect(wrapper.find('.site-favicon-fallback').exists()).toBe(true)
   })
 })
 

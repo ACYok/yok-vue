@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { profile } from '../../src/data/profile.js'
 import { projects, getProjectBySlug } from '../../src/data/projects.js'
-import { toolGroups } from '../../src/data/tools.js'
+import { siteGroups } from '../../src/data/sites.js'
 import { interests } from '../../src/data/interests.js'
 import { about } from '../../src/data/about.js'
 import { contact } from '../../src/data/contact.js'
@@ -44,8 +44,8 @@ describe('数据层', () => {
     expect(getProjectBySlug('nope')).toBeUndefined()
   })
 
-  it('工具条目都有 https 地址', () => {
-    for (const group of toolGroups) {
+  it('站点条目都有 https 地址', () => {
+    for (const group of siteGroups) {
       for (const item of group.items) {
         expect(item.url).toMatch(/^https:\/\//)
       }

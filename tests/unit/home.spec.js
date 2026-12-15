@@ -53,7 +53,7 @@ describe('首页快捷搜索', () => {
     expect(wrapper.text()).toContain(projects[0].name)
 
     await input.setValue('GitHub')
-    expect(wrapper.text()).toContain('工具')
+    expect(wrapper.text()).toContain('站点')
 
     await input.setValue('关于')
     expect(wrapper.text()).toContain('页面')

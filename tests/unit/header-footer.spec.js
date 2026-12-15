@@ -10,7 +10,7 @@ describe('顶部导航', () => {
   it('导航项顺序正确', () => {
     const wrapper = mount(AppHeader, { global: { stubs: { RouterLink: RouterLinkStub } } })
     const labels = wrapper.findAll('.site-nav a').map((a) => a.text().replace('↗', '').trim())
-    expect(labels).toEqual(['首页', '关于', '博客', '作品', '联系', '工具', '喜好', '动态'])
+    expect(labels).toEqual(['首页', '关于', '博客', '作品', '联系', '站点', '喜好', '动态'])
   })
 
   it('博客外链新标签页打开', () => {
