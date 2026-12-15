@@ -14,6 +14,7 @@
         <ul>
           <li><RouterLink to="/works">作品</RouterLink></li>
           <li><RouterLink to="/about">关于</RouterLink></li>
+          <li><RouterLink to="/updates">动态</RouterLink></li>
           <li><RouterLink to="/tools">工具</RouterLink></li>
           <li><RouterLink to="/interests">喜好</RouterLink></li>
           <li><RouterLink to="/contact">联系</RouterLink></li>

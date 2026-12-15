@@ -9,6 +9,7 @@ const nav = [
   { label: '联系', to: '/contact' },
   { label: '工具', to: '/tools' },
   { label: '喜好', to: '/interests' },
+  { label: '动态', to: '/updates' },
 ]
 </script>
 

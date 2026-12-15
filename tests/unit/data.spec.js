@@ -5,6 +5,7 @@ import { toolGroups } from '../../src/data/tools.js'
 import { interests } from '../../src/data/interests.js'
 import { about } from '../../src/data/about.js'
 import { contact } from '../../src/data/contact.js'
+import { updates } from '../../src/data/updates.js'
 
 describe('数据层', () => {
   it('profile 包含必要字段', () => {
@@ -63,6 +64,18 @@ describe('数据层', () => {
     for (const group of interests) {
       expect(typeof group.group).toBe('string')
       expect(Array.isArray(group.items)).toBe(true)
+    }
+  })
+
+  it('最近动态字段完整', () => {
+    expect(updates.length).toBeGreaterThan(0)
+    for (const item of updates) {
+      expect(item).toMatchObject({
+        date: expect.any(String),
+        tag: expect.any(String),
+        title: expect.any(String),
+        desc: expect.any(String),
+      })
     }
   })
 })

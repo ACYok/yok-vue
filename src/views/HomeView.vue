@@ -6,10 +6,13 @@ import { projects } from '../data/projects.js'
 import { toolGroups } from '../data/tools.js'
 import { about } from '../data/about.js'
 import { posts } from '../data/posts.js'
+import { sortedUpdates } from '../data/updates.js'
 import ProfileCard from '../components/ProfileCard.vue'
 import ProjectCard from '../components/ProjectCard.vue'
+import UpdateList from '../components/UpdateList.vue'
 
 const featured = projects.slice(0, 4)
+const recentUpdates = sortedUpdates.slice(0, 3)
 const featuredTools = toolGroups.flatMap((group) => group.items).slice(0, 4)
 const featuredSkills = about.skills
   .flatMap((group, column) => group.items.map((item, row) => ({ item, row, column })))
@@ -24,6 +27,7 @@ const pageEntries = [
   { title: '联系', subtitle: '邮箱、电话 / 微信与社交链接', path: '/contact' },
   { title: '工具', subtitle: '常用网站与工具导航', path: '/tools' },
   { title: '喜好', subtitle: '音乐播放器、游戏与动漫', path: '/interests' },
+  { title: '动态', subtitle: '站点与项目更新日志', path: '/updates' },
   { title: '博客', subtitle: 'CSDN 技术文章', url: profile.csdn, external: true },
 ]
 
@@ -336,6 +340,17 @@ onBeforeUnmount(() => {
             </a>
           </li>
         </ul>
+      </section>
+
+      <section class="home-updates">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-index" aria-hidden="true">04</span>
+            <h2>最近动态</h2>
+          </div>
+          <RouterLink to="/updates">查看全部</RouterLink>
+        </div>
+        <UpdateList :items="recentUpdates" />
       </section>
     </div>
   </div>
@@ -695,6 +710,10 @@ onBeforeUnmount(() => {
 .post-list a:hover .post-title {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.home-updates {
+  margin-top: 44px;
 }
 
 @media (max-width: 1100px) {
