@@ -682,19 +682,26 @@ h1 {
 /* 图文卡片分类 */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .showcase-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
   min-width: 0;
+  padding: 14px;
   overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   transition: border-color 0.14s;
+}
+
+.showcase-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .showcase-card:hover {
@@ -703,10 +710,12 @@ h1 {
 
 .showcase-cover {
   position: relative;
+  width: 140px;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
   background: var(--soft);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 .cover-placeholder {
@@ -716,9 +725,16 @@ h1 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: 6px;
+  padding: 6px;
+  font-size: 11px;
+  text-align: center;
   color: var(--muted);
+}
+
+.cover-placeholder svg {
+  width: 26px;
+  height: 26px;
 }
 
 .showcase-cover img {
@@ -727,13 +743,13 @@ h1 {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  background: var(--soft);
+  object-fit: contain;
 }
 
 .showcase-body {
-  display: flex;
-  flex-direction: column;
-  padding: 16px 18px 18px;
+  min-width: 0;
+  padding: 2px 2px 2px 0;
 }
 
 .showcase-top {
@@ -741,7 +757,7 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .showcase-index {
@@ -767,8 +783,8 @@ h1 {
 }
 
 .showcase-body h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
+  margin: 0 0 6px;
+  font-size: 15.5px;
   font-weight: 650;
   letter-spacing: -0.01em;
 }
@@ -792,9 +808,11 @@ h1 {
     border-top: 1px solid var(--border);
     border-left: none;
   }
+}
 
+@media (max-width: 960px) {
   .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
@@ -838,8 +856,22 @@ h1 {
     max-width: none;
   }
 
-  .card-grid {
-    grid-template-columns: 1fr;
+  .showcase-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .showcase-cover {
+    width: 104px;
+  }
+
+  .showcase-body h3 {
+    font-size: 15px;
+  }
+
+  .showcase-body p {
+    font-size: 13px;
   }
 }
 </style>
