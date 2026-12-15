@@ -80,15 +80,15 @@ onBeforeUnmount(() => clearTimeout(timerId))
 
     <div class="contact-grid">
       <section class="contact-card email-card" aria-labelledby="contact-email">
-        <div class="card-top">
+        <div class="card-head">
           <span class="card-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="3.5" width="12" height="9" rx="1.5" />
               <path d="m2.5 4.5 5.5 4 5.5-4" />
             </svg>
           </span>
+          <h2 id="contact-email">邮箱</h2>
         </div>
-        <h2 id="contact-email">邮箱</h2>
         <div class="value-row">
           <a class="email-link" :href="`mailto:${profile.email}`">{{ profile.email }}</a>
           <button
@@ -97,6 +97,9 @@ onBeforeUnmount(() => clearTimeout(timerId))
             type="button"
             @click="copyEmail"
           >
+            <svg v-if="copied === 'email'" class="copy-check" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3.5 8.5 3 3 6-7" />
+            </svg>
             <span aria-live="polite">{{ copied === 'email' ? '已复制' : '复制邮箱' }}</span>
           </button>
         </div>
@@ -104,14 +107,14 @@ onBeforeUnmount(() => clearTimeout(timerId))
       </section>
 
       <section class="contact-card phone-card" aria-labelledby="contact-phone">
-        <div class="card-top">
+        <div class="card-head">
           <span class="card-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5.4 2.5H3.3a.8.8 0 0 0-.8.8c0 5.5 4.7 10.2 10.2 10.2a.8.8 0 0 0 .8-.8v-2.1a.8.8 0 0 0-.6-.8l-2.1-.5a.8.8 0 0 0-.8.3l-.7 1a8.6 8.6 0 0 1-4.2-4.2l1-.7a.8.8 0 0 0 .3-.8l-.5-2.1a.8.8 0 0 0-.7-.6Z" />
             </svg>
           </span>
+          <h2 id="contact-phone">电话 / 微信</h2>
         </div>
-        <h2 id="contact-phone">电话 / 微信</h2>
         <div class="value-row">
           <a class="phone-link" :href="`tel:${profile.phone}`">{{ phoneDisplay }}</a>
           <button
@@ -120,6 +123,9 @@ onBeforeUnmount(() => clearTimeout(timerId))
             type="button"
             @click="copyPhone"
           >
+            <svg v-if="copied === 'phone'" class="copy-check" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3.5 8.5 3 3 6-7" />
+            </svg>
             <span aria-live="polite">{{ copied === 'phone' ? '已复制' : '复制号码' }}</span>
           </button>
         </div>
@@ -133,14 +139,12 @@ onBeforeUnmount(() => clearTimeout(timerId))
         rel="noopener noreferrer"
         aria-label="GitHub（在新标签页打开）"
       >
-        <div class="card-top">
+        <div class="card-head">
           <span class="card-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
               <path d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33v-1.16c-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.61-.42.05-.41.05-.41.68.05 1.03.7 1.03.7.6 1.03 1.58.73 1.96.56.06-.44.23-.73.42-.9-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.4 6.4 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.59 3.17-3.09 3.33.24.21.46.62.46 1.26v1.87c0 .18.12.4.47.33A6.75 6.75 0 0 0 8 1.25Z" />
             </svg>
           </span>
-        </div>
-        <div class="channel-main">
           <h2>GitHub</h2>
           <span class="channel-handle">{{ githubDisplay }}</span>
         </div>
@@ -154,15 +158,13 @@ onBeforeUnmount(() => clearTimeout(timerId))
         rel="noopener noreferrer"
         aria-label="CSDN 主页（在新标签页打开）"
       >
-        <div class="card-top">
+        <div class="card-head">
           <span class="card-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" />
               <path d="M5 5.5h6M5 8h6M5 10.5h4" />
             </svg>
           </span>
-        </div>
-        <div class="channel-main">
           <h2>CSDN</h2>
           <span class="channel-handle">{{ csdnDisplay }}</span>
         </div>
@@ -170,14 +172,14 @@ onBeforeUnmount(() => clearTimeout(timerId))
       </a>
 
       <section class="contact-card topics-card" aria-labelledby="contact-topics">
-        <div class="card-top">
+        <div class="card-head">
           <span class="card-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3.5 3h9A1.5 1.5 0 0 1 14 4.5v5a1.5 1.5 0 0 1-1.5 1.5H8l-2.8 2.2V11H3.5A1.5 1.5 0 0 1 2 9.5v-5A1.5 1.5 0 0 1 3.5 3Z" />
             </svg>
           </span>
+          <h2 id="contact-topics">可以聊什么</h2>
         </div>
-        <h2 id="contact-topics">可以聊什么</h2>
         <ul class="topic-list">
           <li v-for="topic in contact.topics" :key="topic.title">
             <span class="topic-title">{{ topic.title }}</span>
@@ -187,15 +189,15 @@ onBeforeUnmount(() => clearTimeout(timerId))
       </section>
 
       <section class="contact-card tips-card" aria-labelledby="contact-tips">
-        <div class="card-top">
+        <div class="card-head">
           <span class="card-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="8" cy="8" r="6" />
               <path d="M8 7.4v3.1M8 5.2v.1" />
             </svg>
           </span>
+          <h2 id="contact-tips">联系提示</h2>
         </div>
-        <h2 id="contact-tips">联系提示</h2>
         <ul class="tip-list">
           <li v-for="tip in contact.tips" :key="tip">
             <span>{{ tip }}</span>
@@ -311,10 +313,11 @@ a.channel-card:hover h2 {
   color: var(--accent);
 }
 
-.card-top {
+.card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   margin-bottom: 14px;
 }
 
@@ -339,7 +342,7 @@ a.channel-card:hover h2 {
 }
 
 .contact-card h2 {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 17px;
   font-weight: 650;
   letter-spacing: -0.01em;
@@ -368,7 +371,18 @@ a.channel-card:hover h2 {
   color: var(--accent);
 }
 
+.email-link:focus-visible,
+.phone-link:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .copy-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 32px;
   padding: 6px 12px;
   font: inherit;
@@ -382,6 +396,10 @@ a.channel-card:hover h2 {
 }
 
 .copy-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 32px;
   padding: 6px 12px;
   font: inherit;
@@ -392,6 +410,10 @@ a.channel-card:hover h2 {
   border-radius: var(--radius-button);
   cursor: pointer;
   transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+
+.copy-check {
+  flex: none;
 }
 
 .copy-email:hover,
@@ -417,18 +439,6 @@ a.channel-card:hover h2 {
 
 .email-card .card-note {
   color: #4b5563;
-}
-
-.channel-main {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.channel-main h2 {
-  margin: 0;
 }
 
 .channel-handle {
@@ -496,7 +506,7 @@ a.channel-card:hover h2 {
   color: var(--muted);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
