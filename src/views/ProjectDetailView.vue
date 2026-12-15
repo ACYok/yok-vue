@@ -170,11 +170,11 @@ const backTarget = computed(() => {
 
 const backLabel = computed(() => {
   const labels = {
-    '/': '← 返回首页',
-    '/about': '← 返回关于',
-    '/works': '← 返回作品',
+    '/': '返回首页',
+    '/about': '返回关于',
+    '/works': '返回作品',
   }
-  return labels[backTarget.value] || '← 返回'
+  return labels[backTarget.value] || '返回'
 })
 </script>
 
@@ -182,9 +182,23 @@ const backLabel = computed(() => {
   <NotFoundView v-if="!project" />
 
   <article v-else class="container page project-detail">
-    <RouterLink class="back" :to="backTarget">{{ backLabel }}</RouterLink>
-
     <header class="detail-head">
+      <div class="head-top">
+        <RouterLink class="back" :to="backTarget">
+          <span class="back-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M9.5 3.5 5 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="back-text">{{ backLabel }}</span>
+        </RouterLink>
+        <nav class="crumb" aria-label="面包屑">
+          <RouterLink to="/works">作品</RouterLink>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current" aria-current="page">{{ project.name }}</span>
+        </nav>
+      </div>
+
       <div class="head-main">
         <p class="eyebrow">PROJECT</p>
         <h1>
@@ -353,18 +367,36 @@ const backLabel = computed(() => {
 </template>
 
 <style scoped>
+.project-detail {
+  padding-top: 28px;
+}
+
 .back {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  margin-bottom: 20px;
-  padding: 0 12px;
-  font-size: 12.5px;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 14px 4px 4px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
-  transition: border-color 0.14s, color 0.14s;
+  transition: color 0.14s, border-color 0.14s;
+}
+
+.back-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--text);
+  background: var(--soft);
+  border-radius: 4px;
+  transition: color 0.14s, background 0.14s, transform 0.14s;
 }
 
 .back:hover {
@@ -372,13 +404,62 @@ const backLabel = computed(() => {
   border-color: var(--accent-soft);
 }
 
+.back:hover .back-icon {
+  color: var(--accent);
+  background: #eff6ff;
+  transform: translateX(-2px);
+}
+
 .detail-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 40px;
+  column-gap: 40px;
+  row-gap: 18px;
   align-items: start;
   padding-bottom: 28px;
   border-bottom: 1px solid var(--border);
+}
+
+.head-top {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.crumb a {
+  flex: none;
+  transition: color 0.14s;
+}
+
+.crumb a:hover {
+  color: var(--accent);
+}
+
+.crumb-sep {
+  flex: none;
+  font-family: var(--font-mono);
+  color: var(--line-strong);
+}
+
+.crumb-current {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--text);
 }
 
 .eyebrow {
@@ -812,7 +893,7 @@ h1 {
 @media (max-width: 900px) {
   .detail-head {
     grid-template-columns: 1fr;
-    gap: 22px;
+    row-gap: 18px;
     padding-bottom: 22px;
   }
 
@@ -853,6 +934,18 @@ h1 {
 }
 
 @media (max-width: 640px) {
+  .project-detail {
+    padding-top: 20px;
+  }
+
+  .head-top {
+    gap: 10px;
+  }
+
+  .crumb {
+    font-size: 12px;
+  }
+
   h1 {
     font-size: 26px;
   }
