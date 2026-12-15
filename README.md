@@ -1,6 +1,6 @@
 # 个人主页
 
-基于 Vue 3 + Vite 的纯前端个人网站。定位是长期经营的"个人主页"：介绍自己、展示作品、聚合常用工具，并链接最近在写的 CSDN 文章。没有后端和登录，内容全部由本地数据文件驱动。
+基于 Vue 3 + Vite 的纯前端个人网站。定位是长期经营的“个人主页”：介绍自己、展示作品与项目、聚合常用工具、记录喜好与更新动态，并链接最近在写的 CSDN 文章。没有后端和登录，内容全部由本地数据文件驱动。
 
 - GitHub：<https://github.com/ACYok/yok-vue>
 - Gitee：<https://gitee.com/jiang-feng-yok/yok-vue>
@@ -17,15 +17,28 @@
 
 | 路径 | 页面 |
 | --- | --- |
-| `/` | 首页：个人信息卡、精选项目、常用工具、最近在写 |
-| `/about` | 关于 |
-| `/works` | 作品列表 |
-| `/works/:slug` | 项目详情 |
-| `/contact` | 联系（邮箱可复制） |
-| `/tools` | 常用工具 |
-| `/interests` | 喜好 |
+| `/` | 首页：个人信息卡、快捷搜索、精选项目、常用工具、最近在写、最近动态 |
+| `/about` | 关于：简介、现在、技能、经历时间线、奖项、简介下载 |
+| `/updates` | 更新日志：站点与项目更新记录 |
+| `/works` | 作品列表：分类筛选与项目索引 |
+| `/works/:slug` | 项目详情：信息卡、多图画廊与大图预览、职责与要点 |
+| `/contact` | 联系：邮箱、电话 / 微信、GitHub、CSDN、话题与提示 |
+| `/tools` | 常用工具：分组卡片目录 |
+| `/interests` | 喜好：音乐播放器与游戏、动漫等图文卡片 |
 | — | 博客跳转 CSDN，新标签页打开 |
-| 其他 | 404 页面 |
+| 其他 | 404 页面：错误提示与常用页面入口 |
+
+顶部导航顺序：首页 / 关于 / 博客↗ / 作品 / 联系 / 工具 / 喜好 / 动态。
+
+## 主要功能
+
+- **首页快捷搜索**：本地检索项目、工具、文章与页面，支持 `↑ / ↓` 选择、`Enter` 打开、`Esc` 清空、`/` 快速聚焦。
+- **项目展示**：项目支持分类、多语言 `languages` 数组、标签与多张图片；作品页支持分类筛选。
+- **项目详情**：多图按原始比例等高排布，点击打开大图预览，支持左右切换与 `Esc` 关闭；从首页、作品页、关于页进入时会携带 `from` 参数，返回按钮回到对应来源页。
+- **关于页**：独立的简介 / 现在 / 技能 / 经历 / 奖项结构，奖项卡片支持跳转站内作品详情。
+- **联系页**：邮箱与手机号支持复制，手机号支持点击拨打；另提供 GitHub、CSDN 外链与联系提示。
+- **喜好页**：音乐播放器支持播放 / 暂停、上一首 / 下一首、进度拖动与歌单切换；其他喜好分类使用封面图 + 标签 + 介绍卡片。
+- **更新日志**：`updates.js` 维护全部动态，首页展示最近 3 条，完整列表在 `/updates`。
 
 ## 本地运行
 
@@ -52,18 +65,28 @@ npm run dev
 
 所有可替换内容集中在 `src/data/`，修改后页面会自动更新：
 
-- `profile.js`：姓名、账号名、首字母、头像路径、简介、城市、个人网站、邮箱、GitHub、CSDN、简历路径
-- `projects.js`：项目列表，字段包括 slug、名称、简介、详细描述、负责部分、技术要点、主语言、语言色、标签、封面、年份、外链
-- `posts.js`：首页「最近在写」的文章，字段为标题、日期、链接
-- `tools.js`：工具页与首页工具条的分组和条目
-- `about.js`：关于页的自我介绍、技能、经历、现在
-- `contact.js`：联系页文案与微信占位
-- `interests.js`：喜好页分组
+- `profile.js`：姓名、账号名、首字母、头像路径、简介、城市、电话、个人网站、邮箱、GitHub、CSDN、简历路径
+- `projects.js`：项目列表，字段包括：
+  - `slug`、`name`、`category`、`summary`、`description`、`role`、`highlights`、`tags`、`year`
+  - `languages`：多语言数组，每项为 `{ name, color }`
+  - `images`：项目图片数组，支持多张；仅一张时显示大图，多张时显示画廊（兼容旧 `cover` 字段）
+  - `links`：`{ github, demo }`
+- `posts.js`：首页「最近在写」的文章，字段为 `title`、`date`、`url`
+- `tools.js`：工具页与首页常用工具的分组和条目
+- `about.js`：关于页的简介 `intro`、技能 `skills`、经历 `timeline`、奖项 `awards`、现在 `now`
+  - 奖项字段：`time`、`title`、`track`、`level`、`work`、`link`（支持站内路径或外部链接）
+- `contact.js`：联系页 intro、可聊话题 `topics`、联系提示 `tips`
+- `interests.js`：喜好分组
+  - 音乐分组：`type: 'music'`，条目字段 `title`、`artist`、`cover`、`src`（音频地址）
+  - 图文分类：`type: 'cards'`，条目字段 `title`、`tags`、`cover`、`desc`，分组可配置 `unit`
+- `updates.js`：更新日志，字段为 `date`、`tag`、`title`、`desc`，按日期倒序自动排序
 
 静态资源：
 
-- 头像放在 `public/avatar.jpg`，并在 `profile.js` 中设置 `avatar: '/avatar.jpg'`；图片缺失或加载失败时会回退到 `initials`
-- 简历放在 `public/resume.pdf`，替换同名文件即可；导航栏的「简介下载」指向它
+- 头像放在 `public/avatar.jpg`，在 `profile.js` 中设置 `avatar: '/avatar.jpg'`；图片缺失或加载失败时回退到 `initials`
+- 简历放在 `public/resume.pdf`，替换同名文件即可；导航栏和关于页的「简介下载」指向它
+- 项目图片放在 `public/projects/`，喜好图片放在 `public/images/`，音乐文件可放在 `public/music/`
+- 项目图片、喜好图片路径推荐使用 `/projects/xxx.png` 或 `/images/xxx.jpg`
 
 ## 目录结构
 
@@ -72,7 +95,9 @@ yok-vue/
 ├── public/                     # 静态资源，构建时原样复制到 dist
 │   ├── avatar.jpg              # 头像
 │   ├── favicon.svg             # 站点图标
-│   └── resume.pdf              # 简历下载
+│   ├── resume.pdf              # 简历下载
+│   ├── images/                 # 喜好图片
+│   └── projects/               # 项目图片
 ├── scripts/
 ├── src/
 │   ├── assets/
@@ -81,7 +106,8 @@ yok-vue/
 │   │   ├── AppHeader.vue       # 顶部导航
 │   │   ├── AppFooter.vue       # 页脚
 │   │   ├── ProfileCard.vue     # 个人信息卡
-│   │   └── ProjectCard.vue     # 项目卡片
+│   │   ├── ProjectCard.vue     # 项目卡片
+│   │   └── UpdateList.vue      # 更新动态列表（首页与更新日志页共用）
 │   ├── data/                   # 所有可替换内容
 │   │   ├── profile.js          # 个人信息
 │   │   ├── projects.js         # 项目列表
@@ -89,12 +115,14 @@ yok-vue/
 │   │   ├── tools.js            # 常用工具
 │   │   ├── about.js            # 关于页
 │   │   ├── contact.js          # 联系页
-│   │   └── interests.js        # 喜好页
+│   │   ├── interests.js        # 喜好页
+│   │   └── updates.js          # 更新日志
 │   ├── router/
 │   │   └── index.js            # 路由与滚动行为
 │   ├── views/                  # 页面
 │   │   ├── HomeView.vue
 │   │   ├── AboutView.vue
+│   │   ├── UpdatesView.vue
 │   │   ├── WorksView.vue
 │   │   ├── ProjectDetailView.vue
 │   │   ├── ContactView.vue
@@ -128,14 +156,13 @@ yok-vue/
 └── README.md
 ```
 
-
 ## 测试
 
 ```bash
 npm test
 ```
 
-当前覆盖数据完整性、路由与 404、顶栏与页脚、个人信息卡、项目卡片、首页、作品与详情、关于与联系、工具与喜好，以及可访问性约束（对比度、触控高度、外链读屏说明）。
+当前共 49 项单元测试，覆盖数据完整性、路由与 404、顶栏与页脚、个人信息卡、项目卡片、首页与快捷搜索、作品筛选与详情多图/来源返回、关于与联系页、工具与喜好页（含音乐播放器与分类卡片）、更新日志页，以及可访问性约束（对比度、触控高度、外链读屏说明）。
 
 ## 部署
 
@@ -150,4 +177,4 @@ npm run build
 - Vercel / Netlify：通常无需额外配置
 - GitHub Pages / Gitee Pages：需要配置 404 回退，或把路由改为 hash 模式
 
-纯前端限制：CSDN 文章无法自动同步，首页「最近在写」需要在 `src/data/posts.js` 中手动维护；头像与简历由站主自行提供。
+纯前端限制：CSDN 文章无法自动同步，首页「最近在写」需要在 `src/data/posts.js` 中手动维护；更新日志通过 `src/data/updates.js` 手动维护；头像、简历、项目图片与音频素材由站主自行提供。
