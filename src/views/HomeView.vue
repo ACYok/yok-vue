@@ -278,7 +278,6 @@ onBeforeUnmount(() => {
           </div>
           <RouterLink to="/works">查看全部</RouterLink>
         </div>
-        <p class="section-sub">点击卡片进入项目详情</p>
         <div class="project-grid">
           <ProjectCard
             v-for="project in featured"
@@ -306,7 +305,6 @@ onBeforeUnmount(() => {
           </div>
           <RouterLink to="/tools">全部工具</RouterLink>
         </div>
-        <p class="section-sub">每天会打开的几个站点</p>
         <div class="tool-row">
           <a
             v-for="item in featuredTools"
@@ -580,7 +578,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 8px;
+  margin-bottom: 18px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
@@ -622,12 +620,6 @@ onBeforeUnmount(() => {
 .section-head a:hover {
   color: var(--accent);
   border-color: var(--accent-soft);
-}
-
-.section-sub {
-  margin: 10px 0 18px;
-  font-size: 13px;
-  color: var(--muted);
 }
 
 .project-grid {
@@ -685,7 +677,6 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 12px;
-  margin-top: 18px;
 }
 
 .home-tool {
@@ -719,7 +710,7 @@ onBeforeUnmount(() => {
 }
 
 .post-list {
-  margin: 18px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   background: var(--bg);
