@@ -57,6 +57,12 @@ function formatCount(count) {
               <span class="work-slug">{{ project.slug }}</span>
             </div>
             <p class="work-summary">{{ project.summary }}</p>
+            <div class="work-langs">
+              <span v-for="lang in project.languages" :key="lang.name" class="work-lang">
+                <i class="lang-dot" :style="{ background: lang.color }"></i>
+                {{ lang.name }}
+              </span>
+            </div>
             <ul class="work-tags">
               <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
             </ul>
@@ -64,10 +70,6 @@ function formatCount(count) {
           <div class="work-side">
             <span class="work-category">{{ project.category }}</span>
             <span class="work-year">{{ project.year }}</span>
-            <span class="work-lang">
-              <i class="lang-dot" :style="{ background: project.languageColor }"></i>
-              {{ project.language }}
-            </span>
           </div>
         </RouterLink>
       </li>
@@ -230,11 +232,28 @@ h1 {
   color: var(--muted);
 }
 
+.work-langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 10px;
+}
+
+.work-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .work-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -267,15 +286,6 @@ h1 {
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--muted);
-}
-
-.work-lang {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
 }
 
 .lang-dot {

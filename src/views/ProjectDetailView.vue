@@ -208,10 +208,12 @@ const backLabel = computed(() => {
             <dd>{{ project.category || '—' }}</dd>
           </div>
           <div>
-            <dt>language</dt>
-            <dd class="meta-lang">
-              <i class="lang-dot" :style="{ background: project.languageColor }"></i>
-              {{ project.language }}
+            <dt>languages</dt>
+            <dd class="meta-langs">
+              <span v-for="lang in project.languages" :key="lang.name" class="meta-lang">
+                <i class="lang-dot" :style="{ background: lang.color }"></i>
+                {{ lang.name }}
+              </span>
             </dd>
           </div>
         </dl>
@@ -455,6 +457,14 @@ h1 {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.meta-list .meta-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  overflow: visible;
+  white-space: normal;
 }
 
 .meta-list .meta-lang {

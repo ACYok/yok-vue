@@ -16,11 +16,13 @@ defineProps({
       <span class="repo-slug">{{ project.slug }}</span>
     </div>
     <p class="repo-desc">{{ project.summary }}</p>
-    <div class="repo-foot">
-      <span class="repo-lang">
-        <i class="lang-dot" :style="{ background: project.languageColor }"></i>
-        {{ project.language }}
+    <div class="repo-languages">
+      <span v-for="lang in project.languages" :key="lang.name" class="repo-lang">
+        <i class="lang-dot" :style="{ background: lang.color }"></i>
+        {{ lang.name }}
       </span>
+    </div>
+    <div class="repo-tags">
       <span v-for="tag in project.tags" :key="tag" class="repo-tag">{{ tag }}</span>
     </div>
   </RouterLink>
@@ -101,11 +103,11 @@ defineProps({
   color: var(--muted);
 }
 
-.repo-foot {
+.repo-languages {
   display: flex;
-  align-items: center;
-  gap: 6px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
   padding-top: 2px;
 }
 
@@ -113,9 +115,15 @@ defineProps({
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-right: 4px;
   font-size: 12px;
   color: var(--muted);
+}
+
+.repo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
 }
 
 .lang-dot {

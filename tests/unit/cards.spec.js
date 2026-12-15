@@ -48,7 +48,9 @@ describe('项目卡片', () => {
     })
     expect(wrapper.text()).toContain(project.name)
     expect(wrapper.text()).toContain(project.slug)
-    expect(wrapper.text()).toContain(project.language)
+    for (const language of project.languages) {
+      expect(wrapper.text()).toContain(language.name)
+    }
     expect(wrapper.text()).toContain(project.tags[0])
   })
 

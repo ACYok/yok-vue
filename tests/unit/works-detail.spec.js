@@ -51,7 +51,9 @@ describe('项目详情', () => {
     const project = projects[0]
     const wrapper = await mountDetail(project.slug)
     expect(wrapper.text()).toContain(project.name)
-    expect(wrapper.text()).toContain(project.language)
+    for (const language of project.languages) {
+      expect(wrapper.text()).toContain(language.name)
+    }
     expect(wrapper.text()).toContain(project.tags[0])
   })
 

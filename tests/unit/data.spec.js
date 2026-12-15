@@ -23,10 +23,17 @@ describe('数据层', () => {
         name: expect.any(String),
         summary: expect.any(String),
         description: expect.any(String),
-        language: expect.any(String),
+        languages: expect.any(Array),
         tags: expect.any(Array),
         links: expect.any(Object),
       })
+      expect(p.languages.length).toBeGreaterThan(0)
+      for (const language of p.languages) {
+        expect(language).toMatchObject({
+          name: expect.any(String),
+          color: expect.any(String),
+        })
+      }
     }
   })
 
