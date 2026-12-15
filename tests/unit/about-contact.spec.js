@@ -25,6 +25,22 @@ describe('关于页', () => {
     expect(wrapper.get('a[download]').attributes('href')).toBe('/resume.pdf')
   })
 
+  it('展示页头身份信息', () => {
+    const wrapper = mount(AboutView, { global: { stubs } })
+    expect(wrapper.text()).toContain(profile.location)
+    for (const item of about.meta) {
+      expect(wrapper.text()).toContain(item)
+    }
+    expect(wrapper.find('.about-nav').exists()).toBe(false)
+  })
+
+  it('奖项不为空作品渲染空节点且不显示箭头', () => {
+    const wrapper = mount(AboutView, { global: { stubs } })
+    const withWork = about.awards.filter((award) => award.work)
+    expect(wrapper.findAll('.award-work-name')).toHaveLength(withWork.length)
+    expect(wrapper.find('.award-arrow').exists()).toBe(false)
+  })
+
   it('奖项卡片跳转到站内作品详情', () => {
     const wrapper = mount(AboutView, { global: { stubs } })
     const link = wrapper

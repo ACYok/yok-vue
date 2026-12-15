@@ -24,11 +24,12 @@ function awardCardTag(award) {
 function awardCardAttrs(award) {
   if (!award.link) return {}
   if (isExternalLink(award.link)) {
+    const detail = award.work ? `${award.title} · ${award.work}` : award.title
     return {
       href: award.link,
       target: '_blank',
       rel: 'noopener noreferrer',
-      'aria-label': `${award.title} · ${award.work}（在新标签页打开）`,
+      'aria-label': `${detail}（在新标签页打开）`,
     }
   }
   return { to: { path: award.link, query: { from: '/about' } } }
@@ -42,6 +43,10 @@ function awardCardAttrs(award) {
         <p class="eyebrow">ABOUT</p>
         <h1>关于</h1>
         <p class="head-sub">关于我的技能、经历，以及最近在做的事。</p>
+        <ul class="head-meta">
+          <li>{{ profile.location }}</li>
+          <li v-for="item in about.meta" :key="item">{{ item }}</li>
+        </ul>
       </div>
       <a class="download" :href="profile.resumeUrl" download>
         <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -52,12 +57,12 @@ function awardCardAttrs(award) {
     </header>
 
     <div class="about-body">
-      <div class="bento-row">
-        <section class="bento-col" aria-labelledby="about-intro">
+      <div class="about-top">
+        <section id="about-intro" class="about-section" aria-labelledby="about-intro-title">
           <div class="block-head">
             <div class="block-title">
               <span class="block-index" aria-hidden="true">01</span>
-              <h2 id="about-intro">简介</h2>
+              <h2 id="about-intro-title">简介</h2>
             </div>
           </div>
           <div class="intro-card">
@@ -69,11 +74,11 @@ function awardCardAttrs(award) {
           </div>
         </section>
 
-        <section class="bento-col" aria-labelledby="about-now">
+        <section id="about-now" class="about-section" aria-labelledby="about-now-title">
           <div class="block-head">
             <div class="block-title">
               <span class="block-index" aria-hidden="true">02</span>
-              <h2 id="about-now">现在</h2>
+              <h2 id="about-now-title">现在</h2>
             </div>
           </div>
           <div class="now-card">
@@ -86,37 +91,33 @@ function awardCardAttrs(award) {
         </section>
       </div>
 
-      <section class="skills-block" aria-labelledby="about-skills">
+      <section id="about-skills" class="about-section" aria-labelledby="about-skills-title">
         <div class="block-head">
           <div class="block-title">
             <span class="block-index" aria-hidden="true">03</span>
-            <h2 id="about-skills">技能</h2>
+            <h2 id="about-skills-title">技能</h2>
           </div>
           <span class="block-meta">{{ about.skills.length }} 组 · {{ skillCount }} 项</span>
         </div>
         <div class="skill-grid">
           <div
-            v-for="(group, index) in about.skills"
+            v-for="group in about.skills"
             :key="group.group"
-            class="skill-card"
+            class="skill-group"
           >
-            <div class="skill-top">
-              <span class="skill-index" aria-hidden="true">{{ formatCount(index + 1) }}</span>
-              <span class="skill-count">{{ formatCount(group.items.length) }}</span>
-            </div>
             <h3>{{ group.group }}</h3>
-            <ul class="chips">
+            <ul class="skill-tags">
               <li v-for="item in group.items" :key="item">{{ item }}</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="experience-block" aria-labelledby="about-experience">
+      <section id="about-experience" class="about-section" aria-labelledby="about-experience-title">
         <div class="block-head">
           <div class="block-title">
             <span class="block-index" aria-hidden="true">04</span>
-            <h2 id="about-experience">经历</h2>
+            <h2 id="about-experience-title">经历</h2>
           </div>
         </div>
         <ol class="timeline">
@@ -133,11 +134,11 @@ function awardCardAttrs(award) {
         </ol>
       </section>
 
-      <section class="awards-block" aria-labelledby="about-awards">
+      <section id="about-awards" class="about-section" aria-labelledby="about-awards-title">
         <div class="block-head">
           <div class="block-title">
             <span class="block-index" aria-hidden="true">05</span>
-            <h2 id="about-awards">奖项</h2>
+            <h2 id="about-awards-title">奖项</h2>
           </div>
           <span class="block-meta">{{ formatCount(about.awards.length) }} 项</span>
         </div>
@@ -163,12 +164,11 @@ function awardCardAttrs(award) {
                   {{ award.level }}
                 </span>
               </div>
-              <p class="award-work">
-                <!-- <span class="award-work-label">作品</span> -->
-                <span class="award-work-name">{{ award.work }}</span>
-                <span v-if="award.link" class="award-arrow" aria-hidden="true">↗</span>
+              <p v-if="award.work || award.track" class="award-meta">
+                <span v-if="award.work" class="award-work-name">{{ award.work }}</span>
+                <span v-if="award.work && award.track" class="award-sep" aria-hidden="true">·</span>
+                <span v-if="award.track" class="award-track">{{ award.track }}</span>
               </p>
-              <p v-if="award.track" class="award-track">{{ award.track }}</p>
             </component>
           </li>
         </ol>
@@ -209,6 +209,29 @@ h1 {
   color: var(--muted);
 }
 
+.head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.head-meta li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.head-meta li:not(:last-child)::after {
+  content: '/';
+  margin: 0 10px;
+  font-family: var(--font-mono);
+  color: var(--line-strong);
+}
+
 .download {
   display: inline-flex;
   flex: none;
@@ -234,20 +257,23 @@ h1 {
 .about-body {
   display: grid;
   gap: 32px;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
-.bento-row {
+.about-section {
+  min-width: 0;
+}
+
+.about-top {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: 20px;
   align-items: stretch;
 }
 
-.bento-col {
+.about-top > .about-section {
   display: flex;
   flex-direction: column;
-  min-width: 0;
 }
 
 .block-head {
@@ -297,7 +323,7 @@ h1 {
 }
 
 .intro-card p {
-  max-width: 760px;
+  max-width: 920px;
   margin: 0;
   font-size: 15px;
   line-height: 1.95;
@@ -318,28 +344,28 @@ h1 {
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
-  padding: 24px 26px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  gap: 16px;
+  padding: 26px 28px;
+  background: linear-gradient(160deg, #f8fbff 0%, #eff6ff 70%, #eaf2ff 100%);
+  border: 1px solid #dbeafe;
   border-radius: var(--radius-card);
 }
 
 .now-badge {
   display: inline-flex;
-  flex: none;
   align-items: center;
   align-self: flex-start;
   gap: 6px;
-  padding: 3px 10px;
+  padding: 4px 11px;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: var(--accent);
-  background: #eff6ff;
+  background: var(--bg);
   border: 1px solid #bfdbfe;
   border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.08);
 }
 
 .now-dot {
@@ -352,21 +378,20 @@ h1 {
 
 .now-card p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.9;
-  color: #374151;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.95;
+  color: #1e3a8a;
 }
 
 /* 技能 */
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.skill-card {
-  display: flex;
-  flex-direction: column;
+.skill-group {
   padding: 18px 20px 20px;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -374,68 +399,93 @@ h1 {
   transition: border-color 0.14s;
 }
 
-.skill-card:hover {
+.skill-group:hover {
   border-color: var(--line-strong);
 }
 
-.skill-top {
+.skill-group h3 {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.skill-index {
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.skill-card h3 {
-  margin: 0 0 12px;
-  font-size: 15px;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 14.5px;
   font-weight: 650;
+  letter-spacing: 0.01em;
 }
 
-.chips {
+.skill-group h3::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.chips li {
-  padding: 3px 9px;
+.skill-tags li {
+  padding: 4px 9px;
+  font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--muted);
+  line-height: 1.5;
+  color: #374151;
   background: var(--soft);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 5px;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
 }
 
-/* 经历 */
-.timeline {
+.skill-tags li:hover {
+  color: var(--accent);
+  background: var(--bg);
+  border-color: var(--accent-soft);
+}
+
+/* 经历与奖项共用的时间线布局 */
+.timeline,
+.award-list {
   display: grid;
-  gap: 16px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.timeline-item {
+.timeline {
+  --rail-gap: 16px;
+}
+
+.award-list {
+  --rail-gap: 12px;
+}
+
+.timeline-item,
+.award-item {
   display: grid;
   grid-template-columns: 150px 20px minmax(0, 1fr);
   grid-template-areas: 'time rail card';
-  gap: 14px;
+  gap: var(--rail-gap);
 }
 
-.timeline-time {
+.timeline-item {
+  --dot-top: 22px;
+}
+
+.award-item {
+  --dot-top: 21px;
+}
+
+.timeline-time,
+.award-time {
   grid-area: time;
-  margin: 20px 0 0;
+  margin: calc(var(--dot-top) - 2px) 0 0;
   font-family: var(--font-mono);
   font-size: 12.5px;
   color: var(--muted);
@@ -443,35 +493,39 @@ h1 {
   white-space: nowrap;
 }
 
-.timeline-rail {
+.timeline-rail,
+.award-rail {
   position: relative;
   display: flex;
   grid-area: rail;
   justify-content: center;
 }
 
-.timeline-dot {
+.timeline-dot,
+.award-dot {
   position: relative;
   z-index: 1;
   width: 10px;
   height: 10px;
-  margin-top: 22px;
+  margin-top: var(--dot-top);
   border: 2px solid var(--accent);
   border-radius: 50%;
   background: var(--bg);
 }
 
-.timeline-item:not(:last-child) .timeline-rail::after {
+.timeline-item:not(:last-child) .timeline-rail::after,
+.award-item:not(:last-child) .award-rail::after {
   content: '';
   position: absolute;
-  top: 32px;
-  bottom: -30px;
+  top: calc(var(--dot-top) + 10px);
+  bottom: calc(-1 * (var(--rail-gap) + var(--dot-top) - 7px));
   left: 50%;
   width: 1px;
   background: var(--border);
   transform: translateX(-50%);
 }
 
+/* 经历 */
 .timeline-card {
   grid-area: card;
   padding: 18px 22px;
@@ -495,64 +549,10 @@ h1 {
 }
 
 /* 奖项 */
-.award-list {
-  display: grid;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.award-item {
-  display: grid;
-  grid-template-columns: 150px 20px minmax(0, 1fr);
-  grid-template-areas: 'time rail card';
-  gap: 14px;
-}
-
-.award-time {
-  grid-area: time;
-  margin: 20px 0 0;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--muted);
-  text-align: right;
-  white-space: nowrap;
-}
-
-.award-rail {
-  position: relative;
-  display: flex;
-  grid-area: rail;
-  justify-content: center;
-}
-
-.award-dot {
-  position: relative;
-  z-index: 1;
-  width: 10px;
-  height: 10px;
-  margin-top: 22px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  background: var(--bg);
-}
-
-.award-item:not(:last-child) .award-rail::after {
-  content: '';
-  position: absolute;
-  top: 32px;
-  bottom: -30px;
-  left: 50%;
-  width: 1px;
-  background: var(--border);
-  transform: translateX(-50%);
-}
-
 .award-card {
   display: block;
   grid-area: card;
-  padding: 18px 22px;
+  padding: 15px 18px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -577,20 +577,20 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
+  gap: 6px 12px;
 }
 
 .award-head h3 {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
 }
 
 .award-level {
   flex: none;
-  padding: 2px 9px;
-  font-size: 11.5px;
+  padding: 1px 8px;
+  font-size: 11px;
   color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--border);
@@ -604,51 +604,39 @@ h1 {
   border-color: #bfdbfe;
 }
 
-.award-work {
+.award-meta {
   display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0 0;
-  font-size: 13.5px;
-  line-height: 1.7;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
   color: #374151;
 }
-
-/* .award-work-label {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-} */
 
 .award-work-name {
   min-width: 0;
 }
 
-.award-arrow {
-  font-size: 11px;
-  color: var(--accent);
+.award-sep {
+  color: var(--line-strong);
 }
 
 .award-track {
-  margin: 4px 0 0;
-  font-size: 13px;
-  line-height: 1.7;
+  margin: 0;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
-@media (max-width: 1024px) {
-  .skill-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
-  .bento-row {
+  .about-top {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .now-card p {
+    max-width: 720px;
   }
 }
 
@@ -662,34 +650,28 @@ h1 {
 
   .about-body {
     gap: 28px;
-    margin-top: 26px;
+    margin-top: 22px;
+  }
+
+  .skill-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .timeline-item {
-    grid-template-columns: 20px minmax(0, 1fr);
-    grid-template-areas:
-      'rail time'
-      'rail card';
-    gap: 8px 12px;
-  }
-
-  .timeline-time {
-    margin-top: 16px;
-    text-align: left;
-  }
-
+  .timeline-item,
   .award-item {
     grid-template-columns: 20px minmax(0, 1fr);
     grid-template-areas:
       'rail time'
       'rail card';
     gap: 8px 12px;
+    --dot-top: 7px;
   }
 
+  .timeline-time,
   .award-time {
-    margin-top: 16px;
+    margin-top: 5px;
     text-align: left;
   }
 }
@@ -703,20 +685,24 @@ h1 {
     width: 100%;
   }
 
-  .skill-grid {
-    grid-template-columns: 1fr;
-  }
-
   .intro-card {
     padding: 20px;
   }
 
   .now-card {
-    padding: 18px;
+    padding: 22px 20px;
+  }
+
+  .skill-group {
+    padding: 16px 16px 18px;
   }
 
   .timeline-card {
     padding: 15px 16px;
+  }
+
+  .award-card {
+    padding: 13px 15px;
   }
 }
 </style>

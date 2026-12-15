@@ -1,4 +1,5 @@
 export const about = {
+  meta: ['计算机科学与技术 · 2023 级', '方向：全栈开发与 AI 应用工程化'],
   intro: [
     '我是蒋峰，张家界学院计算机科学与技术专业 2023 级本科生，方向是全栈开发与 AI 应用工程化。',
     '后端主要使用 Python / FastAPI 与 Java / Spring Boot，前端使用 Vue3 + TypeScript；在 AI 方向有 RAG 检索增强、LangGraph 多智能体编排、向量数据库与知识图谱的实践经验，也做过多模态解析、流式输出与工具调用等工程落地。',
