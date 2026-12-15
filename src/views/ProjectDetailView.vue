@@ -271,37 +271,43 @@ const backLabel = computed(() => {
     </div>
 
     <div class="detail-body">
-      <section aria-labelledby="detail-description">
-        <div class="section-head">
-          <span class="section-index" aria-hidden="true">01</span>
-          <h2 id="detail-description">项目简介</h2>
-        </div>
-        <div class="section-card">
-          <p>{{ project.description }}</p>
-        </div>
-      </section>
+      <div class="readme-bar">
+        <span class="readme-tab">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z" />
+          </svg>
+          README.md
+        </span>
+        <span class="readme-meta">{{ project.slug }}</span>
+      </div>
 
-      <section aria-labelledby="detail-role">
-        <div class="section-head">
-          <span class="section-index" aria-hidden="true">02</span>
-          <h2 id="detail-role">个人职责</h2>
-        </div>
-        <div class="section-card">
-          <p>{{ project.role }}</p>
-        </div>
-      </section>
+      <div class="readme-body">
+        <section class="md-section" aria-labelledby="detail-description">
+          <h2 id="detail-description">
+            <span class="md-index" aria-hidden="true">01</span>
+            项目简介
+          </h2>
+          <p class="md-text">{{ project.description }}</p>
+        </section>
 
-      <section aria-labelledby="detail-highlights">
-        <div class="section-head">
-          <span class="section-index" aria-hidden="true">03</span>
-          <h2 id="detail-highlights">技术要点</h2>
-        </div>
-        <div class="section-card">
-          <ul class="highlights">
+        <section class="md-section" aria-labelledby="detail-role">
+          <h2 id="detail-role">
+            <span class="md-index" aria-hidden="true">02</span>
+            个人职责
+          </h2>
+          <p class="md-text">{{ project.role }}</p>
+        </section>
+
+        <section class="md-section" aria-labelledby="detail-highlights">
+          <h2 id="detail-highlights">
+            <span class="md-index" aria-hidden="true">03</span>
+            技术要点
+          </h2>
+          <ul class="md-list">
             <li v-for="highlight in project.highlights" :key="highlight">{{ highlight }}</li>
           </ul>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
 
     <div
@@ -692,78 +698,110 @@ h1 {
 }
 
 .detail-body {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 28px;
-}
-
-.detail-body > section {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.detail-body > section:last-child {
-  grid-column: 1 / -1;
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-index {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--accent);
-}
-
-.section-head h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 650;
-}
-
-.section-card {
-  flex: 1;
-  padding: 22px 24px;
+  overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
 }
 
-.section-card p {
+.readme-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding: 0 20px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.readme-tab {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 7px;
+  margin-bottom: -1px;
+  padding: 0 4px;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+}
+
+.readme-tab svg {
+  color: var(--muted);
+}
+
+.readme-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+
+.readme-body {
+  display: grid;
+  gap: 30px;
+  padding: 30px 32px 34px;
+}
+
+.md-section {
+  min-width: 0;
+}
+
+.md-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--border);
+}
+
+.md-index {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.md-text {
+  max-width: 1400px;
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.85;
   color: #374151;
 }
 
-.highlights {
+.md-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 10px 28px;
+  gap: 10px;
+  max-width: 1400px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.highlights li {
+.md-list li {
   position: relative;
-  padding-left: 16px;
-  font-size: 14.5px;
+  padding-left: 18px;
+  font-size: 15px;
   line-height: 1.8;
   color: #374151;
 }
 
-.highlights li::before {
+.md-list li::before {
   content: '';
   position: absolute;
-  top: 0.78em;
+  top: 0.8em;
   left: 2px;
   width: 5px;
   height: 5px;
@@ -778,8 +816,8 @@ h1 {
     padding-bottom: 22px;
   }
 
-  .detail-body {
-    grid-template-columns: 1fr;
+  .readme-body {
+    padding: 26px 24px 28px;
   }
 }
 
@@ -835,13 +873,32 @@ h1 {
     height: 200px;
   }
 
-  .detail-body {
-    grid-template-columns: 1fr;
-    gap: 22px;
+  .readme-bar {
+    padding: 0 14px;
   }
 
-  .section-card {
-    padding: 18px;
+  .readme-body {
+    gap: 24px;
+    padding: 22px 18px 26px;
+  }
+
+  .md-section h2 {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    font-size: 16px;
+  }
+
+  .md-text {
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+
+  .md-list {
+    gap: 9px;
+  }
+
+  .md-list li {
+    font-size: 14.5px;
   }
 }
 </style>
