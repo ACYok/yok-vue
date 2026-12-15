@@ -1,10 +1,17 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { contact } from '../data/contact.js'
 import { profile } from '../data/profile.js'
 
 const copied = ref('')
 let timerId
+
+const topic = ref(contact.topics[0]?.title || '')
+const sender = ref('')
+const message = ref('')
+const messageRef = ref(null)
+const notice = ref('')
+const noticeIsError = ref(false)
 
 const githubDisplay = computed(() => (profile.github || '').replace(/^https?:\/\//, ''))
 const csdnDisplay = computed(() => (profile.csdn || '').replace(/^https?:\/\//, ''))
@@ -13,6 +20,33 @@ const phoneDisplay = computed(() => {
   return /^\d{11}$/.test(phone)
     ? `${phone.slice(0, 3)} ${phone.slice(3, 7)} ${phone.slice(7)}`
     : phone
+})
+
+const canSend = computed(() => message.value.trim().length > 0)
+const mailSubject = computed(() => {
+  const name = sender.value.trim()
+  return `${topic.value}｜来自${name || '网站访客'}的留言`
+})
+const mailBody = computed(() => {
+  const name = sender.value.trim()
+  const lines = []
+  if (name) lines.push(`你好，我是${name}。`, '')
+  lines.push(message.value.trim())
+  lines.push('', '—— 来自个人主页联系页')
+  return lines.join('\n')
+})
+const mailtoHref = computed(() => {
+  const subject = encodeURIComponent(mailSubject.value)
+  const body = encodeURIComponent(mailBody.value)
+  return `mailto:${profile.email}?subject=${subject}&body=${body}`
+})
+const messageText = computed(() => `主题：${mailSubject.value}\n\n${mailBody.value}`)
+
+watch(message, () => {
+  if (notice.value) {
+    notice.value = ''
+    noticeIsError.value = false
+  }
 })
 
 async function copyValue(text, field) {
@@ -41,6 +75,49 @@ function copyEmail() {
 
 function copyPhone() {
   return copyValue(profile.phone, 'phone')
+}
+
+function copyMessage() {
+  return copyValue(messageText.value, 'message')
+}
+
+function sendMessage() {
+  if (!canSend.value) {
+    noticeIsError.value = true
+    notice.value = '请先填写留言内容，再打开邮件客户端。'
+    messageRef.value?.focus()
+    return
+  }
+  noticeIsError.value = false
+  notice.value = `已尝试打开邮件客户端。如果没有弹出邮件应用，可以打开 163 邮箱或复制内容，手动发送至 ${profile.email}。`
+  const link = document.createElement('a')
+  link.href = mailtoHref.value
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+}
+
+function downloadContact() {
+  const lines = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `FN:${profile.name}`,
+    `NICKNAME:${profile.handle}`,
+    `EMAIL;TYPE=INTERNET:${profile.email}`,
+    `TEL;TYPE=CELL:${profile.phone}`,
+    `URL:${profile.github}`,
+    `URL:${profile.csdn}`,
+    'END:VCARD',
+  ]
+  const blob = new Blob([`${lines.join('\r\n')}\r\n`], { type: 'text/vcard;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `${profile.name}.vcf`
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  URL.revokeObjectURL(url)
 }
 
 function fallbackCopy(text) {
@@ -72,10 +149,18 @@ onBeforeUnmount(() => clearTimeout(timerId))
         <h1>联系</h1>
         <p class="head-sub">{{ contact.intro }}</p>
       </div>
-      <p class="head-status">
-        <span class="status-dot" aria-hidden="true"></span>
-        欢迎来信交流
-      </p>
+      <div class="head-actions">
+        <p class="head-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          欢迎来信交流
+        </p>
+        <button class="save-contact" type="button" @click="downloadContact">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2.5v7.5m0 0 2.8-2.8M8 10 5.2 7.2M2.5 13.5h11" />
+          </svg>
+          <span>保存联系人</span>
+        </button>
+      </div>
     </header>
 
     <div class="contact-grid">
@@ -204,6 +289,88 @@ onBeforeUnmount(() => clearTimeout(timerId))
           </li>
         </ul>
       </section>
+
+      <section class="contact-card message-card" aria-labelledby="contact-message">
+        <div class="message-aside">
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11.5 2.5a1.5 1.5 0 0 1 2.1 2.1L6 12.2l-3 .9.9-3Z" />
+                <path d="m10 4 2 2" />
+              </svg>
+            </span>
+            <h2 id="contact-message">快速留言</h2>
+          </div>
+          <p class="message-desc">在这里写好内容，会生成一封预填邮件发送到我的邮箱；也可以复制内容后手动发送。</p>
+          <p class="message-recipient">发送至 <a :href="`mailto:${profile.email}`">{{ profile.email }}</a></p>
+        </div>
+
+        <form class="message-form" @submit.prevent="sendMessage">
+          <label class="field">
+            <span class="field-label">主题</span>
+            <select v-model="topic" class="field-control">
+              <option v-for="item in contact.topics" :key="item.title" :value="item.title">
+                {{ item.title }}
+              </option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">称呼（可选）</span>
+            <input v-model="sender" class="field-control" type="text" placeholder="怎么称呼您" />
+          </label>
+          <label class="field field-wide">
+            <span class="field-label">留言内容</span>
+            <textarea
+              ref="messageRef"
+              v-model="message"
+              class="field-control field-textarea"
+              rows="4"
+              placeholder="想聊的事情、项目背景或问题…"
+            ></textarea>
+          </label>
+          <div class="message-actions field-wide">
+            <button class="msg-send" type="button" @click="sendMessage">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8 14 2l-4 12-2.5-4.5Z" />
+                <path d="M7.5 9.5 14 2" />
+              </svg>
+              <span>打开邮件客户端</span>
+            </button>
+            <button
+              class="msg-copy"
+              :class="{ copied: copied === 'message' }"
+              type="button"
+              @click="copyMessage"
+            >
+              <svg v-if="copied === 'message'" class="copy-check" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3.5 8.5 3 3 6-7" />
+              </svg>
+              <span aria-live="polite">{{ copied === 'message' ? '已复制' : '复制内容' }}</span>
+            </button>
+            <a
+              v-if="profile.webmail"
+              class="msg-webmail"
+              :href="profile.webmail"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="打开 163 邮箱（在新标签页打开）"
+            >
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3.5" width="12" height="9" rx="1.5" />
+                <path d="m2.5 4.5 5.5 4 5.5-4" />
+              </svg>
+              <span>打开 163 邮箱</span>
+            </a>
+          </div>
+          <p
+            v-if="notice"
+            class="message-notice"
+            :class="{ error: noticeIsError }"
+            role="status"
+            aria-live="polite"
+          >{{ notice }}</p>
+        </form>
+      </section>
     </div>
   </div>
 </template>
@@ -234,6 +401,15 @@ h1 {
   border-bottom: 1px solid var(--border);
 }
 
+.head-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
 .head-status {
   display: inline-flex;
   flex: none;
@@ -246,6 +422,38 @@ h1 {
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 999px;
+}
+
+.save-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+
+.save-contact:hover {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--accent-soft);
+}
+
+.save-contact svg {
+  color: var(--muted);
+  transition: color 0.14s;
+}
+
+.save-contact:hover svg {
+  color: var(--accent);
 }
 
 .status-dot {
@@ -506,6 +714,164 @@ a.channel-card:hover h2 {
   color: var(--muted);
 }
 
+.message-card {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px 36px;
+  align-items: start;
+}
+
+.message-card .card-head {
+  margin-bottom: 12px;
+}
+
+.message-desc {
+  max-width: 380px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.message-recipient {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.message-recipient a {
+  color: var(--accent);
+}
+
+.message-recipient a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.message-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.field-control {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 11px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+.field-control::placeholder {
+  color: var(--muted);
+}
+
+.field-control:focus {
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+select.field-control {
+  cursor: pointer;
+}
+
+.field-textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.msg-send,
+.msg-copy,
+.msg-webmail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+
+.msg-send {
+  color: #ffffff;
+  background: #111827;
+  border: 1px solid #111827;
+}
+
+.msg-send:hover {
+  background: #1f2937;
+  border-color: #1f2937;
+}
+
+.msg-copy,
+.msg-webmail {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.msg-copy:hover,
+.msg-webmail:hover {
+  color: var(--accent);
+  border-color: var(--accent-soft);
+}
+
+.msg-copy.copied {
+  color: var(--accent);
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.message-notice {
+  grid-column: 1 / -1;
+  margin: -2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.message-notice.error {
+  color: #b91c1c;
+}
+
 @media (max-width: 1024px) {
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -523,6 +889,11 @@ a.channel-card:hover h2 {
   .channel-card {
     grid-column: span 1;
   }
+
+  .message-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -531,6 +902,10 @@ a.channel-card:hover h2 {
     align-items: flex-start;
     gap: 14px;
     padding-bottom: 22px;
+  }
+
+  .head-actions {
+    justify-content: flex-start;
   }
 
   h1 {
@@ -557,6 +932,10 @@ a.channel-card:hover h2 {
   .topic-list li {
     grid-template-columns: 1fr;
     gap: 3px;
+  }
+
+  .message-form {
+    grid-template-columns: 1fr;
   }
 }
 </style>

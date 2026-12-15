@@ -8,6 +8,7 @@ export const profile = {
   phone: '15580719875',
   website: '',
   email: '15580719875@163.com',
+  webmail: 'https://mail.163.com/',
   github: 'https://github.com/ACYok',
   csdn: 'https://blog.csdn.net/yok714',
   resumeUrl: '/resume.pdf',

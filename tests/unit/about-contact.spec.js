@@ -3,6 +3,7 @@ import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils'
 import AboutView from '../../src/views/AboutView.vue'
 import ContactView from '../../src/views/ContactView.vue'
 import { about } from '../../src/data/about.js'
+import { contact } from '../../src/data/contact.js'
 import { profile } from '../../src/data/profile.js'
 
 const stubs = { RouterLink: RouterLinkStub }
@@ -58,6 +59,9 @@ describe('联系页', () => {
     const wrapper = mount(ContactView)
     expect(wrapper.get(`a[href="mailto:${profile.email}"]`).exists()).toBe(true)
     expect(wrapper.get(`a[href="${profile.github}"]`).attributes('target')).toBe('_blank')
+    const webmail = wrapper.get(`a[href="${profile.webmail}"]`)
+    expect(webmail.attributes('target')).toBe('_blank')
+    expect(webmail.attributes('aria-label')).toContain('163 邮箱')
   })
 
   it('提供电话拨打与微信同号说明', () => {
@@ -91,5 +95,70 @@ describe('联系页', () => {
     await flushPromises()
     expect(document.execCommand).toHaveBeenCalledWith('copy')
     expect(wrapper.get('.copy-email').text()).toContain('已复制')
+  })
+
+  it('快速留言生成预填邮件并支持复制内容', async () => {
+    const writeText = vi.fn().mockResolvedValue()
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+    vi.useFakeTimers()
+    const wrapper = mount(ContactView)
+
+    await wrapper.get('.msg-send').trigger('click')
+    expect(wrapper.get('.message-notice').text()).toContain('请先填写留言内容')
+
+    await wrapper.get('.message-form select').setValue(contact.topics[1].title)
+    await wrapper.get('.message-form input').setValue('张三')
+    await wrapper.get('.field-textarea').setValue('想聊聊 Agent 开发')
+
+    let mailHref = ''
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(function () {
+        mailHref = this.href
+      })
+    try {
+      await wrapper.get('.msg-send').trigger('click')
+    } finally {
+      clickSpy.mockRestore()
+    }
+    expect(mailHref.startsWith(`mailto:${profile.email}?subject=`)).toBe(true)
+    const decoded = decodeURIComponent(mailHref)
+    expect(decoded).toContain(contact.topics[1].title)
+    expect(decoded).toContain('张三')
+    expect(decoded).toContain('想聊聊 Agent 开发')
+    expect(wrapper.get('.message-notice').text()).toContain('如果没有弹出邮件应用')
+
+    await wrapper.get('.msg-copy').trigger('click')
+    await flushPromises()
+    expect(writeText).toHaveBeenCalled()
+    expect(writeText.mock.calls[0][0]).toContain('想聊聊 Agent 开发')
+    expect(wrapper.get('.msg-copy').text()).toContain('已复制')
+  })
+
+  it('保存联系人时生成 vCard 下载', async () => {
+    const createObjectURL = vi.fn(() => 'blob:contact')
+    const revokeObjectURL = vi.fn()
+    const originalCreate = URL.createObjectURL
+    const originalRevoke = URL.revokeObjectURL
+    URL.createObjectURL = createObjectURL
+    URL.revokeObjectURL = revokeObjectURL
+    let downloadName = ''
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(function () {
+        downloadName = this.download
+      })
+    try {
+      const wrapper = mount(ContactView)
+      await wrapper.get('.save-contact').trigger('click')
+      expect(createObjectURL).toHaveBeenCalledTimes(1)
+      expect(createObjectURL.mock.calls[0][0]).toBeInstanceOf(Blob)
+      expect(downloadName).toBe(`${profile.name}.vcf`)
+      expect(revokeObjectURL).toHaveBeenCalledWith('blob:contact')
+    } finally {
+      clickSpy.mockRestore()
+      URL.createObjectURL = originalCreate
+      URL.revokeObjectURL = originalRevoke
+    }
   })
 })
