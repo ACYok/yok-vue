@@ -69,6 +69,30 @@ export const projects = [
     year:'2026',
     links:{ github:'https://github.com/ACYok/nongxin-smartlink', demo: '' },
   },
+  {
+    slug: 'MediGuide',
+    name: '智引医途',
+    category: '小程序',
+    summary: '基于 uni-app（Vue 3 + Vite）开发的医疗导诊微信小程序，提供 AI 问诊、报告分析、就诊陪护、挂号跳转与医院资讯等就医导诊服务。',
+    description: '面向医院就医场景的医疗导诊微信小程序，基于 uni-app（Vue 3 + Vite）构建。覆盖首页、AI 问诊与问诊记录、病例报告上传分析、就诊陪护预约、医院官方挂号页跳转，以及医院介绍、位置、可视化与百科资讯等模块，并包含用户协议、隐私条款与登录注册等基础页面。当前仓库仅包含前端代码，部分页面数据为静态占位，尚未接入真实后端接口。',
+    role: '负责小程序前端开发：基于 uni-app 搭建页面路由与 tabBar 结构，封装自定义导航栏、按钮与进度条等组件，集成 FirstUI / uv-ui / uni-ui 组件库，完成 AI 问诊、报告分析、就诊陪护、挂号跳转与医院资讯等核心页面及交互实现。',
+    highlights: [
+      '基于 uni-app（Vue 3 + Vite）开发，可编译运行至微信小程序与 H5 端',
+      '覆盖 AI 问诊、报告分析、就诊陪护、挂号跳转与医院资讯等完整导诊模块',
+      '集成 FirstUI、uv-ui 与 uni-ui 组件库，并通过 easycom 自动引入组件',
+      '挂号模块通过 web-view 跳转医院官方挂号页，并提供提示页兜底',
+      '封装自定义导航栏、按钮、进度条等组件，统一页面视觉与交互',
+    ],
+    languages: [
+      { name: 'Vue', color: '#41b883' },
+      { name: 'JavaScript', color: '#f1e05a' },
+      { name: 'SCSS', color: '#c6538c' },
+    ],
+    tags: ['uni-app', 'Vue 3', '微信小程序', 'FirstUI'],
+    images: ['../projects/mediguide.png', '../projects/mediguide-1.png', '../projects/mediguide-2.png', '../projects/mediguide-3.png'],
+    year: '2024',
+    links: { github: 'https://github.com/ACYok/MediGuide', demo: '' },
+  },
 ]
 
 export function getProjectBySlug(slug) {
