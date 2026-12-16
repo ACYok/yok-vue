@@ -218,7 +218,7 @@ onBeforeUnmount(() => clearTimeout(timerId))
       </section>
 
       <a
-        class="contact-card channel-card"
+        class="contact-card channel-card channel-github"
         :href="profile.github"
         target="_blank"
         rel="noopener noreferrer"
@@ -237,7 +237,7 @@ onBeforeUnmount(() => clearTimeout(timerId))
       </a>
 
       <a
-        class="contact-card channel-card"
+        class="contact-card channel-card channel-csdn"
         :href="profile.csdn"
         target="_blank"
         rel="noopener noreferrer"
@@ -381,7 +381,7 @@ onBeforeUnmount(() => clearTimeout(timerId))
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 h1 {
@@ -418,9 +418,10 @@ h1 {
   margin: 0;
   padding: 6px 12px;
   font-size: 12.5px;
-  color: var(--accent);
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  font-weight: 500;
+  color: var(--success-fg);
+  background: var(--success-subtle);
+  border: 1px solid var(--success-muted);
   border-radius: 999px;
 }
 
@@ -442,9 +443,9 @@ h1 {
 }
 
 .save-contact:hover {
-  color: var(--accent);
-  background: var(--soft);
-  border-color: var(--accent-soft);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
 }
 
 .save-contact svg {
@@ -453,15 +454,15 @@ h1 {
 }
 
 .save-contact:hover svg {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background: var(--success-fg);
+  box-shadow: 0 0 0 3px rgba(26, 127, 55, 0.16);
 }
 
 .head-sub {
@@ -485,19 +486,19 @@ h1 {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  transition: border-color 0.14s, background 0.14s;
+  transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
 }
 
 .email-card {
   grid-column: span 4;
-  background: linear-gradient(160deg, #f8fbff 0%, #eff6ff 100%);
-  border-color: #dbeafe;
+  background: linear-gradient(160deg, #f5fbfe 0%, var(--accent-subtle) 100%);
+  border-color: var(--accent-muted);
   border-left: 3px solid var(--accent);
 }
 
 .phone-card {
   grid-column: span 2;
-  border-left: 3px solid var(--accent-soft);
+  border-left: 3px solid var(--success-muted);
 }
 
 .channel-card {
@@ -513,12 +514,25 @@ h1 {
 }
 
 a.channel-card:hover {
-  background: var(--soft);
-  border-color: var(--accent-soft);
+  box-shadow: var(--shadow-md);
 }
 
-a.channel-card:hover h2 {
-  color: var(--accent);
+.channel-github:hover {
+  background: var(--soft);
+  border-color: var(--line-strong);
+}
+
+.channel-github:hover h2 {
+  color: var(--accent-fg);
+}
+
+.channel-csdn:hover {
+  background: var(--danger-subtle);
+  border-color: var(--danger-muted);
+}
+
+.channel-csdn:hover h2 {
+  color: var(--danger-fg);
 }
 
 .card-head {
@@ -536,17 +550,46 @@ a.channel-card:hover h2 {
   justify-content: center;
   width: 30px;
   height: 30px;
-  color: #4b5563;
+  color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--border);
   border-radius: 7px;
 }
 
-.email-card .card-icon,
+.email-card .card-icon {
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
+}
+
 .phone-card .card-icon {
-  color: var(--accent);
-  background: #eff6ff;
-  border-color: #dbeafe;
+  color: var(--success-fg);
+  background: var(--success-subtle);
+  border-color: var(--success-muted);
+}
+
+.channel-csdn .card-icon {
+  color: var(--danger-fg);
+  background: var(--danger-subtle);
+  border-color: var(--danger-muted);
+}
+
+.topics-card .card-icon {
+  color: var(--done-fg);
+  background: var(--done-subtle);
+  border-color: var(--done-muted);
+}
+
+.tips-card .card-icon {
+  color: var(--attention-fg);
+  background: var(--attention-subtle);
+  border-color: var(--attention-muted);
+}
+
+.message-card .card-icon {
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
 }
 
 .contact-card h2 {
@@ -574,9 +617,12 @@ a.channel-card:hover h2 {
   transition: color 0.14s;
 }
 
-.email-link:hover,
+.email-link:hover {
+  color: var(--accent-fg);
+}
+
 .phone-link:hover {
-  color: var(--accent);
+  color: var(--success-fg);
 }
 
 .email-link:focus-visible,
@@ -627,14 +673,15 @@ a.channel-card:hover h2 {
 .copy-email:hover,
 .copy-phone:hover {
   border-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
 }
 
 .copy-email.copied,
 .copy-phone.copied {
-  color: var(--accent);
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
 }
 
 .card-note {
@@ -646,7 +693,7 @@ a.channel-card:hover h2 {
 }
 
 .email-card .card-note {
-  color: #4b5563;
+  color: var(--text-secondary);
 }
 
 .channel-handle {
@@ -686,7 +733,7 @@ a.channel-card:hover h2 {
 }
 
 .tip-list li {
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .topic-list li:first-child,
@@ -720,6 +767,7 @@ a.channel-card:hover h2 {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 24px 36px;
   align-items: start;
+  background: linear-gradient(160deg, var(--bg) 0%, #f7fbfe 100%);
 }
 
 .message-card .card-head {
@@ -742,7 +790,8 @@ a.channel-card:hover h2 {
 }
 
 .message-recipient a {
-  color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 500;
 }
 
 .message-recipient a:hover {
@@ -771,7 +820,7 @@ a.channel-card:hover h2 {
 .field-label {
   font-size: 12px;
   font-weight: 500;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .field-control {
@@ -793,8 +842,8 @@ a.channel-card:hover h2 {
 }
 
 .field-control:focus {
-  border-color: var(--accent-soft);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
 select.field-control {
@@ -832,13 +881,14 @@ select.field-control {
 
 .msg-send {
   color: #ffffff;
-  background: #111827;
-  border: 1px solid #111827;
+  background: var(--accent-emphasis);
+  border: 1px solid var(--accent-emphasis);
+  box-shadow: var(--shadow-sm);
 }
 
 .msg-send:hover {
-  background: #1f2937;
-  border-color: #1f2937;
+  background: var(--accent-fg);
+  border-color: var(--accent-fg);
 }
 
 .msg-copy,
@@ -850,14 +900,15 @@ select.field-control {
 
 .msg-copy:hover,
 .msg-webmail:hover {
-  color: var(--accent);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
   border-color: var(--accent-soft);
 }
 
 .msg-copy.copied {
-  color: var(--accent);
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
 }
 
 .message-notice {
@@ -869,7 +920,7 @@ select.field-control {
 }
 
 .message-notice.error {
-  color: #b91c1c;
+  color: var(--danger-fg);
 }
 
 @media (max-width: 1024px) {

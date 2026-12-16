@@ -347,7 +347,7 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 h1 {
@@ -414,10 +414,21 @@ h1 {
 }
 
 .section-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   margin: 0;
   font-size: 18px;
   font-weight: 650;
   letter-spacing: -0.01em;
+}
+
+.section-head h2::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-soft));
 }
 
 .section-meta {
@@ -433,9 +444,10 @@ h1 {
   gap: 28px;
   align-items: center;
   padding: 26px 28px;
-  background: var(--bg);
+  background: linear-gradient(160deg, var(--bg) 0%, #f5fbfe 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
 }
 
 .player-audio {
@@ -457,9 +469,9 @@ h1 {
   width: 150px;
   height: 150px;
   overflow: hidden;
-  color: var(--muted);
-  background: var(--soft);
-  border: 1px solid var(--border);
+  color: var(--accent-fg);
+  background: linear-gradient(160deg, var(--soft) 0%, var(--accent-subtle) 100%);
+  border: 1px solid var(--accent-muted);
   border-radius: 12px;
 }
 
@@ -479,7 +491,7 @@ h1 {
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .player-title {
@@ -512,7 +524,7 @@ h1 {
   width: 34px;
   height: 34px;
   padding: 0;
-  color: #374151;
+  color: var(--text-secondary);
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 50%;
@@ -521,7 +533,8 @@ h1 {
 }
 
 .ctrl-btn:hover:not(:disabled) {
-  color: var(--accent);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
   border-color: var(--accent-soft);
 }
 
@@ -534,14 +547,15 @@ h1 {
   width: 42px;
   height: 42px;
   color: #ffffff;
-  background: #111827;
-  border-color: #111827;
+  background: var(--accent-emphasis);
+  border-color: var(--accent-emphasis);
+  box-shadow: var(--shadow-sm);
 }
 
 .ctrl-play:hover:not(:disabled) {
   color: #ffffff;
-  background: #1f2937;
-  border-color: #1f2937;
+  background: var(--accent-fg);
+  border-color: var(--accent-fg);
 }
 
 .player-progress {
@@ -611,8 +625,8 @@ h1 {
 }
 
 .track-btn.active {
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
 }
 
 .track-info {
@@ -649,7 +663,7 @@ h1 {
 
 .track-btn.active .track-title,
 .track-btn.active .track-state {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 /* 图文卡片分类 */
@@ -670,7 +684,7 @@ h1 {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  transition: border-color 0.14s;
+  transition: border-color 0.14s, box-shadow 0.14s;
 }
 
 .showcase-card:last-child:nth-child(odd) {
@@ -678,7 +692,8 @@ h1 {
 }
 
 .showcase-card:hover {
-  border-color: var(--line-strong);
+  border-color: var(--accent-soft);
+  box-shadow: var(--shadow-md);
 }
 
 .showcase-cover {
@@ -686,7 +701,7 @@ h1 {
   width: 140px;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--soft);
+  background: linear-gradient(160deg, var(--soft) 0%, var(--accent-subtle) 100%);
   border: 1px solid var(--border);
   border-radius: 8px;
 }
@@ -759,7 +774,7 @@ h1 {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.75;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 1024px) {

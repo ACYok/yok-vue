@@ -187,7 +187,7 @@ function awardCardAttrs(award) {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 h1 {
@@ -238,15 +238,16 @@ h1 {
   font-size: 13.5px;
   font-weight: 500;
   color: #ffffff;
-  background: #111827;
-  border: 1px solid #111827;
+  background: var(--accent-emphasis);
+  border: 1px solid var(--accent-emphasis);
   border-radius: var(--radius-button);
+  box-shadow: var(--shadow-sm);
   transition: background 0.14s, border-color 0.14s;
 }
 
 .download:hover {
-  background: #1f2937;
-  border-color: #1f2937;
+  background: var(--accent-fg);
+  border-color: var(--accent-fg);
 }
 
 .about-body {
@@ -289,10 +290,21 @@ h1 {
 }
 
 .block-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   margin: 0;
   font-size: 16px;
   font-weight: 650;
   letter-spacing: -0.01em;
+}
+
+.block-head h2::before {
+  content: '';
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-soft));
 }
 
 .block-meta {
@@ -315,7 +327,7 @@ h1 {
   margin: 0;
   font-size: 15px;
   line-height: 1.95;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .intro-card p + p {
@@ -334,8 +346,8 @@ h1 {
   justify-content: center;
   gap: 16px;
   padding: 26px 28px;
-  background: linear-gradient(160deg, #f8fbff 0%, #eff6ff 70%, #eaf2ff 100%);
-  border: 1px solid #dbeafe;
+  background: linear-gradient(160deg, #f5fbfe 0%, var(--accent-subtle) 70%, #ddf1fb 100%);
+  border: 1px solid var(--accent-muted);
   border-radius: var(--radius-card);
 }
 
@@ -349,11 +361,11 @@ h1 {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--accent-fg);
   background: var(--bg);
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--accent-muted);
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 1px 2px rgba(18, 150, 219, 0.1);
 }
 
 .now-dot {
@@ -361,7 +373,7 @@ h1 {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(18, 150, 219, 0.16);
 }
 
 .now-card p {
@@ -369,7 +381,7 @@ h1 {
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.95;
-  color: #1e3a8a;
+  color: #0b4f75;
 }
 
 /* 技能 */
@@ -380,15 +392,41 @@ h1 {
 }
 
 .skill-group {
+  --group-color: var(--accent);
+  --group-fg: var(--accent-fg);
+  --group-subtle: var(--accent-subtle);
+  --group-muted: var(--accent-muted);
   padding: 18px 20px 20px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  transition: border-color 0.14s;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+.skill-group:nth-child(4n + 2) {
+  --group-color: var(--success-fg);
+  --group-fg: var(--success-fg);
+  --group-subtle: var(--success-subtle);
+  --group-muted: var(--success-muted);
+}
+
+.skill-group:nth-child(4n + 3) {
+  --group-color: var(--done-fg);
+  --group-fg: var(--done-fg);
+  --group-subtle: var(--done-subtle);
+  --group-muted: var(--done-muted);
+}
+
+.skill-group:nth-child(4n + 4) {
+  --group-color: var(--attention-fg);
+  --group-fg: var(--attention-fg);
+  --group-subtle: var(--attention-subtle);
+  --group-muted: var(--attention-muted);
 }
 
 .skill-group:hover {
-  border-color: var(--line-strong);
+  border-color: var(--group-muted);
+  box-shadow: var(--shadow-sm);
 }
 
 .skill-group h3 {
@@ -406,7 +444,7 @@ h1 {
   width: 6px;
   height: 6px;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--group-color);
 }
 
 .skill-tags {
@@ -423,7 +461,7 @@ h1 {
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.5;
-  color: #374151;
+  color: var(--text-secondary);
   background: var(--soft);
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -431,9 +469,9 @@ h1 {
 }
 
 .skill-tags li:hover {
-  color: var(--accent);
-  background: var(--bg);
-  border-color: var(--accent-soft);
+  color: var(--group-fg);
+  background: var(--group-subtle);
+  border-color: var(--group-muted);
 }
 
 /* 经历与奖项共用的时间线布局 */
@@ -499,6 +537,7 @@ h1 {
   border: 2px solid var(--accent);
   border-radius: 50%;
   background: var(--bg);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
 }
 
 .timeline-item:not(:last-child) .timeline-rail::after,
@@ -533,7 +572,7 @@ h1 {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.85;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 /* 奖项 */
@@ -552,12 +591,13 @@ h1 {
 }
 
 .award-link:hover {
-  background: var(--soft);
+  background: var(--accent-subtle);
   border-color: var(--accent-soft);
+  box-shadow: var(--shadow-sm);
 }
 
 .award-link:hover .award-head h3 {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .award-head {
@@ -587,9 +627,9 @@ h1 {
 
 .award-level.national {
   font-weight: 500;
-  color: var(--accent);
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  color: var(--attention-fg);
+  background: var(--attention-subtle);
+  border-color: var(--attention-muted);
 }
 
 .award-meta {
@@ -600,7 +640,7 @@ h1 {
   margin: 8px 0 0;
   font-size: 13px;
   line-height: 1.65;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .award-work-name {

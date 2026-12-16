@@ -45,10 +45,10 @@ const nav = [
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 
 .site-header-inner {
@@ -79,15 +79,16 @@ const nav = [
   color: var(--muted);
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  transition: color 0.12s;
+  transition: color 0.12s, border-color 0.12s;
 }
 
 .site-nav a:hover {
-  color: var(--text);
+  color: var(--accent-fg);
+  border-bottom-color: var(--accent-muted);
 }
 
 .site-nav a.router-link-active {
-  color: var(--text);
+  color: var(--accent-fg);
   border-bottom-color: var(--accent);
 }
 
@@ -103,8 +104,10 @@ const nav = [
   align-items: center;
   gap: 6px;
   font-size: 13.5px;
+  font-weight: 500;
   color: var(--text);
-  border: 1px solid #d1d5db;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: var(--radius-button);
   padding: 7px 16px;
   transition: background 0.12s, border-color 0.12s;
@@ -112,7 +115,7 @@ const nav = [
 
 .gh-download:hover {
   background: var(--soft);
-  border-color: var(--decorative);
+  border-color: var(--line-strong);
 }
 
 .gh-download svg {

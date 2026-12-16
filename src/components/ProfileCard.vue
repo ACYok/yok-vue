@@ -7,6 +7,10 @@ const props = defineProps({
 
 const imgFailed = ref(false)
 const displayWebsite = computed(() => (props.profile.website || '').replace(/^https?:\/\//, ''))
+const websiteHref = computed(() => {
+  const website = (props.profile.website || '').trim()
+  return /^https?:\/\//i.test(website) ? website : `https://${website}`
+})
 
 function accountName(url) {
   return (url || '').replace(/\/+$/, '').split('/').pop() || url
@@ -62,10 +66,10 @@ const phoneDisplay = computed(() => {
         <span class="key">website</span>
         <a
           class="value"
-          :href="profile.website"
+          :href="websiteHref"
           target="_blank"
           rel="noopener noreferrer"
-          :aria-label="`${profile.website}（在新标签页打开）`"
+          :aria-label="`${websiteHref}（在新标签页打开）`"
         >{{ displayWebsite }}</a>
       </li>
       <li>
@@ -115,9 +119,9 @@ const phoneDisplay = computed(() => {
   width: 96px;
   height: 96px;
   border-radius: 10px;
-  background: #f3f4f6;
-  border: 1px solid var(--border);
-  color: var(--muted);
+  background: linear-gradient(160deg, var(--accent-subtle) 0%, #d8eefb 100%);
+  border: 1px solid var(--accent-muted);
+  color: var(--accent-fg);
   font-size: 28px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -139,7 +143,7 @@ const phoneDisplay = computed(() => {
   margin: 4px 0 0;
   font-family: var(--font-mono);
   font-size: 12.5px;
-  color: var(--muted);
+  color: var(--accent-fg);
 }
 
 .profile-bio {
@@ -147,7 +151,7 @@ const phoneDisplay = computed(() => {
   padding-bottom: 18px;
   font-size: 14.5px;
   line-height: 1.8;
-  color: #374151;
+  color: var(--text-secondary);
   border-bottom: 1px solid var(--border);
 }
 
@@ -158,7 +162,7 @@ const phoneDisplay = computed(() => {
   padding: 0;
   list-style: none;
   font-size: 13.5px;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .profile-meta li {
@@ -182,7 +186,7 @@ const phoneDisplay = computed(() => {
 }
 
 .profile-meta a.value:hover {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .profile-contact {
@@ -193,15 +197,16 @@ const phoneDisplay = computed(() => {
   font-size: 13.5px;
   font-weight: 500;
   color: #ffffff;
-  background: #111827;
-  border: 1px solid #111827;
+  background: var(--accent-emphasis);
+  border: 1px solid var(--accent-emphasis);
   border-radius: var(--radius-button);
+  box-shadow: var(--shadow-sm);
   transition: background 0.14s, border-color 0.14s;
 }
 
 .profile-contact:hover {
-  background: #1f2937;
-  border-color: #1f2937;
+  background: var(--accent-fg);
+  border-color: var(--accent-fg);
 }
 
 @media (max-width: 1100px) {

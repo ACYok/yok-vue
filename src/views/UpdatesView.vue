@@ -42,7 +42,7 @@ function formatCount(count) {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 h1 {
@@ -73,7 +73,7 @@ h1 {
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  color: var(--accent-fg);
 }
 
 .meta-label {

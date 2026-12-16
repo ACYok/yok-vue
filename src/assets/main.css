@@ -1,14 +1,42 @@
 :root {
+  /* 中性色：参考 GitHub Primer 浅色体系 */
   --bg: #ffffff;
-  --canvas: #f7f8fa;
-  --text: #111827;
-  --muted: #6b7280;
-  --decorative: #9ca3af;
-  --border: #e5e7eb;
-  --line-strong: #cbd5e1;
-  --soft: #f9fafb;
-  --accent: #2563eb;
-  --accent-soft: #93c5fd;
+  --canvas: #f6f8fa;
+  --soft: #f6f8fa;
+  --text: #1f2328;
+  --text-secondary: #424a53;
+  --muted: #59636e;
+  --decorative: #8c959f;
+  --border: #d1d9e0;
+  --border-muted: #d8dee4;
+  --line-strong: #afb8c1;
+
+  /* 主题蓝：取自站点图标 #1296db，按 GitHub 方式拆分为填充 / 文字 / 浅底 / 边框 */
+  --accent: #1296db;
+  --accent-emphasis: #0b79b8;
+  --accent-fg: #0969a8;
+  --accent-soft: #8fd0f0;
+  --accent-muted: #b9e2f7;
+  --accent-subtle: #e8f5fc;
+  --accent-ring: rgba(18, 150, 219, 0.16);
+
+  /* 语义辅色：GitHub Primer 的绿 / 琥珀 / 紫 / 红 */
+  --success-fg: #1a7f37;
+  --success-subtle: #dafbe1;
+  --success-muted: #aceebb;
+  --attention-fg: #9a6700;
+  --attention-subtle: #fff8c5;
+  --attention-muted: #fae17d;
+  --done-fg: #8250df;
+  --done-subtle: #fbefff;
+  --done-muted: #eacbff;
+  --danger-fg: #cf222e;
+  --danger-subtle: #ffebe9;
+  --danger-muted: #ffcecb;
+
+  --header-bg: rgba(255, 255, 255, 0.86);
+  --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.06);
+  --shadow-md: 0 3px 8px rgba(31, 35, 40, 0.08), 0 1px 2px rgba(31, 35, 40, 0.04);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --radius-card: 10px;
   --radius-button: 6px;
@@ -31,9 +59,17 @@ html {
 }
 
 body {
-  background: var(--canvas);
+  background:
+    radial-gradient(1100px 420px at 15% -180px, rgba(18, 150, 219, 0.1), transparent 70%),
+    radial-gradient(900px 360px at 95% -220px, rgba(130, 80, 223, 0.06), transparent 70%),
+    var(--canvas);
   color: var(--text);
   font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+::selection {
+  background: rgba(18, 150, 219, 0.22);
+  color: var(--text);
 }
 
 a {

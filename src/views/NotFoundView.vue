@@ -31,9 +31,10 @@
   gap: 48px;
   align-items: center;
   padding: 56px;
-  background: var(--bg);
+  background: linear-gradient(160deg, var(--bg) 0%, #f5fbfe 60%, var(--accent-subtle) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
 }
 
 .eyebrow {
@@ -41,7 +42,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .code {
@@ -52,7 +53,11 @@
   line-height: 0.95;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  color: var(--accent-fg);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--done-fg) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 h1 {
@@ -80,15 +85,16 @@ h1 {
   font-size: 13.5px;
   font-weight: 500;
   color: #ffffff;
-  background: #111827;
-  border: 1px solid #111827;
+  background: var(--accent-emphasis);
+  border: 1px solid var(--accent-emphasis);
   border-radius: var(--radius-button);
+  box-shadow: var(--shadow-sm);
   transition: background 0.14s, border-color 0.14s;
 }
 
 .home-link:hover {
-  background: #1f2937;
-  border-color: #1f2937;
+  background: var(--accent-fg);
+  border-color: var(--accent-fg);
 }
 
 .quick-links {
@@ -127,8 +133,8 @@ h1 {
 }
 
 .quick-links a:hover {
-  color: var(--accent);
-  background: var(--bg);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
   border-color: var(--accent-soft);
 }
 

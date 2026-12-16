@@ -17,7 +17,7 @@ import { profile } from '../data/profile.js'
 
 <style scoped>
 .site-footer {
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--canvas) 100%);
   border-top: 1px solid var(--border);
 }
 
@@ -39,8 +39,12 @@ import { profile } from '../data/profile.js'
   gap: 24px;
 }
 
+.footer-links a {
+  transition: color 0.12s;
+}
+
 .footer-links a:hover {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 @media (max-width: 1024px) {

@@ -91,7 +91,7 @@ function formatCount(count) {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 h1 {
@@ -122,7 +122,7 @@ h1 {
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  color: var(--accent-fg);
 }
 
 .count-label {
@@ -151,15 +151,17 @@ h1 {
 }
 
 .category-btn:hover {
-  color: var(--text);
+  color: var(--accent-fg);
   border-color: var(--accent-soft);
+  background: var(--accent-subtle);
 }
 
 .category-btn.active {
   font-weight: 500;
-  color: var(--accent);
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
+  box-shadow: inset 0 0 0 1px var(--accent-muted);
 }
 
 .work-list {
@@ -180,11 +182,13 @@ h1 {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  transition: border-color 0.14s;
+  transition: border-color 0.14s, box-shadow 0.14s, background 0.14s;
 }
 
 .work-card:hover {
   border-color: var(--accent-soft);
+  background: linear-gradient(180deg, var(--bg) 60%, #f4fafe 100%);
+  box-shadow: var(--shadow-md);
 }
 
 .work-main {
@@ -267,8 +271,12 @@ h1 {
 }
 
 .work-category {
+  padding: 2px 8px;
   font-size: 11.5px;
-  color: var(--accent);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-muted);
+  border-radius: 999px;
 }
 
 .work-year {
@@ -285,7 +293,7 @@ h1 {
 }
 
 .work-card:hover .work-name {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 @media (max-width: 760px) {

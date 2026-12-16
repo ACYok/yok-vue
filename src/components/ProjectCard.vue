@@ -40,15 +40,17 @@ defineProps({
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--bg);
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 
 .repo:hover {
   border-color: var(--accent-soft);
+  background: linear-gradient(180deg, var(--bg) 55%, #f4fafe 100%);
+  box-shadow: var(--shadow-md);
 }
 
 .repo:hover .repo-name {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .repo-meta {
@@ -62,9 +64,10 @@ defineProps({
 .repo-category {
   padding: 2px 8px;
   font-size: 11px;
-  color: var(--accent);
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  font-weight: 500;
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-muted);
   border-radius: 999px;
 }
 

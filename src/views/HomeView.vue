@@ -98,6 +98,7 @@ const searchItems = computed(() => {
 })
 
 const query = ref('')
+const typeTones = { 项目: 'project', 站点: 'site', 文章: 'post', 页面: 'page' }
 const activeIndex = ref(0)
 const searchFocused = ref(false)
 const searchRoot = ref(null)
@@ -257,7 +258,7 @@ onBeforeUnmount(() => {
                   @mouseenter="activeIndex = index"
                   @click="onResultClick"
                 >
-                  <span class="result-type">{{ item.type }}</span>
+                  <span class="result-type" :class="typeTones[item.type]">{{ item.type }}</span>
                   <span class="result-main">
                     <span class="result-title">{{ item.title }}</span>
                     <span class="result-sub">{{ item.subtitle }}</span>
@@ -372,10 +373,20 @@ onBeforeUnmount(() => {
   position: sticky;
   top: calc(var(--header-h) + 20px);
   align-self: start;
+  overflow: hidden;
   padding: 24px;
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, #f0f9fe 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-side::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--done) 100%);
 }
 
 .side-skills {
@@ -388,7 +399,8 @@ onBeforeUnmount(() => {
   margin: 0 0 8px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--muted);
+  letter-spacing: 0.04em;
+  color: var(--accent-fg);
 }
 
 .skill-line {
@@ -400,13 +412,13 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.9;
-  color: #4b5563;
+  color: var(--text-secondary);
 }
 
 .skill-line li:not(:last-child)::after {
   content: "/";
   margin: 0 7px;
-  color: var(--line-strong);
+  color: var(--accent-soft);
 }
 
 .home-main {
@@ -432,8 +444,9 @@ onBeforeUnmount(() => {
 }
 
 .search-box:focus-within {
-  border-color: var(--accent-soft);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
 .search-box svg {
@@ -487,7 +500,7 @@ onBeforeUnmount(() => {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 30px rgba(31, 35, 40, 0.1), var(--shadow-sm);
 }
 
 .search-results {
@@ -509,7 +522,7 @@ onBeforeUnmount(() => {
 
 .search-result.active,
 .search-result:hover {
-  background: var(--soft);
+  background: var(--accent-subtle);
 }
 
 .result-type {
@@ -517,11 +530,36 @@ onBeforeUnmount(() => {
   min-width: 38px;
   padding: 2px 6px;
   font-size: 10.5px;
+  font-weight: 500;
   text-align: center;
   color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--border);
   border-radius: 4px;
+}
+
+.result-type.project {
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
+}
+
+.result-type.site {
+  color: var(--success-fg);
+  background: var(--success-subtle);
+  border-color: var(--success-muted);
+}
+
+.result-type.post {
+  color: var(--done-fg);
+  background: var(--done-subtle);
+  border-color: var(--done-muted);
+}
+
+.result-type.page {
+  color: var(--attention-fg);
+  background: var(--attention-subtle);
+  border-color: var(--attention-muted);
 }
 
 .result-main {
@@ -542,7 +580,7 @@ onBeforeUnmount(() => {
 }
 
 .search-result.active .result-title {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .result-sub {
@@ -587,10 +625,21 @@ onBeforeUnmount(() => {
 }
 
 .section-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   margin: 0;
   font-size: 18px;
   font-weight: 650;
   letter-spacing: -0.01em;
+}
+
+.section-head h2::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-soft));
 }
 
 .section-head a {
@@ -603,12 +652,13 @@ onBeforeUnmount(() => {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
-  transition: border-color 0.14s, color 0.14s;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
 }
 
 .section-head a:hover {
-  color: var(--accent);
-  border-color: var(--accent-soft);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
+  border-color: var(--accent-muted);
 }
 
 .project-grid {
@@ -624,22 +674,22 @@ onBeforeUnmount(() => {
   gap: 6px;
   min-height: 180px;
   padding: 22px;
-  background: var(--soft);
-  border: 1px dashed var(--line-strong);
+  background: linear-gradient(135deg, #f5fbfe 0%, var(--accent-subtle) 100%);
+  border: 1px dashed var(--accent-soft);
   border-radius: var(--radius-card);
   transition: border-color 0.14s, background 0.14s;
 }
 
 .project-more:hover {
   background: var(--bg);
-  border-color: var(--accent-soft);
+  border-color: var(--accent);
 }
 
 .more-kicker {
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .more-title {
@@ -650,7 +700,7 @@ onBeforeUnmount(() => {
 }
 
 .project-more:hover .more-title {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .more-meta {
@@ -669,6 +719,9 @@ onBeforeUnmount(() => {
 }
 
 .home-tool {
+  --tool-color: var(--accent);
+  --tool-tint: var(--accent-subtle);
+  --tool-border: var(--accent-soft);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -679,14 +732,43 @@ onBeforeUnmount(() => {
   transition: border-color 0.14s, background 0.14s;
 }
 
+.home-tool:nth-child(4n + 2) {
+  --tool-color: var(--success-fg);
+  --tool-tint: var(--success-subtle);
+  --tool-border: var(--success-muted);
+}
+
+.home-tool:nth-child(4n + 3) {
+  --tool-color: var(--done-fg);
+  --tool-tint: var(--done-subtle);
+  --tool-border: var(--done-muted);
+}
+
+.home-tool:nth-child(4n + 4) {
+  --tool-color: var(--attention-fg);
+  --tool-tint: var(--attention-subtle);
+  --tool-border: var(--attention-muted);
+}
+
 .home-tool:hover {
-  border-color: var(--accent-soft);
-  background: var(--soft);
+  border-color: var(--tool-border);
+  background: var(--tool-tint);
 }
 
 .home-tool .tool-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 13.5px;
   font-weight: 600;
+}
+
+.home-tool .tool-name::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tool-color);
 }
 
 .home-tool .tool-desc {
@@ -722,7 +804,7 @@ onBeforeUnmount(() => {
 }
 
 .post-list a:hover {
-  background: var(--soft);
+  background: var(--accent-subtle);
 }
 
 .post-date {
@@ -735,9 +817,11 @@ onBeforeUnmount(() => {
 .post-title {
   font-size: 14.5px;
   font-weight: 500;
+  transition: color 0.14s;
 }
 
 .post-list a:hover .post-title {
+  color: var(--accent-fg);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

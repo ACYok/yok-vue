@@ -133,7 +133,7 @@ function markIconFailed(key) {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 h1 {
@@ -164,7 +164,7 @@ h1 {
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  color: var(--accent-fg);
 }
 
 .meta-label {
@@ -199,6 +199,18 @@ h1 {
   display: inline-flex;
   flex: none;
   color: var(--accent);
+}
+
+.site-group:nth-child(4n + 2) .group-folder {
+  color: var(--done-fg);
+}
+
+.site-group:nth-child(4n + 3) .group-folder {
+  color: var(--attention-fg);
+}
+
+.site-group:nth-child(4n + 4) .group-folder {
+  color: var(--success-fg);
 }
 
 .group-head h2 {
@@ -239,12 +251,13 @@ h1 {
   background: var(--soft);
   border: 1px solid var(--border);
   border-radius: 8px;
-  transition: background 0.14s, border-color 0.14s;
+  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
 }
 
 .site-card:hover {
   background: var(--bg);
   border-color: var(--accent-soft);
+  box-shadow: var(--shadow-sm);
 }
 
 .site-favicon {
@@ -282,7 +295,7 @@ h1 {
 }
 
 .site-card:hover .site-name {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .site-host {

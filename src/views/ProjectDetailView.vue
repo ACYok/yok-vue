@@ -393,20 +393,20 @@ const backLabel = computed(() => {
   flex: none;
   width: 26px;
   height: 26px;
-  color: var(--text);
-  background: var(--soft);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
   border-radius: 4px;
   transition: color 0.14s, background 0.14s;
 }
 
 .back:hover {
-  color: var(--accent);
+  color: var(--accent-fg);
   border-color: var(--accent-soft);
 }
 
 .back:hover .back-icon {
-  color: var(--accent);
-  background: #eff6ff;
+  color: var(--accent-fg);
+  background: #d8eefb;
 }
 
 .detail-head {
@@ -443,7 +443,7 @@ const backLabel = computed(() => {
 }
 
 .crumb a:hover {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .crumb-sep {
@@ -466,7 +466,7 @@ const backLabel = computed(() => {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 h1 {
@@ -490,7 +490,7 @@ h1 {
   margin: 0 0 16px;
   font-size: 15px;
   line-height: 1.85;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .tags {
@@ -510,9 +510,10 @@ h1 {
 
 .head-meta {
   padding: 18px 20px;
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--bg) 0%, #f7fbfe 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
 }
 
 .meta-list {
@@ -520,7 +521,7 @@ h1 {
   gap: 10px;
   margin: 0;
   font-size: 13px;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .meta-list > div {
@@ -595,20 +596,22 @@ h1 {
 }
 
 .link-btn:hover {
-  color: var(--accent);
+  color: var(--accent-fg);
+  background: var(--accent-subtle);
   border-color: var(--accent-soft);
 }
 
 .link-btn.primary {
   color: #ffffff;
-  background: #111827;
-  border-color: #111827;
+  background: var(--accent-emphasis);
+  border-color: var(--accent-emphasis);
+  box-shadow: var(--shadow-sm);
 }
 
 .link-btn.primary:hover {
   color: #ffffff;
-  background: #1f2937;
-  border-color: #1f2937;
+  background: var(--accent-fg);
+  border-color: var(--accent-fg);
 }
 
 .link-btn .ext {
@@ -622,7 +625,7 @@ h1 {
   justify-content: center;
   margin: 24px 0 28px;
   overflow: hidden;
-  background: var(--soft);
+  background: linear-gradient(160deg, var(--soft) 0%, var(--accent-subtle) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
 }
@@ -692,7 +695,7 @@ h1 {
   align-items: center;
   justify-content: center;
   padding: 32px;
-  background: rgba(17, 24, 39, 0.8);
+  background: rgba(31, 35, 40, 0.82);
   backdrop-filter: blur(4px);
 }
 
@@ -806,12 +809,12 @@ h1 {
   margin-bottom: -1px;
   padding: 0 4px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--accent-fg);
   border-bottom: 2px solid var(--accent);
 }
 
 .readme-tab svg {
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .readme-meta {
@@ -837,7 +840,7 @@ h1 {
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
 .md-section h2 {
@@ -858,7 +861,7 @@ h1 {
   margin: 0;
   font-size: 15.5px;
   line-height: 1.85;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .md-list {
@@ -875,7 +878,7 @@ h1 {
   padding-left: 18px;
   font-size: 15px;
   line-height: 1.8;
-  color: #374151;
+  color: var(--text-secondary);
 }
 
 .md-list li::before {
