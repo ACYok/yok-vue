@@ -117,6 +117,29 @@ export const projects = [
     year: '2025',
     links: { github: 'https://github.com/ACYok/red-trace', demo: '' },
   },
+  {
+    slug: 'wallcheck',
+    name: '爬壁机器人智慧控制平台',
+    category: 'AI 应用',
+    summary: '面向建筑外墙检测的低压吸附超声波探伤爬壁机器人智慧控制平台，由微信小程序控制端与 Python 视觉检测端组成，支持设备监控、远程控制、任务管理与裂缝 / 空鼓 / 脱落缺陷识别。',
+    description: '面向建筑外墙检测的低压吸附超声波探伤爬壁机器人智慧控制平台，由微信小程序端与 Python 视觉检测端两部分组成。小程序端基于微信小程序原生框架，覆盖设备状态监控、远程运动控制、设备管理、任务管理与数据统计分析等页面；视觉检测端基于自训练 YOLOv5 权重识别裂缝、空鼓、脱落三类外墙缺陷，并结合滑动窗口与 KMeans 聚类实现动态阈值预警。当前设备通信与真实数据接入尚未实现，小程序端交互以本地模拟数据为主，视觉检测端为离线脚本形态。',
+    role: '负责平台整体设计与开发：设计小程序端页面结构与交互流程，实现设备连接与状态监控、横屏机器人控制、任务管理、设备管理与数据统计等模块；基于 PyTorch 与 YOLOv5 实现外墙缺陷检测器，结合 KMeans 动态阈值服务与 Albumentations 数据增强完成视觉检测端开发。',
+    highlights: [
+      '微信小程序原生端覆盖设备监控、远程控制、设备管理、任务管理与数据分析统计等 10 个页面',
+      '机器人控制页采用横屏界面，提供虚拟摇杆、速度滑块与 A/B/X/Y 功能键',
+      '基于自训练 YOLOv5 权重检测裂缝、空鼓、脱落三类外墙缺陷，支持图像预处理、置信度过滤与结果可视化',
+      '动态阈值服务结合滑动窗口与 KMeans 聚类自动调整预警阈值，支持按建筑类型配置基础阈值',
+      '基于 Albumentations 实现建筑缺陷样本增强，并保留 Pascal VOC 标注框',
+    ],
+    languages: [
+      { name: 'JavaScript', color: '#f1e05a' },
+      { name: 'Python', color: '#3572A5' },
+    ],
+    tags: ['微信小程序', 'YOLOv5', 'PyTorch', 'OpenCV', 'KMeans'],
+    images: [],
+    year: '2025',
+    links: { github: 'https://github.com/ACYok/wallcheck', demo: '' },
+  },
 ]
 
 export function getProjectBySlug(slug) {
