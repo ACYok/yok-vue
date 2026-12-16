@@ -93,6 +93,30 @@ export const projects = [
     year: '2024',
     links: { github: 'https://github.com/ACYok/MediGuide', demo: '' },
   },
+  {
+    slug: 'red-trace',
+    name: '红踪英迹',
+    category: '小程序',
+    summary: '围绕烈士纪念与红色文化传播的红色精神传承平台，包含微信小程序原生前端与 Spring Boot 后端，支持烈士与陵园信息展示、线上祭奠、社区交流及接入 DeepSeek 的“红色记忆”AI 对话助手。',
+    description: '“红踪英迹”是一款面向烈士纪念与红色文化传播的微信小程序平台，由微信小程序原生前端（WXML / WXSS / JavaScript）与 Spring Boot 后端组成。后端基于 Java 8、Spring Boot 2.6.13、MyBatis 与 MySQL 提供 REST 接口，支持用户注册登录、头像与话题图片上传、烈士及烈士陵园信息查询、英雄地图数据、线上祭奠记录与社区话题互动；同时接入 DeepSeek Chat API 实现“红色记忆”AI 对话助手，敏感配置统一通过环境变量注入。',
+    role: '负责整体系统设计与前后端开发：设计小程序页面结构与交互流程，基于微信小程序原生框架实现烈士与陵园展示、线上祭奠、社区话题与 AI 对话等功能；使用 Spring Boot + MyBatis 搭建后端服务与 REST 接口，完成用户、社区、陵园、烈士、祭奠记录等模块的数据持久化，并接入 DeepSeek Chat API 与本地图片上传。',
+    highlights: [
+      '采用微信小程序原生前端 + Spring Boot 后端的前后端分离架构，后端基于 MyBatis 与 MySQL 持久化',
+      '支持烈士与烈士陵园信息展示、搜索及英雄地图数据浏览',
+      '线上祭奠支持献花、敬酒、点烛、点香等多种纪念方式并记录祭奠数据',
+      '社区支持话题发布、图片上传、点赞与评论回复',
+      '接入 DeepSeek Chat API 实现“红色记忆”AI 对话助手，API Key 与数据库配置通过环境变量注入',
+    ],
+    languages: [
+      { name: 'JavaScript', color: '#f1e05a' },
+      { name: 'Java', color: '#b07219' },
+      { name: 'HTML', color: '#e34c26' },
+    ],
+    tags: ['微信小程序', 'Spring Boot', 'MyBatis', 'DeepSeek'],
+    images: [],
+    year: '2025',
+    links: { github: 'https://github.com/ACYok/red-trace', demo: '' },
+  },
 ]
 
 export function getProjectBySlug(slug) {
