@@ -2,6 +2,7 @@
 
 基于 Vue 3 + Vite 的纯前端个人网站。定位是长期经营的“个人主页”：介绍自己、展示作品与项目、聚合常用站点、记录喜好与更新动态，并链接最近在写的 CSDN 文章。没有后端和登录，内容全部由本地数据文件驱动。
 
+- 在线访问：<https://www.jiangyijiu.cn>
 - GitHub：<https://github.com/ACYok/yok-vue>
 - Gitee：<https://gitee.com/jiang-feng-yok/yok-vue>
 
@@ -97,8 +98,12 @@ yok-vue/
 │   ├── avatar.jpg              # 头像
 │   ├── favicon.svg             # 站点图标
 │   ├── resume.pdf              # 简历下载
+│   ├── CNAME                   # GitHub Pages 自定义域名
 │   ├── images/                 # 喜好图片
 │   └── projects/               # 项目图片
+├── .github/
+│   └── workflows/
+│       └── deploy.yml          # GitHub Actions 自动部署到 GitHub Pages
 ├── scripts/
 ├── src/
 │   ├── assets/
@@ -167,15 +172,23 @@ npm test
 
 ## 部署
 
+站点通过 **GitHub Pages + GitHub Actions** 自动部署，线上地址：<https://www.jiangyijiu.cn>。
+
 ```bash
 npm run build
 ```
 
-将 `dist/` 部署到任意静态托管即可（Vercel、Netlify、GitHub Pages、Gitee Pages 等）。
+`npm run build` 会在 `vite build` 之后把 `dist/index.html` 复制为 `dist/404.html`，用于 GitHub Pages 上 history 路由（如直接访问 `/works/:slug` 或刷新页面）的回退。
 
-路由使用 `createWebHistory`，部署平台需要支持 SPA 回退：
+### 自动部署流程
 
-- Vercel / Netlify：通常无需额外配置
-- GitHub Pages / Gitee Pages：需要配置 404 回退，或把路由改为 hash 模式
+- 推送到 `master` 分支（或在 Actions 页面手动触发 `Deploy to GitHub Pages`）后，`.github/workflows/deploy.yml` 使用 Node 22 执行 `npm ci`、`npm run build`，并将 `dist/` 发布到 GitHub Pages
+- 仓库 Settings → Pages → Build and deployment → Source 需设置为 **GitHub Actions**
+- 自定义域名：`public/CNAME` 内容为 `www.jiangyijiu.cn`；DNS 配置 `www` CNAME 指向 `ACYok.github.io`，裸域 `@` 配置 GitHub Pages 的 A 记录（`185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`），裸域与 HTTP 会由 GitHub 自动 301 跳转到 `https://www.jiangyijiu.cn`
+- 在 Settings → Pages 中填写 Custom domain 并开启 Enforce HTTPS
+
+### 其他静态托管
+
+`dist/` 也可部署到任意静态托管（Vercel、Netlify、Gitee Pages 等）。路由使用 `createWebHistory`，部署平台需要支持 SPA 回退（将未匹配路径回退到 `index.html`），或把路由改为 hash 模式。
 
 纯前端限制：CSDN 文章无法自动同步，首页「最近在写」需要在 `src/data/posts.js` 中手动维护；更新日志通过 `src/data/updates.js` 手动维护；头像、简历、项目图片与音频素材由站主自行提供。
