@@ -8,10 +8,22 @@ export const interests = [
     unit: '首',
     items: [
       {
-        title: '（歌曲名占位）',
-        artist: '（音乐人占位）',
-        cover: '',
-        src: '',
+        title: '予你',
+        artist: '队长',
+        cover: '/images/yuni.png',
+        src: '/music/队长 - 予你.mp3',
+      },
+      {
+        title: '海屿你',
+        artist: '三七',
+        cover: '/images/haiyuni.jpg',
+        src: '/music/海屿你-三七.mp3',
+      },
+      {
+        title: '落了白',
+        artist: '蒋雪儿',
+        cover: '/images/luolebai.png',
+        src: '/music/落了白-蒋雪儿.mp3',
       },
     ],
   },
