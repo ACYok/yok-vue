@@ -810,7 +810,7 @@ h1 {
   padding: 0 4px;
   font-weight: 600;
   color: var(--accent-fg);
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent-soft);
 }
 
 .readme-tab svg {

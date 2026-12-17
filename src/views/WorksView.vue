@@ -160,8 +160,8 @@ h1 {
   font-weight: 500;
   color: var(--accent-fg);
   background: var(--accent-subtle);
-  border-color: var(--accent-muted);
-  box-shadow: inset 0 0 0 1px var(--accent-muted);
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
 .work-list {

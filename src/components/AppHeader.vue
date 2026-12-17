@@ -89,7 +89,7 @@ const nav = [
 
 .site-nav a.router-link-active {
   color: var(--accent-fg);
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--accent-soft);
 }
 
 .site-nav .ext {

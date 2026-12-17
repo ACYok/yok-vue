@@ -628,7 +628,7 @@ a.channel-card:hover {
 .email-link:focus-visible,
 .phone-link:focus-visible {
   border-radius: 4px;
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-soft);
   outline-offset: 4px;
 }
 
@@ -842,7 +842,8 @@ a.channel-card:hover {
 }
 
 .field-control:focus {
-  border-color: var(--accent);
+  border-color: var(--accent-soft);
+  outline: none;
   box-shadow: 0 0 0 3px var(--accent-ring);
 }
 

@@ -626,7 +626,8 @@ h1 {
 
 .track-btn.active {
   background: var(--accent-subtle);
-  border-color: var(--accent-muted);
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
 .track-info {

@@ -444,8 +444,8 @@ onBeforeUnmount(() => {
 }
 
 .search-box:focus-within {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent-soft);
   box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
