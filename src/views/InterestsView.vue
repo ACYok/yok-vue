@@ -1,6 +1,7 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { interests } from '../data/interests.js'
+import { useMusicPlayer } from '../composables/useMusicPlayer.js'
 
 const props = defineProps({
   groups: { type: Array, default: () => interests },
@@ -20,23 +21,23 @@ const totalItems = computed(() =>
 )
 const tracks = computed(() => musicGroup.value?.items || [])
 
-const audioRef = ref(null)
-const currentIndex = ref(0)
-const isPlaying = ref(false)
-const currentTime = ref(0)
-const duration = ref(0)
+const {
+  currentIndex,
+  isPlaying,
+  currentTime,
+  duration,
+  currentTrack,
+  setTracks,
+  togglePlay,
+  selectTrack,
+  prevTrack,
+  nextTrack,
+  seek,
+} = useMusicPlayer()
 
-const currentTrack = computed(
-  () => tracks.value[currentIndex.value] || tracks.value[0] || { title: '', artist: '', cover: '', src: '' },
-)
 const playerStatus = computed(() => (isPlaying.value ? 'NOW PLAYING' : 'READY TO PLAY'))
 
-watch(
-  () => tracks.value.length,
-  (length) => {
-    if (currentIndex.value >= length) currentIndex.value = 0
-  },
-)
+watch(tracks, (list) => setTracks(list), { immediate: true })
 
 function formatCount(count) {
   return String(count).padStart(2, '0')
@@ -49,86 +50,15 @@ function formatTime(seconds) {
   return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`
 }
 
-async function playCurrent() {
-  const audio = audioRef.value
-  if (!audio || !currentTrack.value.src) return
-  try {
-    await audio.play()
-  } catch {
-    isPlaying.value = false
-  }
-}
-
-function togglePlay() {
-  const audio = audioRef.value
-  if (!audio || !currentTrack.value.src) return
-  if (isPlaying.value) audio.pause()
-  else playCurrent()
-}
-
-function changeTrack(index, autoplay) {
-  const length = tracks.value.length
-  if (!length) return
-  currentIndex.value = (index + length) % length
-  currentTime.value = 0
-  duration.value = 0
-  isPlaying.value = false
-  nextTick(() => {
-    if (autoplay) playCurrent()
-  })
-}
-
-function selectTrack(index) {
-  if (index === currentIndex.value) {
-    togglePlay()
-    return
-  }
-  changeTrack(index, true)
-}
-
-function prevTrack() {
-  changeTrack(currentIndex.value - 1, true)
-}
-
-function nextTrack() {
-  changeTrack(currentIndex.value + 1, true)
-}
-
 function trackState(track, index) {
   if (!track.src) return '待添加'
   if (index !== currentIndex.value) return 'PLAY'
   return isPlaying.value ? 'PLAYING' : 'PAUSED'
 }
 
-function onTimeUpdate() {
-  const audio = audioRef.value
-  if (audio) currentTime.value = audio.currentTime || 0
-}
-
-function onLoadedMetadata() {
-  const audio = audioRef.value
-  duration.value = audio && Number.isFinite(audio.duration) ? audio.duration : 0
-}
-
 function onSeek(event) {
-  const value = Number(event.target.value)
-  currentTime.value = value
-  const audio = audioRef.value
-  if (audio && currentTrack.value.src) audio.currentTime = value
+  seek(event.target.value)
 }
-
-function onEnded() {
-  if (tracks.value.length > 1) {
-    changeTrack(currentIndex.value + 1, true)
-    return
-  }
-  isPlaying.value = false
-  currentTime.value = 0
-}
-
-onBeforeUnmount(() => {
-  audioRef.value?.pause?.()
-})
 </script>
 
 <template>
@@ -158,18 +88,6 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="player">
-          <audio
-            ref="audioRef"
-            class="player-audio"
-            :src="currentTrack.src || undefined"
-            preload="metadata"
-            @play="isPlaying = true"
-            @pause="isPlaying = false"
-            @timeupdate="onTimeUpdate"
-            @loadedmetadata="onLoadedMetadata"
-            @ended="onEnded"
-          ></audio>
-
           <div class="player-main">
             <div class="player-cover">
               <img v-if="currentTrack.cover" :src="currentTrack.cover" alt="" />
@@ -448,10 +366,6 @@ h1 {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
-}
-
-.player-audio {
-  display: none;
 }
 
 .player-main {

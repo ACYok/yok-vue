@@ -1,6 +1,7 @@
 <script setup>
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
+import MiniPlayer from './components/MiniPlayer.vue'
 </script>
 
 <template>
@@ -10,5 +11,6 @@ import AppFooter from './components/AppFooter.vue'
       <RouterView />
     </main>
     <AppFooter />
+    <MiniPlayer />
   </div>
 </template>

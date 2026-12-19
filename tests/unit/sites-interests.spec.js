@@ -1,8 +1,9 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import SitesView from '../../src/views/SitesView.vue'
 import InterestsView from '../../src/views/InterestsView.vue'
 import { siteGroups } from '../../src/data/sites.js'
+import { useMusicPlayer } from '../../src/composables/useMusicPlayer.js'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -96,14 +97,38 @@ describe('喜好页', () => {
     expect(wrapper.get('.showcase-cover img').attributes('alt')).toContain('游戏 A')
   })
 
+  beforeEach(() => {
+    useMusicPlayer().changeTrack(0, false)
+  })
+
   it('点击曲目切换并开始播放', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
     vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
     const wrapper = mount(InterestsView, { props: { groups } })
     await wrapper.findAll('.track-btn')[1].trigger('click')
     await flushPromises()
-    expect(wrapper.get('audio').attributes('src')).toBe('/music/b.mp3')
+    expect(useMusicPlayer().audio.getAttribute('src')).toBe('/music/b.mp3')
     expect(play).toHaveBeenCalled()
     expect(wrapper.find('.track-btn.active').text()).toContain('曲目 B')
+  })
+
+  it('切换页面卸载后不中断播放，返回时保留播放状态', async () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+    const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    const wrapper = mount(InterestsView, { props: { groups } })
+    await wrapper.findAll('.track-btn')[1].trigger('click')
+    await flushPromises()
+    expect(useMusicPlayer().isPlaying.value).toBe(true)
+
+    pause.mockClear()
+    wrapper.unmount()
+    expect(pause).not.toHaveBeenCalled()
+    expect(useMusicPlayer().isPlaying.value).toBe(true)
+    expect(useMusicPlayer().currentTrack.value.title).toBe('曲目 B')
+
+    const remounted = mount(InterestsView, { props: { groups } })
+    await flushPromises()
+    expect(remounted.find('.track-btn.active').text()).toContain('曲目 B')
+    expect(remounted.text()).toContain('NOW PLAYING')
   })
 })
