@@ -24,7 +24,7 @@ describe('顶部导航', () => {
   it('简介下载指向 resume.pdf', () => {
     const wrapper = mount(AppHeader, { global: { stubs: { RouterLink: RouterLinkStub } } })
     const download = wrapper.get('.gh-download')
-    expect(download.attributes('href')).toBe('/resume.pdf')
+    expect(download.attributes('href')).toBe('/files/resume.pdf')
     expect(download.attributes('download')).toBeDefined()
   })
 

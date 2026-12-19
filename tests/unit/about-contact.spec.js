@@ -23,7 +23,7 @@ describe('关于页', () => {
 
   it('提供简介下载入口', () => {
     const wrapper = mount(AboutView, { global: { stubs } })
-    expect(wrapper.get('a[download]').attributes('href')).toBe('/resume.pdf')
+    expect(wrapper.get('a[download]').attributes('href')).toBe('/files/resume.pdf')
   })
 
   it('展示页头身份信息', () => {

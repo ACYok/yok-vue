@@ -85,9 +85,10 @@ npm run dev
 
 静态资源：
 
-- 头像放在 `public/avatar.jpg`，在 `profile.js` 中设置 `avatar: '/avatar.jpg'`；图片缺失或加载失败时回退到 `initials`
-- 简历放在 `public/resume.pdf`，替换同名文件即可；导航栏和关于页的「简介下载」指向它
+- 头像放在 `public/images/avatar.jpg`，在 `profile.js` 中设置 `avatar: '/images/avatar.jpg'`；图片缺失或加载失败时回退到 `initials`
+- 简历放在 `public/files/resume.pdf`，替换同名文件即可；导航栏和关于页的「简介下载」指向它
 - 项目图片放在 `public/projects/`，喜好图片放在 `public/images/`，音乐文件可放在 `public/music/`
+- 站点图标与 manifest 放在 `public/icons/`，`index.html` 中引用 `/icons/` 下的文件
 - 项目图片、喜好图片路径推荐使用 `/projects/xxx.png` 或 `/images/xxx.jpg`
 
 ## 目录结构
@@ -95,11 +96,12 @@ npm run dev
 ```
 yok-vue/
 ├── public/                     # 静态资源，构建时原样复制到 dist
-│   ├── avatar.jpg              # 头像
-│   ├── favicon.svg             # 站点图标
-│   ├── resume.pdf              # 简历下载
 │   ├── CNAME                   # GitHub Pages 自定义域名
-│   ├── images/                 # 喜好图片
+│   ├── files/
+│   │   └── resume.pdf          # 简历下载
+│   ├── icons/                  # 站点图标与 manifest
+│   ├── images/                 # 头像与喜好图片
+│   ├── music/                  # 音乐文件
 │   └── projects/               # 项目图片
 ├── .github/
 │   └── workflows/
@@ -178,7 +180,7 @@ npm test
 npm run build
 ```
 
-`npm run build` 会在 `vite build` 之后把 `dist/index.html` 复制为 `dist/404.html`，用于 GitHub Pages 上 history 路由（如直接访问 `/works/:slug` 或刷新页面）的回退。
+`npm run build` 会在 `vite build` 之后把 `dist/index.html` 复制为 `dist/404.html`，用于 GitHub Pages 上 history 路由（如直接访问 `/works/:slug` 或刷新页面）的回退；同时把 `public/icons/favicon.ico` 复制到 `dist/favicon.ico`，满足浏览器/搜索引擎默认请求根目录 `/favicon.ico` 的行为。
 
 ### 自动部署流程
 

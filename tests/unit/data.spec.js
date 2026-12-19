@@ -12,7 +12,7 @@ describe('数据层', () => {
     expect(profile.name.trim().length).toBeGreaterThan(0)
     expect(profile.email).toContain('@')
     expect(profile.csdn).toMatch(/^https:\/\//)
-    expect(profile.resumeUrl).toBe('/resume.pdf')
+    expect(profile.resumeUrl).toBe('/files/resume.pdf')
   })
 
   it('projects 有数据、slug 唯一且字段完整', () => {
