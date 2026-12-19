@@ -45,4 +45,10 @@ export const siteGroups = [
       { name: 'CodeBuddy', desc: 'AI 编程助手', url: 'https://codebuddy.ai/', icon: 'https://codebuddy-1328495429.cos.accelerate.myqcloud.com/web/ide/logo.svg' },
     ],
   },
+  {
+    name: 'airport',
+    items: [
+      { name: 'Hneko' , desc: '机场', url: 'https://putoto.lol/' },
+    ]
+  },
 ]
