@@ -14,12 +14,6 @@ export const interests = [
         src: '/music/队长 - 予你.mp3',
       },
       {
-        title: '海屿你',
-        artist: '三七',
-        cover: '/images/haiyuni.jpg',
-        src: '/music/海屿你-三七.mp3',
-      },
-      {
         title: '落了白',
         artist: '蒋雪儿',
         cover: '/images/luolebai.png',
