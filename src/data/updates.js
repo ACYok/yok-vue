@@ -4,6 +4,24 @@ export const updates = [
   {
     date: '2026.12',
     tag: '站点',
+    title: '音乐播放器支持跨页面播放与悬浮小卡片',
+    desc: '播放状态改为全局管理，切换页面不中断播放；离开喜好页后展示可拖拽悬浮卡片，支持播放控制、进度调节、展开收起与贴边停靠。',
+  },
+  {
+    date: '2026.12',
+    tag: '站点',
+    title: '补全站点图标与 PWA 清单，整理静态资源目录',
+    desc: '补充各尺寸 favicon、apple-touch-icon 与 manifest.webmanifest；public 资源按 icons、images、files、music、projects 分类存放并同步更新引用路径。',
+  },
+  {
+    date: '2026.12',
+    tag: '站点',
+    title: '开发分组新增 CrewAI 站点',
+    desc: '在常用站点开发分组中加入 CrewAI，方便访问开源多智能体平台。',
+  },
+  {
+    date: '2026.12',
+    tag: '站点',
     title: '常用站点扩充并新增工具分组',
     desc: '新增 Vue 文档、ChatGPT、Kimi、掘金、力扣、知乎、飞书等站点，补充各站点图标，并新增 AI 编程工具分组。',
   },
