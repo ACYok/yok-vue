@@ -12,7 +12,6 @@
 - Vue Router 4（history 模式）
 - 测试：Vitest + @vue/test-utils + jsdom
 - 样式：手写 CSS + CSS 变量；未使用 UI 组件库
-- Element Plus 与 Pinia 仍在依赖中，但当前版本未使用
 
 ## 页面
 
@@ -97,6 +96,8 @@ npm run dev
 yok-vue/
 ├── public/                     # 静态资源，构建时原样复制到 dist
 │   ├── CNAME                   # GitHub Pages 自定义域名
+│   ├── robots.txt              # 搜索引擎抓取规则
+│   ├── sitemap.xml             # 站点地图，新增项目后可同步补充
 │   ├── files/
 │   │   └── resume.pdf          # 简历下载
 │   ├── icons/                  # 站点图标与 manifest
@@ -150,6 +151,7 @@ yok-vue/
 │       ├── works-detail.spec.js
 │       ├── about-contact.spec.js
 │       ├── sites-interests.spec.js
+│       ├── mini-player.spec.js
 │       └── accessibility.spec.js
 ├── docs/
 │   └── superpowers/
@@ -170,7 +172,7 @@ yok-vue/
 npm test
 ```
 
-当前共 54 项单元测试，覆盖数据完整性、路由与 404、顶栏与页脚、个人信息卡、项目卡片、首页与快捷搜索、作品筛选与详情多图/来源返回、关于与联系页、站点与喜好页（含音乐播放器与分类卡片）、更新日志页，以及可访问性约束（对比度、触控高度、外链读屏说明）。
+当前共 65 项单元测试，覆盖数据完整性、路由与 404（含路由标题与描述）、顶栏与页脚、个人信息卡、项目卡片、首页与快捷搜索、作品筛选与详情多图/来源返回、关于与联系页、站点与喜好页（含音乐播放器与分类卡片）、全局迷你播放器、更新日志页，以及可访问性约束（对比度、触控高度、外链读屏说明）。
 
 ## 部署
 

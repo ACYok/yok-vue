@@ -67,6 +67,20 @@ describe('数据层', () => {
     }
   })
 
+  it('静态资源路径使用以 / 开头的绝对路径', () => {
+    for (const project of projects) {
+      for (const image of project.images || []) {
+        expect(image.startsWith('/')).toBe(true)
+      }
+    }
+    for (const group of interests) {
+      for (const item of group.items) {
+        if (item.cover) expect(item.cover.startsWith('/')).toBe(true)
+        if (item.src) expect(item.src.startsWith('/')).toBe(true)
+      }
+    }
+  })
+
   it('最近动态字段完整', () => {
     expect(updates.length).toBeGreaterThan(0)
     for (const item of updates) {

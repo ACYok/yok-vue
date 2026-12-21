@@ -38,9 +38,13 @@ describe('顶部导航', () => {
 })
 
 describe('页脚', () => {
-  it('包含版权和三个链接', () => {
-    const wrapper = mount(AppFooter)
-    expect(wrapper.text()).toContain('2026')
+  it('包含版权和三个链接，关于本站走站内路由', async () => {
+    const router = createRouter({ history: createMemoryHistory(), routes })
+    await router.push('/')
+    await router.isReady()
+    const wrapper = mount(AppFooter, { global: { plugins: [router] } })
+    expect(wrapper.text()).toContain(String(new Date().getFullYear()))
     expect(wrapper.findAll('a')).toHaveLength(3)
+    expect(wrapper.get('.footer-links a[href="/about"]').exists()).toBe(true)
   })
 })

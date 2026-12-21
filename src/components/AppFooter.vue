@@ -1,15 +1,18 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import { profile } from '../data/profile.js'
+
+const year = new Date().getFullYear()
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span class="copyright">© 2026 YOK</span>
+      <span class="copyright">© {{ year }} YOK</span>
       <nav class="footer-links" aria-label="页脚导航">
         <a :href="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub（在新标签页打开）">GitHub</a>
         <a :href="profile.csdn" target="_blank" rel="noopener noreferrer" aria-label="CSDN（在新标签页打开）">CSDN</a>
-        <a href="/about">关于本站</a>
+        <RouterLink to="/about">关于本站</RouterLink>
       </nav>
     </div>
   </footer>
