@@ -96,8 +96,6 @@ npm run dev
 yok-vue/
 ├── public/                     # 静态资源，构建时原样复制到 dist
 │   ├── CNAME                   # GitHub Pages 自定义域名
-│   ├── robots.txt              # 搜索引擎抓取规则
-│   ├── sitemap.xml             # 站点地图，新增项目后可同步补充
 │   ├── files/
 │   │   └── resume.pdf          # 简历下载
 │   ├── icons/                  # 站点图标与 manifest
