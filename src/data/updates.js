@@ -61,6 +61,12 @@ export const updates = [
     title: '农芯智联完成 MVP',
     desc: '完成 ESP32 硬件终端、Flask 后端服务与 Vue.js Web 控制台的端到端物联网监测系统。',
   },
+  {
+    date: '2026.12',
+    tag: '项目',
+    title: '优化农芯智联 Web 控制台与硬件终端',
+    desc: 'Web 控制台优化前端页面布局，新增功能；硬件终端更新设备固件，改用PCB板设计',
+  },
 ]
 
 export const sortedUpdates = [...updates].sort((a, b) => b.date.localeCompare(a.date))
