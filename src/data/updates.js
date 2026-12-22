@@ -67,6 +67,12 @@ export const updates = [
     title: '优化农芯智联 Web 控制台与硬件终端',
     desc: 'Web 控制台优化前端页面布局，新增功能；硬件终端更新设备固件，改用PCB板设计',
   },
+  {
+    date: '2026.12',
+    tag: '项目',
+    title: '农芯智联新增three.js 3D可视化功能',
+    desc: '在 Web 控制台中新增 three.js 3D 可视化功能，支持设备状态与植株生长情况的三维展示，提升用户体验。',
+  },
 ]
 
 export const sortedUpdates = [...updates].sort((a, b) => b.date.localeCompare(a.date))
