@@ -5,9 +5,8 @@ export const siteGroups = [
       { name: 'GitHub', desc: '代码与开源', url: 'https://github.com', icon: 'https://github.com/favicon.ico' },
       { name: 'Gitee', desc: '代码仓库', url: 'https://gitee.com', icon: 'https://gitee.com/favicon.ico' },
       { name: 'Vue 文档', desc: 'Vue 官方文档', url: 'https://cn.vuejs.org/', icon: 'https://cn.vuejs.org/logo.svg' },
-      {
-        name: 'CrewAI' , desc: '开源多智能体平台', url: 'https://crewai.com.cn/'
-      },
+      { name: 'CrewAI' , desc: '开源多智能体平台', url: 'https://crewai.com.cn/'},
+      { name: 'LangChain', desc: '开源Agent框架', url: 'https://www.langchain.com/' },
     ],
   },
   {
