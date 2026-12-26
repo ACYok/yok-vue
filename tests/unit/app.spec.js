@@ -9,7 +9,7 @@ import { projects } from '../../src/data/projects.js'
 describe('应用外壳与路由', () => {
   it('路由表与设计一致', () => {
     expect(routes.map((r) => r.path)).toEqual([
-      '/', '/about', '/updates', '/works', '/works/:slug', '/contact', '/sites', '/interests', '/:pathMatch(.*)*',
+      '/', '/about', '/moments', '/moments/:slug', '/updates', '/works', '/works/:slug', '/contact', '/sites', '/interests', '/:pathMatch(.*)*',
     ])
   })
 

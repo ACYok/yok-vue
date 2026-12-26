@@ -23,6 +23,7 @@ const featuredSkills = about.skills
 const pageEntries = [
   { title: '首页', subtitle: '回到首页', path: '/' },
   { title: '关于', subtitle: '个人简介、技能、经历与奖项', path: '/about' },
+  { title: '碎碎念', subtitle: '随手记下的一些小事', path: '/moments' },
   { title: '作品', subtitle: '全部项目与作品列表', path: '/works' },
   { title: '联系', subtitle: '邮箱、电话 / 微信与社交链接', path: '/contact' },
   { title: '站点', subtitle: '常用网站与站点导航', path: '/sites' },

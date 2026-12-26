@@ -1,0 +1,106 @@
+import { describe, it, expect } from 'vitest'
+import { mount, RouterLinkStub } from '@vue/test-utils'
+import MomentsView from '../../src/views/MomentsView.vue'
+import MomentDetailView from '../../src/views/MomentDetailView.vue'
+import { moments } from '../../src/data/moments.js'
+
+const stubs = { RouterLink: RouterLinkStub }
+
+const sample = [
+  {
+    slug: 'with-image',
+    title: '带图的一条',
+    date: '2026.12.26',
+    text: '第一条。\n带了两张图。',
+    images: ['/images/moments/a.jpg', '/images/moments/b.jpg'],
+  },
+  {
+    slug: 'text-only',
+    title: '没有配图的一条',
+    date: '2026.12.25',
+    text: '没有配图的一条。',
+  },
+]
+
+function withMoments(list, fn) {
+  const original = moments.splice(0, moments.length, ...list)
+  try {
+    return fn()
+  } finally {
+    moments.splice(0, moments.length, ...original)
+  }
+}
+
+describe('碎碎念列表', () => {
+  it('没有内容时显示空状态', () => {
+    withMoments([], () => {
+      const wrapper = mount(MomentsView, { global: { stubs } })
+      expect(wrapper.text()).toContain('还没有碎碎念')
+      expect(wrapper.findAll('.moment-row')).toHaveLength(0)
+    })
+  })
+
+  it('只有空对象或字段不完整时也显示空状态', () => {
+    withMoments([{}, { text: '缺日期的条目' }], () => {
+      const wrapper = mount(MomentsView, { global: { stubs } })
+      expect(wrapper.text()).toContain('还没有碎碎念')
+      expect(wrapper.findAll('.moment-row')).toHaveLength(0)
+    })
+  })
+
+  it('列出全部记录并链接到详情页，有配图的显示缩略图', () => {
+    withMoments(sample, () => {
+      const wrapper = mount(MomentsView, { global: { stubs } })
+      const cards = wrapper.findAllComponents(RouterLinkStub)
+      expect(cards).toHaveLength(2)
+      expect(cards.map((card) => card.props('to'))).toEqual([
+        '/moments/with-image',
+        '/moments/text-only',
+      ])
+      expect(wrapper.text()).toContain('没有配图的一条')
+      expect(wrapper.findAll('.moment-title')[0].text()).toBe('带图的一条')
+      expect(wrapper.findAll('.date-md').map((item) => item.text())).toEqual(['12.26', '12.25'])
+      const thumbs = wrapper.findAll('.moment-thumb')
+      expect(thumbs).toHaveLength(1)
+      expect(thumbs[0].get('img').attributes('src')).toBe('/images/moments/a.jpg')
+      expect(thumbs[0].text()).toContain('2 张')
+    })
+  })
+})
+
+describe('碎碎念详情', () => {
+  it('显示正文和全部配图', () => {
+    withMoments(sample, () => {
+      const wrapper = mount(MomentDetailView, {
+        props: { slug: 'with-image' },
+        global: { stubs },
+      })
+      expect(wrapper.get('.moment-title').text()).toBe('带图的一条')
+      expect(wrapper.text()).toContain('第一条。')
+      const images = wrapper.findAll('.moment-figure img')
+      expect(images).toHaveLength(2)
+      expect(images[1].attributes('src')).toBe('/images/moments/b.jpg')
+      const link = wrapper.get('.moment-figure a')
+      expect(link.attributes('target')).toBe('_blank')
+      expect(link.attributes('aria-label')).toContain('在新标签页打开')
+    })
+  })
+
+  it('没有配图时不显示图片区块', () => {
+    withMoments(sample, () => {
+      const wrapper = mount(MomentDetailView, {
+        props: { slug: 'text-only' },
+        global: { stubs },
+      })
+      expect(wrapper.find('.moment-images').exists()).toBe(false)
+    })
+  })
+
+  it('未知 slug 显示 404', () => {
+    const wrapper = mount(MomentDetailView, {
+      props: { slug: 'nope' },
+      global: { stubs },
+    })
+    expect(wrapper.text()).toContain('404')
+  })
+})

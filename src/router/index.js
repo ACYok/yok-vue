@@ -1,7 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getProjectBySlug } from '../data/projects.js'
+import { getMomentBySlug } from '../data/moments.js'
 import HomeView from '../views/HomeView.vue'
 import AboutView from '../views/AboutView.vue'
+import MomentsView from '../views/MomentsView.vue'
+import MomentDetailView from '../views/MomentDetailView.vue'
 import WorksView from '../views/WorksView.vue'
 import UpdatesView from '../views/UpdatesView.vue'
 import ProjectDetailView from '../views/ProjectDetailView.vue'
@@ -27,6 +30,25 @@ export const routes = [
     meta: {
       title: '关于 · YOK',
       description: '关于 YOK：个人简介、现在在做什么、技能、经历与奖项。',
+    },
+  },
+  {
+    path: '/moments',
+    name: 'moments',
+    component: MomentsView,
+    meta: {
+      title: '碎碎念 · YOK',
+      description: 'YOK 的碎碎念：随手记下的一些小事。',
+    },
+  },
+  {
+    path: '/moments/:slug',
+    name: 'moment',
+    component: MomentDetailView,
+    props: true,
+    meta: {
+      title: '碎碎念 · YOK',
+      description: 'YOK 的碎碎念。',
     },
   },
   {
@@ -97,6 +119,16 @@ export const routes = [
 ]
 
 function resolveMeta(to) {
+  if (to.name === 'moment') {
+    const slug = Array.isArray(to.params.slug) ? to.params.slug[0] : to.params.slug
+    const moment = getMomentBySlug(slug)
+    if (moment) {
+      return {
+        title: `${moment.title || moment.date} · 碎碎念 · YOK`,
+        description: (moment.text || '').slice(0, 80),
+      }
+    }
+  }
   if (to.name === 'project') {
     const slug = Array.isArray(to.params.slug) ? to.params.slug[0] : to.params.slug
     const project = getProjectBySlug(slug)
