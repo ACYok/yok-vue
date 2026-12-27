@@ -148,26 +148,29 @@ h1 {
 }
 
 .moment-groups {
-  margin-top: 28px;
+  margin-top: 0;
 }
 
 .moment-year-group {
   display: grid;
-  grid-template-columns: minmax(130px, 22%) minmax(0, 1fr);
-  gap: 30px;
+  grid-template-columns: minmax(160px, 20%) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 48px;
+  padding: 28px 0;
 }
 
 .moment-year-group + .moment-year-group {
-  margin-top: 24px;
   border-top: 1px solid var(--line-strong);
 }
 
 .year-label {
+  justify-self: center;
   margin: 0;
-  padding: 24px 0;
-  font-size: 20px;
+  padding: 0;
+  font-size: 28px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
+  text-align: center;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
@@ -179,6 +182,8 @@ h1 {
 }
 
 .moment-entry + .moment-entry {
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 
@@ -187,26 +192,31 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 22px 0;
+  height: 112px;
 }
 
 .moment-main {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
   min-width: 0;
 }
 
 .moment-date {
   display: block;
-  margin-bottom: 6px;
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .moment-title {
-  margin: 0 0 4px;
-  font-size: 17px;
+  margin: 4px 0 0;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.01em;
@@ -218,19 +228,21 @@ h1 {
 }
 
 .moment-excerpt {
+  display: -webkit-box;
   max-width: 820px;
-  margin: 0;
+  margin: auto 0 0;
+  overflow: hidden;
   font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.7;
   color: var(--text-secondary);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .moment-thumb {
   position: relative;
   flex: none;
-  width: 22%;
-  min-width: 160px;
-  max-width: 240px;
+  height: 100%;
   aspect-ratio: 1.54;
   overflow: hidden;
   background: var(--soft);
@@ -267,22 +279,45 @@ h1 {
 
   .moment-year-group {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 10px;
+    padding: 20px 0;
   }
 
   .year-label {
-    padding: 18px 0 4px;
-    font-size: 18px;
+    justify-self: start;
+    font-size: 24px;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .moment-entry + .moment-entry {
+    margin-top: 14px;
+    padding-top: 14px;
   }
 
   .moment-row {
+    height: auto;
     gap: 14px;
-    padding: 16px 0;
+  }
+
+  .moment-main {
+    height: auto;
+  }
+
+  .moment-title {
+    font-size: 17px;
+  }
+
+  .moment-excerpt {
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.65;
   }
 
   .moment-thumb {
     width: 96px;
-    min-width: 0;
+    height: auto;
+    aspect-ratio: 1.54;
   }
 }
 
