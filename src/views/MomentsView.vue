@@ -3,8 +3,20 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { moments as momentList, getMomentParagraphs } from '../data/moments.js'
 
+function compareDateDesc(a, b) {
+  const left = String(a.date).split('.').map(Number)
+  const right = String(b.date).split('.').map(Number)
+  for (let index = 0; index < 3; index += 1) {
+    const diff = (right[index] || 0) - (left[index] || 0)
+    if (diff !== 0) return diff
+  }
+  return 0
+}
+
 const moments = computed(() =>
-  momentList.filter((moment) => moment && moment.slug && moment.date),
+  momentList
+    .filter((moment) => moment && moment.slug && moment.date)
+    .sort(compareDateDesc),
 )
 
 const groups = computed(() => {

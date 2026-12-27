@@ -48,6 +48,28 @@ describe('碎碎念列表', () => {
     })
   })
 
+  it('按日期自动倒序排列', () => {
+    withMoments(
+      [
+        { slug: 'old', title: '旧的', date: '2026.10.05', text: ['旧的一条。'] },
+        { slug: 'new', title: '新的', date: '2026.12.26', text: ['新的一条。'] },
+        { slug: 'mid', title: '中间的', date: '2026.12.01', text: ['中间的一条。'] },
+      ],
+      () => {
+        const wrapper = mount(MomentsView, { global: { stubs } })
+        expect(wrapper.findAll('.moment-title').map((item) => item.text())).toEqual([
+          '新的',
+          '中间的',
+          '旧的',
+        ])
+        expect(wrapper.findAll('.year-label').map((item) => item.text())).toEqual([
+          '2026.12',
+          '2026.10',
+        ])
+      },
+    )
+  })
+
   it('按年月分组展示', () => {
     withMoments(
       [
