@@ -49,6 +49,11 @@ const images = computed(() => {
 </template>
 
 <style scoped>
+.moment-detail {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
 .back {
   display: inline-flex;
   align-items: center;
@@ -132,7 +137,7 @@ const images = computed(() => {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 520px;
+  max-height: 420px;
 }
 
 @media (max-width: 680px) {

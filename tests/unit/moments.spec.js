@@ -48,6 +48,41 @@ describe('碎碎念列表', () => {
     })
   })
 
+  it('按年月分组展示', () => {
+    withMoments(
+      [
+        { slug: 'dec-1', title: '十二月一条', date: '2026.12.26', text: ['十二月的一条。'] },
+        { slug: 'dec-2', title: '十二月另一条', date: '2026.12.20', text: ['十二月的另一条。'] },
+        { slug: 'nov', title: '十一月的', date: '2026.11.02', text: ['十一月的一条。'] },
+        { slug: 'old', title: '去年的', date: '2025.12.31', text: ['去年的一条。'] },
+      ],
+      () => {
+        const wrapper = mount(MomentsView, { global: { stubs } })
+        const groups = wrapper.findAll('.moment-year-group')
+        expect(groups.map((group) => group.get('.year-label').text())).toEqual([
+          '2026.12',
+          '2026.11',
+          '2025.12',
+        ])
+        expect(groups[0].findAll('.moment-row')).toHaveLength(2)
+        expect(groups[0].get('.moment-date').text()).toBe('2026年12月26日')
+        expect(groups[1].text()).toContain('十一月的')
+        expect(groups[2].text()).toContain('去年的')
+      },
+    )
+  })
+
+  it('没有配图时不显示右侧图片或箭头', () => {
+    withMoments(
+      [{ slug: 'plain', title: '纯文字', date: '2026.12.26', text: ['只有文字。'] }],
+      () => {
+        const wrapper = mount(MomentsView, { global: { stubs } })
+        expect(wrapper.find('.moment-thumb').exists()).toBe(false)
+        expect(wrapper.find('.moment-row svg').exists()).toBe(false)
+      },
+    )
+  })
+
   it('列出全部记录并链接到详情页，有配图的显示缩略图', () => {
     withMoments(sample, () => {
       const wrapper = mount(MomentsView, { global: { stubs } })
@@ -59,7 +94,7 @@ describe('碎碎念列表', () => {
       ])
       expect(wrapper.text()).toContain('没有配图的一条')
       expect(wrapper.findAll('.moment-title')[0].text()).toBe('带图的一条')
-      expect(wrapper.findAll('.date-md').map((item) => item.text())).toEqual(['12.26', '12.25'])
+      expect(wrapper.findAll('.moment-date')[0].text()).toBe('2026年12月26日')
       const thumbs = wrapper.findAll('.moment-thumb')
       expect(thumbs).toHaveLength(1)
       expect(thumbs[0].get('img').attributes('src')).toBe('/images/moments/a.jpg')
