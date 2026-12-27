@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getProjectBySlug } from '../data/projects.js'
-import { getMomentBySlug } from '../data/moments.js'
+import { getMomentBySlug, getMomentParagraphs } from '../data/moments.js'
 import HomeView from '../views/HomeView.vue'
 import AboutView from '../views/AboutView.vue'
 import MomentsView from '../views/MomentsView.vue'
@@ -125,7 +125,7 @@ function resolveMeta(to) {
     if (moment) {
       return {
         title: `${moment.title || moment.date} · 碎碎念 · YOK`,
-        description: (moment.text || '').slice(0, 80),
+        description: getMomentParagraphs(moment).join(' ').slice(0, 80),
       }
     }
   }

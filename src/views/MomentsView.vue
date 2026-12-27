@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { moments as momentList } from '../data/moments.js'
+import { moments as momentList, getMomentParagraphs } from '../data/moments.js'
 
 const moments = computed(() =>
   momentList.filter((moment) => moment && moment.slug && moment.date),
@@ -12,7 +12,7 @@ function momentImages(moment) {
 }
 
 function excerpt(moment) {
-  const text = (moment.text || '').replace(/\s+/g, ' ').trim()
+  const text = getMomentParagraphs(moment).join(' ').replace(/\s+/g, ' ').trim()
   return text.length > 90 ? `${text.slice(0, 90)}…` : text
 }
 

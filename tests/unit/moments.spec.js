@@ -11,7 +11,7 @@ const sample = [
     slug: 'with-image',
     title: '带图的一条',
     date: '2026.12.26',
-    text: '第一条。\n带了两张图。',
+    text: ['第一条。', '带了两张图。'],
     images: ['/images/moments/a.jpg', '/images/moments/b.jpg'],
   },
   {
@@ -76,7 +76,10 @@ describe('碎碎念详情', () => {
         global: { stubs },
       })
       expect(wrapper.get('.moment-title').text()).toBe('带图的一条')
-      expect(wrapper.text()).toContain('第一条。')
+      const paragraphs = wrapper.findAll('.moment-text')
+      expect(paragraphs).toHaveLength(2)
+      expect(paragraphs[0].text()).toBe('第一条。')
+      expect(paragraphs[1].text()).toBe('带了两张图。')
       const images = wrapper.findAll('.moment-figure img')
       expect(images).toHaveLength(2)
       expect(images[1].attributes('src')).toBe('/images/moments/b.jpg')

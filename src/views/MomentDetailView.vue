@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { getMomentBySlug } from '../data/moments.js'
+import { getMomentBySlug, getMomentParagraphs } from '../data/moments.js'
 import NotFoundView from './NotFoundView.vue'
 
 const props = defineProps({
@@ -9,6 +9,7 @@ const props = defineProps({
 })
 
 const moment = computed(() => getMomentBySlug(props.slug))
+const paragraphs = computed(() => getMomentParagraphs(moment.value))
 const images = computed(() => {
   const current = moment.value
   if (!current || !Array.isArray(current.images)) return []
@@ -30,7 +31,6 @@ const images = computed(() => {
     </header>
 
     <div class="moment-body">
-      <p class="moment-text">{{ moment.text }}</p>
       <div v-if="images.length" class="moment-images">
         <figure v-for="(image, index) in images" :key="image" class="moment-figure">
           <a
@@ -43,6 +43,7 @@ const images = computed(() => {
           </a>
         </figure>
       </div>
+      <p v-for="(paragraph, index) in paragraphs" :key="index" class="moment-text">{{ paragraph }}</p>
     </div>
   </article>
 </template>
@@ -102,13 +103,19 @@ const images = computed(() => {
   white-space: pre-line;
 }
 
+.moment-text + .moment-text {
+  margin-top: 14px;
+}
+
 .moment-images {
   display: grid;
+  justify-items: center;
   gap: 18px;
-  margin-top: 28px;
+  margin: 0 0 24px;
 }
 
 .moment-figure {
+  max-width: 100%;
   margin: 0;
   overflow: hidden;
   background: var(--soft);
@@ -122,8 +129,10 @@ const images = computed(() => {
 
 .moment-figure img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 520px;
 }
 
 @media (max-width: 680px) {
@@ -134,6 +143,10 @@ const images = computed(() => {
   .moment-text {
     font-size: 14.5px;
     line-height: 1.85;
+  }
+
+  .moment-figure img {
+    max-height: 360px;
   }
 }
 </style>
