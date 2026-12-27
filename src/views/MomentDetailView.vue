@@ -21,13 +21,9 @@ const images = computed(() => {
   <NotFoundView v-if="!moment" />
 
   <article v-else class="container page moment-detail">
-    <RouterLink class="back" to="/moments">
-      <span class="back-arrow" aria-hidden="true">←</span> 返回碎碎念
-    </RouterLink>
-
     <header class="moment-head">
-      <time class="moment-date" :datetime="moment.date.replaceAll('.', '-')">{{ moment.date }}</time>
       <h1 v-if="moment.title" class="moment-title">{{ moment.title }}</h1>
+      <time class="moment-date" :datetime="moment.date.replaceAll('.', '-')">{{ moment.date }}</time>
     </header>
 
     <div class="moment-body">
@@ -45,6 +41,10 @@ const images = computed(() => {
       </div>
       <p v-for="(paragraph, index) in paragraphs" :key="index" class="moment-text">{{ paragraph }}</p>
     </div>
+
+    <RouterLink class="end-link" to="/moments">
+      <span class="end-arrow" aria-hidden="true">←</span> 全部碎碎念
+    </RouterLink>
   </article>
 </template>
 
@@ -54,40 +54,13 @@ const images = computed(() => {
   margin: 0 auto;
 }
 
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  font-size: 13px;
-  color: var(--muted);
-  transition: color 0.14s;
-}
-
-.back:hover {
-  color: var(--accent-fg);
-}
-
-.back-arrow {
-  font-size: 14px;
-  line-height: 1;
-}
-
 .moment-head {
-  margin-top: 18px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
 }
 
-.moment-date {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--accent-fg);
-}
-
 .moment-title {
-  margin: 10px 0 0;
+  margin: 0;
   font-size: 32px;
   font-weight: 700;
   line-height: 1.3;
@@ -96,20 +69,28 @@ const images = computed(() => {
   text-wrap: balance;
 }
 
+.moment-date {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--accent-fg);
+}
+
 .moment-body {
   margin-top: 26px;
 }
 
 .moment-text {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.85;
+  font-size: 16px;
+  line-height: 1.95;
   color: var(--text-secondary);
   white-space: pre-line;
 }
 
 .moment-text + .moment-text {
-  margin-top: 14px;
+  margin-top: 18px;
 }
 
 .moment-images {
@@ -140,14 +121,32 @@ const images = computed(() => {
   max-height: 420px;
 }
 
+.end-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 48px;
+  font-size: 14px;
+  color: var(--accent-fg);
+  transition: color 0.14s;
+}
+
+.end-link:hover {
+  color: var(--accent-emphasis);
+}
+
 @media (max-width: 680px) {
   .moment-title {
     font-size: 26px;
   }
 
   .moment-text {
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.85;
+  }
+
+  .moment-text + .moment-text {
+    margin-top: 16px;
   }
 
   .moment-figure img {
