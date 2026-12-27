@@ -37,3 +37,34 @@ export function getMomentParagraphs(moment) {
   if (Array.isArray(moment.text)) return moment.text.filter(Boolean)
   return moment.text ? [String(moment.text)] : []
 }
+
+function compareDateDesc(a, b) {
+  const left = String(a.date).split('.').map(Number)
+  const right = String(b.date).split('.').map(Number)
+  for (let index = 0; index < 3; index += 1) {
+    const diff = (right[index] || 0) - (left[index] || 0)
+    if (diff !== 0) return diff
+  }
+  return 0
+}
+
+export function getSortedMoments(list = moments) {
+  return list
+    .filter((moment) => moment && moment.slug && moment.date)
+    .sort(compareDateDesc)
+}
+
+export function groupMomentsByMonth(list) {
+  const groups = []
+  for (const moment of list) {
+    const parts = String(moment.date).split('.')
+    const key = parts.length >= 2 ? `${parts[0]}.${parts[1]}` : String(moment.date)
+    let group = groups.find((item) => item.key === key)
+    if (!group) {
+      group = { key, items: [] }
+      groups.push(group)
+    }
+    group.items.push(moment)
+  }
+  return groups
+}

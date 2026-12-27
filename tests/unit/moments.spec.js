@@ -24,10 +24,15 @@ const sample = [
 
 function withMoments(list, fn) {
   const original = moments.splice(0, moments.length, ...list)
+  const restore = () => moments.splice(0, moments.length, ...original)
   try {
-    return fn()
-  } finally {
-    moments.splice(0, moments.length, ...original)
+    const result = fn()
+    if (result && typeof result.then === 'function') return result.finally(restore)
+    restore()
+    return result
+  } catch (error) {
+    restore()
+    throw error
   }
 }
 
@@ -126,8 +131,8 @@ describe('碎碎念列表', () => {
 })
 
 describe('碎碎念详情', () => {
-  it('显示正文和全部配图', () => {
-    withMoments(sample, () => {
+  it('显示正文和全部配图，图片可打开灯箱切换', () =>
+    withMoments(sample, async () => {
       const wrapper = mount(MomentDetailView, {
         props: { slug: 'with-image' },
         global: { stubs },
@@ -140,10 +145,45 @@ describe('碎碎念详情', () => {
       const images = wrapper.findAll('.moment-figure img')
       expect(images).toHaveLength(2)
       expect(images[1].attributes('src')).toBe('/images/moments/b.jpg')
-      const link = wrapper.get('.moment-figure a')
-      expect(link.attributes('target')).toBe('_blank')
-      expect(link.attributes('aria-label')).toContain('在新标签页打开')
-    })
+      const buttons = wrapper.findAll('.moment-image-btn')
+      expect(buttons).toHaveLength(2)
+      expect(buttons[0].attributes('aria-label')).toBe('查看第 1 张配图')
+      await buttons[0].trigger('click')
+      expect(wrapper.get('.lightbox-img').attributes('src')).toBe('/images/moments/a.jpg')
+      expect(wrapper.get('.lightbox-count').text()).toBe('1 / 2')
+      const navButtons = wrapper.findAll('.lightbox-nav')
+      await navButtons[1].trigger('click')
+      expect(wrapper.get('.lightbox-img').attributes('src')).toBe('/images/moments/b.jpg')
+      expect(wrapper.get('.lightbox-count').text()).toBe('2 / 2')
+      await wrapper.get('.lightbox-close').trigger('click')
+      expect(wrapper.find('.lightbox').exists()).toBe(false)
+    }))
+
+  it('提供上一篇与下一篇导航', () => {
+    withMoments(
+      [
+        { slug: 'new', title: '新文章', date: '2026.12.26', text: ['新'] },
+        { slug: 'mid', title: '中间文章', date: '2026.12.20', text: ['中'] },
+        { slug: 'old', title: '旧文章', date: '2026.11.30', text: ['旧'] },
+      ],
+      () => {
+        const wrapper = mount(MomentDetailView, {
+          props: { slug: 'mid' },
+          global: { stubs },
+        })
+        const navLinks = wrapper
+          .findAllComponents(RouterLinkStub)
+          .filter((link) => link.classes('moment-nav-item'))
+        expect(navLinks.map((link) => link.props('to'))).toEqual([
+          '/moments/old',
+          '/moments/new',
+        ])
+        expect(navLinks[0].text()).toContain('上一篇')
+        expect(navLinks[0].text()).toContain('旧文章')
+        expect(navLinks[1].text()).toContain('下一篇')
+        expect(navLinks[1].text()).toContain('新文章')
+      },
+    )
   })
 
   it('没有配图时不显示图片区块', () => {
