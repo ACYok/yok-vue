@@ -9,10 +9,24 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/icons/manifest.webmanifest" />
     <meta name="theme-color" content="#1296db" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('yok-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.dataset.theme = theme
+        } catch (error) {}
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="YOK 的个人网站：个人介绍、作品与项目、常用站点、喜好与更新日志。" />
     <meta name="author" content="YOK" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <title>YOK · 个人网站</title>
   </head>
   <body>

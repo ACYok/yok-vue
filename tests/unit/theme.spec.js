@@ -134,4 +134,11 @@ describe('深色主题样式', () => {
     }
     expect(offenders).toEqual([])
   })
+
+  it('index.html 在渲染前设置主题并声明 color-scheme', () => {
+    const html = readFileSync('index.html', 'utf8')
+    expect(html).toContain('content="light dark"')
+    expect(html).toContain('yok-theme')
+    expect(html.indexOf('yok-theme')).toBeLessThan(html.indexOf('<div id="app">'))
+  })
 })
