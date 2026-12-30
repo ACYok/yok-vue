@@ -187,7 +187,7 @@ h1 {
 
 .work-card:hover {
   border-color: var(--accent-soft);
-  background: linear-gradient(180deg, var(--bg) 60%, #f4fafe 100%);
+  background: linear-gradient(180deg, var(--bg) 60%, var(--tint-bg) 100%);
   box-shadow: var(--shadow-md);
 }
 

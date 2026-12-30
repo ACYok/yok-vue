@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   /* 中性色：参考 GitHub Primer 浅色体系 */
   --bg: #ffffff;
   --canvas: #f6f8fa;
@@ -42,6 +44,59 @@
   --radius-button: 6px;
   --content: 1280px;
   --header-h: 68px;
+
+  --tint-bg: #f5fbfe;
+  --tint-strong: #d8eefb;
+  --bg-glass: rgba(255, 255, 255, 0.94);
+  --glow-accent: rgba(18, 150, 219, 0.1);
+  --glow-purple: rgba(130, 80, 223, 0.06);
+  --selection-bg: rgba(18, 150, 219, 0.22);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #161b22;
+  --canvas: #0d1117;
+  --soft: #21262d;
+  --text: #e6edf3;
+  --text-secondary: #c9d1d9;
+  --muted: #9198a1;
+  --decorative: #6e7681;
+  --border: #30363d;
+  --border-muted: #21262d;
+  --line-strong: #484f58;
+
+  --accent: #2f81f7;
+  --accent-emphasis: #1f6feb;
+  --accent-fg: #58a6ff;
+  --accent-soft: #2f5f8a;
+  --accent-muted: #234a6e;
+  --accent-subtle: #13293d;
+  --accent-ring: rgba(56, 139, 253, 0.3);
+
+  --success-fg: #3fb950;
+  --success-subtle: #12261e;
+  --success-muted: #1f4d2c;
+  --attention-fg: #d29922;
+  --attention-subtle: #2e2410;
+  --attention-muted: #5a4415;
+  --done-fg: #a371f7;
+  --done-subtle: #241a3a;
+  --done-muted: #432d6b;
+  --danger-fg: #f85149;
+  --danger-subtle: #2e1518;
+  --danger-muted: #5c2227;
+
+  --header-bg: rgba(13, 17, 23, 0.86);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  --tint-bg: #12212e;
+  --tint-strong: #1c3a52;
+  --bg-glass: rgba(22, 27, 34, 0.94);
+  --glow-accent: rgba(47, 129, 247, 0.14);
+  --glow-purple: rgba(130, 80, 223, 0.1);
+  --selection-bg: rgba(56, 139, 253, 0.4);
 }
 
 * {
@@ -60,15 +115,15 @@ html {
 
 body {
   background:
-    radial-gradient(1100px 420px at 15% -180px, rgba(18, 150, 219, 0.1), transparent 70%),
-    radial-gradient(900px 360px at 95% -220px, rgba(130, 80, 223, 0.06), transparent 70%),
+    radial-gradient(1100px 420px at 15% -180px, var(--glow-accent), transparent 70%),
+    radial-gradient(900px 360px at 95% -220px, var(--glow-purple), transparent 70%),
     var(--canvas);
   color: var(--text);
   font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
 }
 
 ::selection {
-  background: rgba(18, 150, 219, 0.22);
+  background: var(--selection-bg);
   color: var(--text);
 }
 

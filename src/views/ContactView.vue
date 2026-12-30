@@ -491,7 +491,7 @@ h1 {
 
 .email-card {
   grid-column: span 4;
-  background: linear-gradient(160deg, #f5fbfe 0%, var(--accent-subtle) 100%);
+  background: linear-gradient(160deg, var(--tint-bg) 0%, var(--accent-subtle) 100%);
   border-color: var(--accent-muted);
   border-left: 3px solid var(--accent);
 }
@@ -767,7 +767,7 @@ a.channel-card:hover {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 24px 36px;
   align-items: start;
-  background: linear-gradient(160deg, var(--bg) 0%, #f7fbfe 100%);
+  background: linear-gradient(160deg, var(--bg) 0%, var(--tint-bg) 100%);
 }
 
 .message-card .card-head {

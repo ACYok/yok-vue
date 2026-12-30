@@ -45,7 +45,7 @@ defineProps({
 
 .repo:hover {
   border-color: var(--accent-soft);
-  background: linear-gradient(180deg, var(--bg) 55%, #f4fafe 100%);
+  background: linear-gradient(180deg, var(--bg) 55%, var(--tint-bg) 100%);
   box-shadow: var(--shadow-md);
 }
 

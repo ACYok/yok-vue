@@ -362,7 +362,7 @@ h1 {
   gap: 28px;
   align-items: center;
   padding: 26px 28px;
-  background: linear-gradient(160deg, var(--bg) 0%, #f5fbfe 100%);
+  background: linear-gradient(160deg, var(--bg) 0%, var(--tint-bg) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);

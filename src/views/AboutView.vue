@@ -346,7 +346,7 @@ h1 {
   justify-content: center;
   gap: 16px;
   padding: 26px 28px;
-  background: linear-gradient(160deg, #f5fbfe 0%, var(--accent-subtle) 70%, #ddf1fb 100%);
+  background: linear-gradient(160deg, var(--tint-bg) 0%, var(--accent-subtle) 70%, var(--tint-strong) 100%);
   border: 1px solid var(--accent-muted);
   border-radius: var(--radius-card);
 }
@@ -381,7 +381,7 @@ h1 {
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.95;
-  color: #0b4f75;
+  color: var(--accent-fg);
 }
 
 /* 技能 */

@@ -409,7 +409,7 @@ onBeforeUnmount(() => {
   align-self: start;
   overflow: hidden;
   padding: 24px;
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, #f0f9fe 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, var(--tint-bg) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
@@ -714,7 +714,7 @@ onBeforeUnmount(() => {
   gap: 6px;
   min-height: 180px;
   padding: 22px;
-  background: linear-gradient(135deg, #f5fbfe 0%, var(--accent-subtle) 100%);
+  background: linear-gradient(135deg, var(--tint-bg) 0%, var(--accent-subtle) 100%);
   border: 1px dashed var(--accent-soft);
   border-radius: var(--radius-card);
   transition: border-color 0.14s, background 0.14s;

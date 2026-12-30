@@ -31,7 +31,7 @@
   gap: 48px;
   align-items: center;
   padding: 56px;
-  background: linear-gradient(160deg, var(--bg) 0%, #f5fbfe 60%, var(--accent-subtle) 100%);
+  background: linear-gradient(160deg, var(--bg) 0%, var(--tint-bg) 60%, var(--accent-subtle) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);

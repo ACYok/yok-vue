@@ -119,7 +119,7 @@ const phoneDisplay = computed(() => {
   width: 96px;
   height: 96px;
   border-radius: 10px;
-  background: linear-gradient(160deg, var(--accent-subtle) 0%, #d8eefb 100%);
+  background: linear-gradient(160deg, var(--accent-subtle) 0%, var(--tint-strong) 100%);
   border: 1px solid var(--accent-muted);
   color: var(--accent-fg);
   font-size: 28px;

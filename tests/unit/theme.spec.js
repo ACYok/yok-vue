@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { readFileSync, readdirSync } from 'node:fs'
+import { extname, join } from 'node:path'
 
 function mockSystemDark(initial) {
   const listeners = []
@@ -99,5 +101,37 @@ describe('主题状态', () => {
     } finally {
       window.matchMedia = original
     }
+  })
+})
+
+function collectVueFiles(dir) {
+  const out = []
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) out.push(...collectVueFiles(path))
+    else if (extname(entry.name) === '.vue') out.push(path)
+  }
+  return out
+}
+
+describe('深色主题样式', () => {
+  it('main.css 提供深色主题变量块', () => {
+    const css = readFileSync('src/assets/main.css', 'utf8')
+    expect(css).toMatch(/\[data-theme='dark'\]\s*\{/)
+    expect(css).toMatch(/\[data-theme='dark'\]\s*\{[^}]*color-scheme:\s*dark/)
+    expect(css).toMatch(/\[data-theme='dark'\]\s*\{[^}]*--canvas:/)
+    expect(css).toMatch(/\[data-theme='dark'\]\s*\{[^}]*--header-bg:/)
+  })
+
+  it('组件样式中不再残留浅色硬编码底色', () => {
+    const legacy = ['#f0f9fe', '#f5fbfe', '#f7fbfe', '#f4fafe', '#ddf1fb', '#d8eefb', '#0b4f75']
+    const offenders = []
+    for (const file of collectVueFiles('src')) {
+      const source = readFileSync(file, 'utf8').toLowerCase()
+      for (const color of legacy) {
+        if (source.includes(color)) offenders.push(`${file}: ${color}`)
+      }
+    }
+    expect(offenders).toEqual([])
   })
 })

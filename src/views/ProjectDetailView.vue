@@ -406,7 +406,7 @@ const backLabel = computed(() => {
 
 .back:hover .back-icon {
   color: var(--accent-fg);
-  background: #d8eefb;
+  background: var(--tint-strong);
 }
 
 .detail-head {
@@ -510,7 +510,7 @@ h1 {
 
 .head-meta {
   padding: 18px 20px;
-  background: linear-gradient(180deg, var(--bg) 0%, #f7fbfe 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--tint-bg) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);

@@ -394,7 +394,7 @@ function onSeek(event) {
   position: fixed;
   z-index: 40;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-glass);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border);
