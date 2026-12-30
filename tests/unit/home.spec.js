@@ -32,9 +32,9 @@ describe('更新日志页', () => {
 })
 
 describe('首页快捷搜索', () => {
-  it('渲染最近动态区块并链接到更新日志页', () => {
+  it('渲染最近日志区块并链接到更新日志页', () => {
     const wrapper = mount(HomeView, { global: { stubs } })
-    expect(wrapper.text()).toContain('最近动态')
+    expect(wrapper.text()).toContain('最近日志')
     expect(wrapper.text()).toContain(updates[0].title)
     expect(wrapper.findAll('.update-item')).toHaveLength(Math.min(3, updates.length))
     const more = wrapper

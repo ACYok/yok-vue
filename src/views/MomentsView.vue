@@ -36,7 +36,7 @@ function countLabel(count) {
     <header class="moments-head">
       <div class="head-text">
         <p class="eyebrow">MOMENTS</p>
-        <h1>碎碎念</h1>
+        <h1>动态</h1>
         <p class="head-sub">随手记下的一些小事。</p>
       </div>
       <p class="moments-count">
@@ -45,7 +45,7 @@ function countLabel(count) {
       </p>
     </header>
 
-    <p v-if="!moments.length" class="moments-empty">还没有碎碎念，等第一条。</p>
+    <p v-if="!moments.length" class="moments-empty">还没有动态，等第一条。</p>
 
     <div v-else class="moment-groups">
       <section v-for="group in groups" :key="group.key" class="moment-year-group">

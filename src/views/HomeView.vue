@@ -23,12 +23,12 @@ const featuredSkills = about.skills
 const pageEntries = [
   { title: '首页', subtitle: '回到首页', path: '/' },
   { title: '关于', subtitle: '个人简介、技能、经历与奖项', path: '/about' },
-  { title: '碎碎念', subtitle: '随手记下的一些小事', path: '/moments' },
+  { title: '动态', subtitle: '随手记下的一些小事', path: '/moments' },
   { title: '作品', subtitle: '全部项目与作品列表', path: '/works' },
   { title: '联系', subtitle: '邮箱、电话 / 微信与社交链接', path: '/contact' },
   { title: '站点', subtitle: '常用网站与站点导航', path: '/sites' },
   { title: '喜好', subtitle: '音乐播放器、游戏与动漫', path: '/interests' },
-  { title: '动态', subtitle: '站点与项目更新日志', path: '/updates' },
+  { title: '日志', subtitle: '站点与项目更新日志', path: '/updates' },
   { title: '博客', subtitle: 'CSDN 技术文章', url: profile.csdn, external: true },
 ]
 
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
       <section class="home-updates">
         <div class="section-head">
           <div class="section-title">
-            <h2>最近动态</h2>
+            <h2>更新日志</h2>
           </div>
           <RouterLink to="/updates">查看全部</RouterLink>
         </div>

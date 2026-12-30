@@ -20,7 +20,7 @@ export const routes = [
     component: HomeView,
     meta: {
       title: 'YOK · 个人网站',
-      description: 'YOK 的个人网站：个人介绍、作品与项目、常用站点、喜好与更新动态。',
+      description: 'YOK 的个人网站：个人介绍、作品与项目、常用站点、喜好与更新日志。',
     },
   },
   {
@@ -37,8 +37,8 @@ export const routes = [
     name: 'moments',
     component: MomentsView,
     meta: {
-      title: '碎碎念 · YOK',
-      description: 'YOK 的碎碎念：随手记下的一些小事。',
+      title: '动态 · YOK',
+      description: 'YOK 的动态：随手记下的一些小事。',
     },
   },
   {
@@ -47,8 +47,8 @@ export const routes = [
     component: MomentDetailView,
     props: true,
     meta: {
-      title: '碎碎念 · YOK',
-      description: 'YOK 的碎碎念。',
+      title: '动态 · YOK',
+      description: 'YOK 的动态。',
     },
   },
   {
@@ -56,7 +56,7 @@ export const routes = [
     name: 'updates',
     component: UpdatesView,
     meta: {
-      title: '动态 · YOK',
+      title: '日志 · YOK',
       description: 'YOK 的个人站点与项目更新日志。',
     },
   },
@@ -124,7 +124,7 @@ function resolveMeta(to) {
     const moment = getMomentBySlug(slug)
     if (moment) {
       return {
-        title: `${moment.title || moment.date} · 碎碎念 · YOK`,
+        title: `${moment.title || moment.date} · 动态 · YOK`,
         description: getMomentParagraphs(moment).join(' ').slice(0, 80),
       }
     }

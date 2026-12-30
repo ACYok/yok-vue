@@ -81,7 +81,7 @@ describe('数据层', () => {
     }
   })
 
-  it('最近动态字段完整', () => {
+  it('更新日志字段完整', () => {
     expect(updates.length).toBeGreaterThan(0)
     for (const item of updates) {
       expect(item).toMatchObject({

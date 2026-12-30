@@ -112,7 +112,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <RouterLink class="end-link" to="/moments">
-        <span class="end-arrow" aria-hidden="true">←</span> 全部碎碎念
+        <span class="end-arrow" aria-hidden="true">←</span> 全部动态
       </RouterLink>
     </article>
 

@@ -17,7 +17,7 @@ function formatCount(count) {
       </div>
       <p class="updates-meta">
         <span class="meta-value">{{ formatCount(sortedUpdates.length) }}</span>
-        <span class="meta-label">条动态</span>
+        <span class="meta-label">条日志</span>
       </p>
     </header>
 

@@ -36,11 +36,11 @@ function withMoments(list, fn) {
   }
 }
 
-describe('碎碎念列表', () => {
+describe('动态列表', () => {
   it('没有内容时显示空状态', () => {
     withMoments([], () => {
       const wrapper = mount(MomentsView, { global: { stubs } })
-      expect(wrapper.text()).toContain('还没有碎碎念')
+      expect(wrapper.text()).toContain('还没有动态')
       expect(wrapper.findAll('.moment-row')).toHaveLength(0)
     })
   })
@@ -48,7 +48,7 @@ describe('碎碎念列表', () => {
   it('只有空对象或字段不完整时也显示空状态', () => {
     withMoments([{}, { text: '缺日期的条目' }], () => {
       const wrapper = mount(MomentsView, { global: { stubs } })
-      expect(wrapper.text()).toContain('还没有碎碎念')
+      expect(wrapper.text()).toContain('还没有动态')
       expect(wrapper.findAll('.moment-row')).toHaveLength(0)
     })
   })
@@ -130,7 +130,7 @@ describe('碎碎念列表', () => {
   })
 })
 
-describe('碎碎念详情', () => {
+describe('动态详情', () => {
   it('显示正文和全部配图，图片可打开灯箱切换', () =>
     withMoments(sample, async () => {
       const wrapper = mount(MomentDetailView, {
