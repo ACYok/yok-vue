@@ -7,6 +7,7 @@ import { siteGroups } from '../data/sites.js'
 import { about } from '../data/about.js'
 import { posts } from '../data/posts.js'
 import { sortedUpdates } from '../data/updates.js'
+import { getMomentParagraphs, getSortedMoments } from '../data/moments.js'
 import ProfileCard from '../components/ProfileCard.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import UpdateList from '../components/UpdateList.vue'
@@ -19,6 +20,11 @@ const featuredSkills = about.skills
   .sort((a, b) => a.row - b.row || a.column - b.column)
   .slice(0, 6)
   .map((entry) => entry.item)
+
+function momentExcerpt(moment) {
+  const text = getMomentParagraphs(moment).join(' ').replace(/\s+/g, ' ').trim()
+  return text.length > 90 ? `${text.slice(0, 90)}…` : text
+}
 
 const pageEntries = [
   { title: '首页', subtitle: '回到首页', path: '/' },
@@ -82,6 +88,33 @@ const searchItems = computed(() => {
     })
   }
 
+  for (const moment of getSortedMoments()) {
+    items.push({
+      key: `moment-${moment.slug}`,
+      type: '动态',
+      title: moment.title || moment.date,
+      subtitle: `${moment.date} · ${momentExcerpt(moment)}`,
+      keywords: [moment.title, moment.date, moment.slug, ...getMomentParagraphs(moment)]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
+      to: `/moments/${moment.slug}`,
+      external: false,
+    })
+  }
+
+  for (const update of sortedUpdates) {
+    items.push({
+      key: `update-${update.date}-${update.title}`,
+      type: '日志',
+      title: update.title,
+      subtitle: `${update.date} · ${update.desc}`,
+      keywords: `${update.date} ${update.tag} ${update.title} ${update.desc}`.toLowerCase(),
+      to: '/updates',
+      external: false,
+    })
+  }
+
   for (const page of pageEntries) {
     items.push({
       key: `page-${page.title}`,
@@ -99,7 +132,7 @@ const searchItems = computed(() => {
 })
 
 const query = ref('')
-const typeTones = { 项目: 'project', 站点: 'site', 文章: 'post', 页面: 'page' }
+const typeTones = { 项目: 'project', 站点: 'site', 文章: 'post', 页面: 'page', 动态: 'moment', 日志: 'update' }
 const activeIndex = ref(0)
 const searchFocused = ref(false)
 const searchRoot = ref(null)
@@ -557,7 +590,13 @@ onBeforeUnmount(() => {
   border-color: var(--done-muted);
 }
 
-.result-type.page {
+.result-type.moment {
+  color: var(--done-fg);
+  background: var(--done-subtle);
+  border-color: var(--done-muted);
+}
+
+.result-type.update {
   color: var(--attention-fg);
   background: var(--attention-subtle);
   border-color: var(--attention-muted);

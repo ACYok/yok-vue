@@ -6,8 +6,23 @@ import ProfileCard from '../../src/components/ProfileCard.vue'
 import ProjectCard from '../../src/components/ProjectCard.vue'
 import { projects } from '../../src/data/projects.js'
 import { updates } from '../../src/data/updates.js'
+import { moments } from '../../src/data/moments.js'
 
 const stubs = { RouterLink: RouterLinkStub }
+
+function withMoments(list, fn) {
+  const original = moments.splice(0, moments.length, ...list)
+  const restore = () => moments.splice(0, moments.length, ...original)
+  try {
+    const result = fn()
+    if (result && typeof result.then === 'function') return result.finally(restore)
+    restore()
+    return result
+  } catch (error) {
+    restore()
+    throw error
+  }
+}
 
 it('渲染个人信息与精选项目', () => {
   const wrapper = mount(HomeView, { global: { stubs } })
@@ -34,7 +49,7 @@ describe('更新日志页', () => {
 describe('首页快捷搜索', () => {
   it('渲染最近日志区块并链接到更新日志页', () => {
     const wrapper = mount(HomeView, { global: { stubs } })
-    expect(wrapper.text()).toContain('最近日志')
+    expect(wrapper.text()).toContain('更新日志')
     expect(wrapper.text()).toContain(updates[0].title)
     expect(wrapper.findAll('.update-item')).toHaveLength(Math.min(3, updates.length))
     const more = wrapper
@@ -60,6 +75,52 @@ describe('首页快捷搜索', () => {
 
     await input.setValue('不存在的关键词xyz')
     expect(wrapper.text()).toContain('没有找到')
+  })
+
+  it('按关键词搜索动态并跳转详情页', () =>
+    withMoments(
+      [
+        { slug: 'search-moment', title: '搜索用动态', date: '2026.12.30', text: ['正文里提到了考场。'] },
+        { slug: 'no-title', date: '2026.12.29', text: [] },
+      ],
+      async () => {
+        const wrapper = mount(HomeView, { global: { stubs } })
+        const input = wrapper.get('.search-input')
+        await input.trigger('focus')
+
+        await input.setValue('搜索用动态')
+        let link = wrapper
+          .findAllComponents(RouterLinkStub)
+          .find((item) => item.props('to') === '/moments/search-moment')
+        expect(link).toBeTruthy()
+        expect(link.text()).toContain('动态')
+
+        await input.setValue('考场')
+        link = wrapper
+          .findAllComponents(RouterLinkStub)
+          .find((item) => item.props('to') === '/moments/search-moment')
+        expect(link).toBeTruthy()
+
+        await input.setValue('2026.12.29')
+        link = wrapper
+          .findAllComponents(RouterLinkStub)
+          .find((item) => item.props('to') === '/moments/no-title')
+        expect(link).toBeTruthy()
+        expect(link.text()).toContain('2026.12.29')
+      },
+    ))
+
+  it('按关键词搜索日志并跳转日志页', async () => {
+    const wrapper = mount(HomeView, { global: { stubs } })
+    const input = wrapper.get('.search-input')
+    await input.trigger('focus')
+    await input.setValue(updates[0].title)
+    const result = wrapper
+      .findAll('.search-result')
+      .find((item) => item.find('.result-type.update').exists())
+    expect(result).toBeTruthy()
+    expect(result.text()).toContain(updates[0].title)
+    expect(result.findComponent(RouterLinkStub).props('to')).toBe('/updates')
   })
 
   it('Esc 清空搜索并关闭结果', async () => {
