@@ -38,6 +38,21 @@ const pageEntries = [
   { title: '博客', subtitle: 'CSDN 技术文章', url: profile.csdn, external: true },
 ]
 
+const RESULT_LIMIT = 12
+
+function dateKey(value) {
+  if (!value) return ''
+  const [year = '', month = '', day = ''] = String(value).split(/[.\-/]/)
+  return `${year.padStart(4, '0')}${month.padStart(2, '0')}${day.padStart(2, '0')}`
+}
+
+function compareSearchResults(a, b, keyword) {
+  const titleMatch =
+    Number(b.title.toLowerCase().includes(keyword)) - Number(a.title.toLowerCase().includes(keyword))
+  if (titleMatch !== 0) return titleMatch
+  return dateKey(b.date).localeCompare(dateKey(a.date))
+}
+
 const searchItems = computed(() => {
   const items = []
 
@@ -46,6 +61,7 @@ const searchItems = computed(() => {
       key: `project-${project.slug}`,
       type: '项目',
       title: project.name,
+      date: project.year,
       subtitle: `${project.category} · ${project.summary}`,
       keywords: [
         project.name,
@@ -81,6 +97,7 @@ const searchItems = computed(() => {
       key: `post-${post.title}`,
       type: '文章',
       title: post.title,
+      date: post.date,
       subtitle: post.date,
       keywords: `${post.title} ${post.date}`.toLowerCase(),
       url: post.url,
@@ -93,6 +110,7 @@ const searchItems = computed(() => {
       key: `moment-${moment.slug}`,
       type: '动态',
       title: moment.title || moment.date,
+      date: moment.date,
       subtitle: `${moment.date} · ${momentExcerpt(moment)}`,
       keywords: [moment.title, moment.date, moment.slug, ...getMomentParagraphs(moment)]
         .filter(Boolean)
@@ -108,6 +126,7 @@ const searchItems = computed(() => {
       key: `update-${update.date}-${update.title}`,
       type: '日志',
       title: update.title,
+      date: update.date,
       subtitle: `${update.date} · ${update.desc}`,
       keywords: `${update.date} ${update.tag} ${update.title} ${update.desc}`.toLowerCase(),
       to: '/updates',
@@ -145,12 +164,8 @@ const results = computed(() => {
   const tokens = keyword.split(/\s+/).filter(Boolean)
   return searchItems.value
     .filter((item) => tokens.every((token) => item.keywords.includes(token)))
-    .sort(
-      (a, b) =>
-        Number(b.title.toLowerCase().includes(keyword)) -
-        Number(a.title.toLowerCase().includes(keyword)),
-    )
-    .slice(0, 8)
+    .sort((a, b) => compareSearchResults(a, b, keyword))
+    .slice(0, RESULT_LIMIT)
 })
 const showResults = computed(
   () => searchFocused.value && normalizedQuery.value.length > 0,

@@ -888,8 +888,8 @@ select.field-control {
 }
 
 .msg-send:hover {
-  background: var(--accent-fg);
-  border-color: var(--accent-fg);
+  background: var(--accent-button-hover);
+  border-color: var(--accent-button-hover);
 }
 
 .msg-copy,

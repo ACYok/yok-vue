@@ -123,6 +123,16 @@ describe('首页快捷搜索', () => {
     expect(result.findComponent(RouterLinkStub).props('to')).toBe('/updates')
   })
 
+  it('日期类关键词的结果不被上限挤掉日志', async () => {
+    const wrapper = mount(HomeView, { global: { stubs } })
+    const input = wrapper.get('.search-input')
+    await input.trigger('focus')
+    await input.setValue('2026')
+    const results = wrapper.findAll('.search-result')
+    expect(results.length).toBeGreaterThan(0)
+    expect(results.some((item) => item.find('.result-type.update').exists())).toBe(true)
+  })
+
   it('Esc 清空搜索并关闭结果', async () => {
     const wrapper = mount(HomeView, { global: { stubs } })
     const input = wrapper.get('.search-input')

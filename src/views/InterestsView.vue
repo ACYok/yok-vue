@@ -468,8 +468,8 @@ h1 {
 
 .ctrl-play:hover:not(:disabled) {
   color: #ffffff;
-  background: var(--accent-fg);
-  border-color: var(--accent-fg);
+  background: var(--accent-button-hover);
+  border-color: var(--accent-button-hover);
 }
 
 .player-progress {

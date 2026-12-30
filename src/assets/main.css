@@ -21,6 +21,7 @@
   --accent-muted: #b9e2f7;
   --accent-subtle: #e8f5fc;
   --accent-ring: rgba(18, 150, 219, 0.16);
+  --accent-button-hover: #0969a8;
 
   /* 语义辅色：GitHub Primer 的绿 / 琥珀 / 紫 / 红 */
   --success-fg: #1a7f37;
@@ -73,6 +74,7 @@
   --accent-muted: #234a6e;
   --accent-subtle: #13293d;
   --accent-ring: rgba(56, 139, 253, 0.3);
+  --accent-button-hover: #1a62d8;
 
   --success-fg: #3fb950;
   --success-subtle: #12261e;

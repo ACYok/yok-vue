@@ -610,8 +610,8 @@ h1 {
 
 .link-btn.primary:hover {
   color: #ffffff;
-  background: var(--accent-fg);
-  border-color: var(--accent-fg);
+  background: var(--accent-button-hover);
+  border-color: var(--accent-button-hover);
 }
 
 .link-btn .ext {

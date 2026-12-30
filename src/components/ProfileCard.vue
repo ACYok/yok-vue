@@ -205,8 +205,8 @@ const phoneDisplay = computed(() => {
 }
 
 .profile-contact:hover {
-  background: var(--accent-fg);
-  border-color: var(--accent-fg);
+  background: var(--accent-button-hover);
+  border-color: var(--accent-button-hover);
 }
 
 @media (max-width: 1100px) {

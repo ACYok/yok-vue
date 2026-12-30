@@ -135,6 +135,18 @@ describe('深色主题样式', () => {
     expect(offenders).toEqual([])
   })
 
+  it('白字主按钮的 hover 背景使用独立变量', () => {
+    const css = readFileSync('src/assets/main.css', 'utf8')
+    expect(css).toMatch(/:root\s*\{[^}]*--accent-button-hover:/)
+    expect(css).toMatch(/\[data-theme='dark'\]\s*\{[^}]*--accent-button-hover:/)
+    const offenders = []
+    for (const file of collectVueFiles('src')) {
+      const source = readFileSync(file, 'utf8')
+      if (/background:\s*var\(--accent-fg\)/.test(source)) offenders.push(file)
+    }
+    expect(offenders).toEqual([])
+  })
+
   it('index.html 在渲染前设置主题并声明 color-scheme', () => {
     const html = readFileSync('index.html', 'utf8')
     expect(html).toContain('content="light dark"')
