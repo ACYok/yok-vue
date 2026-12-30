@@ -28,6 +28,16 @@ describe('顶部导航', () => {
     expect(download.attributes('download')).toBeDefined()
   })
 
+  it('主题按钮切换深浅色并更新无障碍标签', async () => {
+    const wrapper = mount(AppHeader, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    const button = wrapper.get('.theme-toggle')
+    expect(button.attributes('aria-label')).toMatch(/切换到(深色|浅色)模式/)
+    const before = button.attributes('aria-label')
+    await button.trigger('click')
+    expect(button.attributes('aria-label')).not.toBe(before)
+    expect(document.documentElement.dataset.theme).toMatch(/^(light|dark)$/)
+  })
+
   it('当前路由带 aria-current', async () => {
     const router = createRouter({ history: createMemoryHistory(), routes })
     await router.push('/about')
