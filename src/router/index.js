@@ -2,16 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { getProjectBySlug } from '../data/projects.js'
 import { getMomentBySlug, getMomentParagraphs } from '../data/moments.js'
 import HomeView from '../views/HomeView.vue'
-import AboutView from '../views/AboutView.vue'
-import MomentsView from '../views/MomentsView.vue'
-import MomentDetailView from '../views/MomentDetailView.vue'
-import WorksView from '../views/WorksView.vue'
-import UpdatesView from '../views/UpdatesView.vue'
-import ProjectDetailView from '../views/ProjectDetailView.vue'
-import ContactView from '../views/ContactView.vue'
-import SitesView from '../views/SitesView.vue'
-import InterestsView from '../views/InterestsView.vue'
-import NotFoundView from '../views/NotFoundView.vue'
 
 export const routes = [
   {
@@ -26,7 +16,7 @@ export const routes = [
   {
     path: '/about',
     name: 'about',
-    component: AboutView,
+    component: () => import('../views/AboutView.vue'),
     meta: {
       title: '关于 · YOK',
       description: '关于 YOK：个人简介、现在在做什么、技能、经历与奖项。',
@@ -35,7 +25,7 @@ export const routes = [
   {
     path: '/moments',
     name: 'moments',
-    component: MomentsView,
+    component: () => import('../views/MomentsView.vue'),
     meta: {
       title: '动态 · YOK',
       description: 'YOK 的动态：随手记下的一些小事。',
@@ -44,7 +34,7 @@ export const routes = [
   {
     path: '/moments/:slug',
     name: 'moment',
-    component: MomentDetailView,
+    component: () => import('../views/MomentDetailView.vue'),
     props: true,
     meta: {
       title: '动态 · YOK',
@@ -54,7 +44,7 @@ export const routes = [
   {
     path: '/updates',
     name: 'updates',
-    component: UpdatesView,
+    component: () => import('../views/UpdatesView.vue'),
     meta: {
       title: '日志 · YOK',
       description: 'YOK 的个人站点与项目更新日志。',
@@ -63,7 +53,7 @@ export const routes = [
   {
     path: '/works',
     name: 'works',
-    component: WorksView,
+    component: () => import('../views/WorksView.vue'),
     meta: {
       title: '作品 · YOK',
       description: 'YOK 的作品与项目列表，包含项目介绍、技术栈与演示链接。',
@@ -72,7 +62,7 @@ export const routes = [
   {
     path: '/works/:slug',
     name: 'project',
-    component: ProjectDetailView,
+    component: () => import('../views/ProjectDetailView.vue'),
     props: true,
     meta: {
       title: '作品详情 · YOK',
@@ -82,7 +72,7 @@ export const routes = [
   {
     path: '/contact',
     name: 'contact',
-    component: ContactView,
+    component: () => import('../views/ContactView.vue'),
     meta: {
       title: '联系 · YOK',
       description: '联系 YOK：邮箱、电话 / 微信、GitHub 与 CSDN。',
@@ -91,7 +81,7 @@ export const routes = [
   {
     path: '/sites',
     name: 'sites',
-    component: SitesView,
+    component: () => import('../views/SitesView.vue'),
     alias: '/tools',
     meta: {
       title: '常用站点 · YOK',
@@ -101,7 +91,7 @@ export const routes = [
   {
     path: '/interests',
     name: 'interests',
-    component: InterestsView,
+    component: () => import('../views/InterestsView.vue'),
     meta: {
       title: '喜好 · YOK',
       description: 'YOK 的喜好：音乐播放器、游戏与动漫。',
@@ -110,7 +100,7 @@ export const routes = [
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
-    component: NotFoundView,
+    component: () => import('../views/NotFoundView.vue'),
     meta: {
       title: '页面不存在 · YOK',
       description: '你访问的页面不存在或已被移动。',

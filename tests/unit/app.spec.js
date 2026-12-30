@@ -13,6 +13,13 @@ describe('应用外壳与路由', () => {
     ])
   })
 
+  it('首页以外的页面按需加载', () => {
+    expect(typeof routes.find((route) => route.name === 'home').component).not.toBe('function')
+    for (const name of ['about', 'moments', 'moment', 'updates', 'works', 'project', 'contact', 'sites', 'interests', 'not-found']) {
+      expect(typeof routes.find((route) => route.name === name).component).toBe('function')
+    }
+  })
+
   it('未知路径进入 not-found', async () => {
     const router = createAppRouter(createMemoryHistory())
     await router.push('/does-not-exist')
